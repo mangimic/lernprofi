@@ -2,6 +2,7 @@
    Reine Daten: je Bereich { easy, hard }, Aufgabe = { f, r, x:[2], tipp, kontext? } */
 import { MK_DATEN, MK_BEREICHE } from "./mathekoenner.js";
 import { UHR_DATEN, UHR_BEREICHE } from "./uhrzeit.js";
+import { RR_DATEN, RR_BEREICHE } from "./rechenregeln.js";
 
 export const MATHE_DATEN={
   mrechnen:{
@@ -167,5 +168,6 @@ export const MATHE_BEREICHE = [
   { key: "mdaten", emoji: "🎲", name: "Daten & Zufall" },
   ...UHR_BEREICHE, // 🕐 Uhrzeit & Zeitspannen (Klasse 4)
   ...MK_BEREICHE, // 🏅 Mathekönner-Schwerpunkte (1×1, Rechengeschichten, ZR 10 000)
+  ...RR_BEREICHE, // ⚖️ Gleichungen & Ungleichungen, Klammern, schriftlich malnehmen
 ];
-Object.assign(MATHE_DATEN, MK_DATEN, UHR_DATEN);
+Object.assign(MATHE_DATEN, MK_DATEN, UHR_DATEN, RR_DATEN);

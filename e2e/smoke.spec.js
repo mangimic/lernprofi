@@ -52,6 +52,7 @@ async function erstStartBisWelten(page) {
 const GRUPPE_VON = {
   lesen: "lesen",
   gk: "schreiben", gws: "schreiben", dd: "schreiben", doppel: "schreiben", strategie: "schreiben", wortfam: "schreiben", hoeren: "schreiben",
+  wochenwort: "schreiben", wochendiktat: "schreiben",
   wa: "woerter", zeit: "woerter", verbform: "woerter", steigern: "woerter", zusnomen: "woerter", faelle: "woerter",
   subj: "saetze", praed: "saetze", satzglied: "saetze", rede: "saetze",
   gesch: "texte", vorgang: "texte", bericht: "texte",
@@ -830,6 +831,75 @@ test("🖼️ Aufgaben-Bilder: Zahlenstrahl, Figur, Kugel-Säcke und Verkehrssch
   await expect(page.locator('[data-test="aufgaben-bild"][data-art="dkarte"]')).toHaveCount(0);
   await page.locator('[data-test="antwort-opt"][data-richtig="1"]').click();
   await expect(page.locator('[data-test="aufgaben-bild"][data-art="dkarte"][data-merk="1"]')).toBeVisible();
+});
+
+test("v0.90: Rechenregeln, Deutschland und Musik – neue Felder starten, Merk-Bilder nach der Antwort", async ({ page }) => {
+  await tresorAnlegen(page);
+  await page.getByTestId("nav-ueben").click();
+  // ⚖️ Mathe: die drei neuen Felder sind da; schriftlich malnehmen zeigt die Heft-Rechnung erst NACH der Antwort
+  await page.getByTestId("ueben-fach-mathe").click();
+  for (const k of ["mgleich", "mklammer", "mschriftmal"]) await expect(page.getByTestId(`bereich-${k}`)).toBeVisible();
+  await page.getByTestId("bereich-mschriftmal").click();
+  await expect(page.getByTestId("frage-karte")).toContainText("213 · 23");
+  await expect(page.locator('[data-test="aufgaben-bild"][data-art="malschrift"]')).toHaveCount(0);
+  await page.locator('[data-test="antwort-opt"][data-richtig="1"]').click();
+  await expect(page.locator('[data-test="aufgaben-bild"][data-art="malschrift"][data-merk="1"]')).toBeVisible();
+  await page.getByTestId("abbrechen").click();
+  // 🇩🇪 Sachkunde: Bundesländer mit Deutschlandkarte nach der Antwort
+  await page.getByTestId("ueben-fach-sachkunde").click();
+  for (const k of ["sdlaender", "sdnachbarn", "sdnatur"]) await expect(page.getByTestId(`bereich-${k}`)).toBeVisible();
+  await page.getByTestId("bereich-sdlaender").click();
+  await expect(page.getByTestId("frage-karte")).toContainText("Mecklenburg-Vorpommern");
+  await page.locator('[data-test="antwort-opt"][data-richtig="1"]').click();
+  await expect(page.locator('[data-test="aufgaben-bild"][data-art="dkarte"][data-merk="1"]')).toContainText("Schwerin");
+  await page.getByTestId("abbrechen").click();
+  // 🎵 Musik: eigenes Fach mit der Nationalhymne – eine ganze Runde
+  await page.getByTestId("ueben-fach-musik").click();
+  await page.getByTestId("bereich-hymne").click();
+  await expect(page.getByTestId("frage-karte")).toContainText("1841");
+  for (let i = 0; i < 10; i++) {
+    await page.locator('[data-test="antwort-opt"][data-richtig="1"]').click();
+    await page.getByTestId("weiter-knopf").click();
+  }
+  await expect(page.getByTestId("runde-ergebnis")).toContainText("10 von 10");
+});
+
+test("v0.91: Wörter der Woche – Übung startet, Diktat wiederholt falsche Wörter bis alle sitzen", async ({ page }) => {
+  await tresorAnlegen(page);
+  await page.getByTestId("nav-ueben").click();
+  await page.getByTestId("ueben-fach-deutsch").click();
+  // 📝 Übung: erste Aufgabe ist ein Lernwort
+  await deutschBereich(page, "wochenwort");
+  await expect(page.getByTestId("frage-karte")).toBeVisible();
+  await page.locator('[data-test="antwort-opt"][data-richtig="1"]').click();
+  await expect(page.getByTestId("feedback")).toContainText("Richtig");
+  await page.getByTestId("abbrechen").click();
+  // 🔊 Diktat (Montag, 5 Wörter): erst alles falsch → die App zeigt das richtige Wort
+  await deutschBereich(page, "wochendiktat");
+  await page.getByTestId("diktat-tag-Montag").click();
+  await page.getByTestId("diktat-start").click();
+  const wortZuSatz = {};
+  for (let i = 0; i < 5; i++) {
+    const satz = await page.getByTestId("diktat-satz").innerText();
+    await page.getByTestId("diktat-eingabe").fill("quatsch");
+    await page.getByTestId("diktat-pruefen").click();
+    await expect(page.getByTestId("diktat-feedback")).toContainText("am Ende noch einmal");
+    wortZuSatz[satz] = await page.getByTestId("diktat-richtig").innerText();
+    await page.getByTestId("diktat-weiter").click();
+  }
+  // Wiederholung: jetzt richtig (Enter schickt ab)
+  for (let i = 0; i < 5; i++) {
+    await expect(page.getByTestId("diktat-karte")).toContainText("Wiederholung");
+    const satz = await page.getByTestId("diktat-satz").innerText();
+    await page.getByTestId("diktat-eingabe").fill(wortZuSatz[satz]);
+    await page.getByTestId("diktat-eingabe").press("Enter");
+    await expect(page.getByTestId("diktat-feedback")).toContainText("Richtig");
+    await page.getByTestId("diktat-weiter").click();
+  }
+  await expect(page.getByTestId("diktat-ergebnis")).toContainText("0 von 5");
+  await expect(page.getByTestId("diktat-wackel")).toContainText("Honigglas");
+  await page.getByTestId("diktat-fertig").click();
+  await expect(page.getByTestId("ueben-bereiche")).toBeVisible();
 });
 
 test("Zahlenblöcke: Stellenwert-Aufgaben zeigen das Dienes-Material als Grafik", async ({ page }) => {

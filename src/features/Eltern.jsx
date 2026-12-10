@@ -25,13 +25,17 @@ const STUFEN_FELDER = [
   { key: "wa", name: "🏷️ Wortarten" }, { key: "faelle", name: "Die 4 Fälle" },
   { key: "gk", name: "🔠 Groß & Klein" }, { key: "gws", name: "Grundwortschatz" },
   { key: "gesch", name: "📚 Geschichten-Werkstatt" }, { key: "dd", name: "das oder dass?" },
-  { key: "doppel", name: "🔡 Doppelte Mitlaute" },
+  { key: "doppel", name: "🔡 Doppelte Mitlaute" }, { key: "wochenwort", name: "Wörter der Woche" },
   { key: "mrechnen", name: "Rechnen" }, { key: "mzahlen", name: "Zahlen-Profi" },
   { key: "mgeo", name: "Formen & Flächen" }, { key: "mgroessen", name: "Größen" },
   { key: "mdaten", name: "Daten & Zufall" },
   { key: "sstrom", name: "Strom & Energie" }, { key: "srad", name: "Radfahrprüfung" },
   { key: "skarte", name: "Karten & BW" }, { key: "sgemeinde", name: "Gemeinde" },
   { key: "skoerper", name: "Körper" }, { key: "szeit", name: "Zeit & Geschichte" },
+  { key: "mgleich", name: "Gleichungen" }, { key: "mklammer", name: "Klammern" },
+  { key: "mschriftmal", name: "Schriftlich mal" },
+  { key: "sdlaender", name: "Bundesländer" }, { key: "sdnachbarn", name: "Nachbarländer" },
+  { key: "sdnatur", name: "Seen, Flüsse, Gebirge" }, { key: "hymne", name: "Nationalhymne" },
   { key: "stark", name: "Stark mit Leo" },
 ];
 

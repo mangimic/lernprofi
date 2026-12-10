@@ -17,6 +17,7 @@ import { muenzenNachRunde, aufgabenZaehlen, heutigerTag, lernspur } from "../cal
 import { missionsOpts, tagesModus } from "../calc/tagesform.js";
 import Vorgang from "./Vorgang.jsx";
 import BerichtText from "./BerichtText.jsx";
+import WochenDiktat from "./WochenDiktat.jsx";
 import { kiErklaeren } from "../ki.js";
 import { THEMEN_WELTEN } from "../calc/aufgaben/themen.js";
 import { istEmpfohlen } from "../calc/onboarding.js";
@@ -126,7 +127,7 @@ function ZeitStrahl() {
 }
 
 // Zeichen je Fach (Designrichtung „Ruhige Bühne": eigene Zeichen statt Emojis)
-const FACH_ICON = { deutsch: "book", mathe: "numbers", sachkunde: "compass", stark: "heart" };
+const FACH_ICON = { deutsch: "book", mathe: "numbers", sachkunde: "compass", musik: "music", stark: "heart" };
 
 export default function Ueben() {
   const { data, logChange, T, heute, fokus, uebenZiel, uebenZielSetzen, navZurueck, tresor } = useApp();
@@ -353,6 +354,7 @@ export default function Ueben() {
   // --- Modul (Vorgangsbeschreibung, Bericht): eigene Ansicht statt Runde ---
   if (runde?.typ === "modul") {
     if (runde.key === "bericht") return <BerichtText zurueck={rundeZu} />;
+    if (runde.key === "wochendiktat") return <WochenDiktat zurueck={rundeZu} />;
     return <Vorgang zurueck={rundeZu} />;
   }
 
@@ -666,11 +668,11 @@ export default function Ueben() {
   // --- Bereichs-Wahl ---
   return (
     <div data-test="ueben-bereiche">
-      <div style={{ display: "flex", gap: 8, marginBottom: T.abstand }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: T.abstand }}>
         {faecher.map((f) => (
           <button key={f.id} data-test={`ueben-fach-${f.id}`} onClick={() => { setFachId(f.id); setGruppe(null); }}
             style={{
-              flex: 1, fontWeight: 800, padding: "0 4px", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 6,
+              flex: "1 1 auto", fontWeight: 800, padding: "0 10px", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 6,
               background: f.id === fachId ? T.primaer : T.weich,
               color: f.id === fachId ? T.primaerText : T.text,
             }}>

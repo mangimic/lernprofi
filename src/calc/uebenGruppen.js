@@ -5,6 +5,7 @@
 import { DEUTSCH_BEREICHE } from "./aufgaben/deutsch.js";
 import { KOMPASS_DEUTSCH_BEREICHE } from "./aufgaben/kompassDeutsch.js";
 import { HOEREN_BEREICH } from "./aufgaben/hoeren.js";
+import { WOCHE_BEREICHE } from "./aufgaben/wochenwoerter.js";
 
 /** Alle Deutsch-Lernbereiche in Anzeige-Reihenfolge (auch für die Suche). */
 export const DEUTSCH_LISTE = [
@@ -20,13 +21,14 @@ export const DEUTSCH_LISTE = [
   ...DEUTSCH_BEREICHE,
   ...KOMPASS_DEUTSCH_BEREICHE, // 🧭 die Aufgabenformate aus dem Kompass-4-Test
   HOEREN_BEREICH, // 🔊 gezieltes Rechtschreib-Training nach typischen Fehlermustern
+  ...WOCHE_BEREICHE, // 📝 Lernwörter der Woche: Übung + Diktat
   { key: "vorgang", emoji: "📝", name: "Vorgangsbeschreibung", typ: "modul" },
   { key: "bericht", emoji: "📰", name: "Bericht schreiben", typ: "modul" },
 ];
 
 export const DEUTSCH_GRUPPEN = [
   { key: "lesen", emoji: "🔍", name: "Lesen & Verstehen", felder: ["lesen"] },
-  { key: "schreiben", emoji: "✍️", name: "Richtig schreiben", felder: ["gk", "gws", "dd", "doppel", "strategie", "wortfam", "hoeren"] },
+  { key: "schreiben", emoji: "✍️", name: "Richtig schreiben", felder: ["wochenwort", "wochendiktat", "gk", "gws", "dd", "doppel", "strategie", "wortfam", "hoeren"] },
   { key: "woerter", emoji: "🏷️", name: "Wörter & Wortarten", felder: ["wa", "zeit", "verbform", "steigern", "zusnomen", "faelle"] },
   { key: "saetze", emoji: "🧲", name: "Sätze & Satzglieder", felder: ["subj", "praed", "satzglied", "rede"] },
   { key: "texte", emoji: "📚", name: "Texte schreiben", felder: ["gesch", "vorgang", "bericht"] },

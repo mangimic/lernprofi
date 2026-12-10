@@ -6,6 +6,8 @@
    Farben über CSS-Variablen → hell und dunkel lesbar; Ampel- und
    Schilderfarben sind bewusst echte Verkehrsfarben. */
 
+import { malSchritte } from "../calc/aufgaben/rechenregeln.js";
+
 const LINIE = "var(--text)";
 const LEISE = "var(--text-leise)";
 const PRIMAER = "var(--primaer)";
@@ -471,6 +473,48 @@ function DKarte({ b }) {
   );
 }
 
+/* ✖️ Schriftlich malnehmen wie im Karo-Heft: oben die Aufgabe, darunter
+   je Ziffer des zweiten Faktors ein Teilprodukt (endet unter seiner
+   Ziffer), bei zweistelligem Faktor der Strich und die Summe.
+   Nur als Merk-Bild NACH der Antwort – es zeigt den Rechenweg. */
+function Malschrift({ b }) {
+  const { zeilen, ergebnis } = malSchritte(b.a, b.b);
+  const oben = [...String(b.a), "·", ...String(b.b)];
+  const teile = zeilen.map((z) => ({ ziffern: [...String(z.produkt)], einrueck: z.einrueck }));
+  const summe = [...String(ergebnis)];
+  const N = Math.max(oben.length, summe.length + 1, ...teile.map((t) => t.ziffern.length + t.einrueck)) + 1;
+  const Z = 20;
+  const reihen = [{ ziffern: oben, einrueck: 0, art: "oben" }];
+  // Einstelliger Faktor: das einzige Teilprodukt IST das Ergebnis
+  if (teile.length > 1) teile.forEach((t) => reihen.push({ ...t, art: "teil" }));
+  reihen.push({ ziffern: summe, einrueck: 0, art: "summe" });
+  const H = reihen.length * Z + 8;
+  return (
+    <svg width={N * Z + 8} height={H} viewBox={`0 0 ${N * Z + 8} ${H}`} role="img"
+      aria-label={`Schriftlich: ${b.a} mal ${b.b} gleich ${ergebnis}`}>
+      {Array.from({ length: N + 1 }, (_, i) => (
+        <line key={`v${i}`} x1={4 + i * Z} y1={4} x2={4 + i * Z} y2={H - 4} stroke={LEISE} strokeWidth="0.5" opacity="0.5" />
+      ))}
+      {Array.from({ length: reihen.length + 1 }, (_, i) => (
+        <line key={`h${i}`} x1={4} y1={4 + i * Z} x2={4 + N * Z} y2={4 + i * Z} stroke={LEISE} strokeWidth="0.5" opacity="0.5" />
+      ))}
+      {reihen.map((r, ri) => r.ziffern.map((c, ci) => {
+        const spalte = N - r.einrueck - r.ziffern.length + ci;
+        const farbe = r.art === "summe" ? WARN : r.art === "teil" ? PRIMAER : LINIE;
+        return (
+          <text key={`${ri}-${ci}`} x={4 + spalte * Z + Z / 2} y={4 + ri * Z + 15} textAnchor="middle"
+            fontSize="15" fontWeight={r.art === "summe" ? 800 : 600} fill={farbe} fontFamily="system-ui">{c}</text>
+        );
+      }))}
+      {/* Strich unter der Aufgabe und (bei mehreren Teilprodukten) vor der Summe */}
+      <line x1={4 + Z} y1={4 + Z} x2={4 + N * Z} y2={4 + Z} stroke={LINIE} strokeWidth="2" />
+      {teile.length > 1 && (
+        <line x1={4 + Z} y1={4 + (reihen.length - 1) * Z} x2={4 + N * Z} y2={4 + (reihen.length - 1) * Z} stroke={LINIE} strokeWidth="2" />
+      )}
+    </svg>
+  );
+}
+
 /* 🎲 Würfel als Kantenmodell (leicht gedreht): 3 Flächen, 9 Kanten und
    7 Ecken sichtbar – der Rest gestrichelt bzw. als offener Punkt.
    Ohne `zeigt` bleibt der Würfel neutral (verrät keine Zahl); mit
@@ -717,7 +761,7 @@ const ARTEN = {
   strahl: Strahl, folge: Folge, mauer: Mauer, form: Form, buchstaben: Buchstaben,
   kaestchen: Kaestchen, wuerfelturm: Wuerfelturm, netz: Netz, uhr: Uhr,
   kugeln: Kugeln, rad: Rad, balken: Balken, striche: Striche, schilder: Schilder,
-  stromkreis: Stromkreis, kompassrose: Kompassrose, sonne: Sonne, dkarte: DKarte,
+  stromkreis: Stromkreis, kompassrose: Kompassrose, sonne: Sonne, dkarte: DKarte, malschrift: Malschrift,
   wuerfel: Wuerfel, spielwuerfel: Spielwuerfel, laengen: Laengen, uhrplus: Uhrplus,
   zwanzig: Zwanzig, muenzen: Muenzen, formen: Formen, emoji: EmojiBild,
 };
