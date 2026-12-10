@@ -1,5 +1,29 @@
 [
   {
+    "id": "rn-118",
+    "version": "0.90.0",
+    "datum": "2026-12-10",
+    "titel": "Deutschland, Rechenregeln und die Nationalhymne",
+    "entries": [
+      {
+        "type": "neu",
+        "text": "🇩🇪 Neu in Sachkunde: drei Felder zu Deutschland – Bundesländer & Hauptstädte (alle 16), Nachbarländer, Meere & Steckbrief (Einwohner, Hauptstadt, Bundeskanzler) sowie Seen, Flüsse & Gebirge. Nach jeder Antwort zeigt eine kleine Deutschlandkarte, wo es liegt."
+      },
+      {
+        "type": "neu",
+        "text": "⚖️ Neu in Mathe: Gleichungen & Ungleichungen (Platzhalter, <, >, =), Rechnen mit Klammern (Klammer zuerst, Punkt vor Strich) und Schriftlich malnehmen mit ein- und zweistelligen Zahlen. Die falschen Antworten sind typische Fehler wie ein vergessener Übertrag, und nach der Antwort zeigt ein Merk-Bild die Rechnung wie im Karo-Heft."
+      },
+      {
+        "type": "neu",
+        "text": "🎵 Neues Fach Musik mit dem ersten Feld „Die Nationalhymne“: Text zum Lesen und Ergänzen, wer Text und Melodie geschrieben hat, was Einigkeit, Recht und Freiheit bedeuten, warum nur die dritte Strophe gesungen wird und wie man sich verhält, wenn die Hymne erklingt."
+      },
+      {
+        "type": "technik",
+        "text": "⚙️ Ein neuer Test rechnet jede Mathe-Lösung nach (auch die Distraktoren) und prüft, dass alle Lückentexte wörtlich zur Hymne passen."
+      }
+    ]
+  },
+  {
     "id": "rn-117",
     "version": "0.89.0",
     "datum": "2026-11-20",

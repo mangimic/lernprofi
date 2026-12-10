@@ -40,6 +40,16 @@ export const WOZU = {
   mk1x1: "Das 1×1 ist dein Rechen-Turbo – sitzt es, löst du alles doppelt so schnell.",
   mkgesch: "Rechengeschichten sind Mathe im echten Leben: erst verstehen, dann rechnen.",
   mkzr: "Wer sich bis 10 000 auskennt, liest große Zahlen wie ein Profi.",
+  // ⚖️ Rechenregeln
+  mgleich: "Mit Gleichungen findest du jede fehlende Zahl – wie ein Mathe-Detektiv.",
+  mklammer: "Wer die Rechenregeln kennt, rechnet lange Aufgaben richtig – Schritt für Schritt.",
+  mschriftmal: "Schriftlich malnehmen schafft auch riesige Zahlen – ganz ohne Taschenrechner.",
+  // 🇩🇪 Deutschland
+  sdlaender: "16 Länder, 16 Hauptstädte – damit weißt du bei jeder Reise und jeder Nachricht, wo das ist.",
+  sdnachbarn: "Wer die Nachbarn kennt, weiß, wohin die Reise im Urlaub gehen kann.",
+  sdnatur: "Seen, Flüsse und Berge – so liest du die Deutschlandkarte wie ein Profi.",
+  // 🎵 Musik
+  hymne: "Die Hymne erklingt bei jedem Länderspiel – und du kannst mitsingen und weißt, was sie bedeutet.",
 };
 
 export function wozuSatz(key) {

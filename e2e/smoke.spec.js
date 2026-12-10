@@ -832,6 +832,37 @@ test("🖼️ Aufgaben-Bilder: Zahlenstrahl, Figur, Kugel-Säcke und Verkehrssch
   await expect(page.locator('[data-test="aufgaben-bild"][data-art="dkarte"][data-merk="1"]')).toBeVisible();
 });
 
+test("v0.90: Rechenregeln, Deutschland und Musik – neue Felder starten, Merk-Bilder nach der Antwort", async ({ page }) => {
+  await tresorAnlegen(page);
+  await page.getByTestId("nav-ueben").click();
+  // ⚖️ Mathe: die drei neuen Felder sind da; schriftlich malnehmen zeigt die Heft-Rechnung erst NACH der Antwort
+  await page.getByTestId("ueben-fach-mathe").click();
+  for (const k of ["mgleich", "mklammer", "mschriftmal"]) await expect(page.getByTestId(`bereich-${k}`)).toBeVisible();
+  await page.getByTestId("bereich-mschriftmal").click();
+  await expect(page.getByTestId("frage-karte")).toContainText("213 · 23");
+  await expect(page.locator('[data-test="aufgaben-bild"][data-art="malschrift"]')).toHaveCount(0);
+  await page.locator('[data-test="antwort-opt"][data-richtig="1"]').click();
+  await expect(page.locator('[data-test="aufgaben-bild"][data-art="malschrift"][data-merk="1"]')).toBeVisible();
+  await page.getByTestId("abbrechen").click();
+  // 🇩🇪 Sachkunde: Bundesländer mit Deutschlandkarte nach der Antwort
+  await page.getByTestId("ueben-fach-sachkunde").click();
+  for (const k of ["sdlaender", "sdnachbarn", "sdnatur"]) await expect(page.getByTestId(`bereich-${k}`)).toBeVisible();
+  await page.getByTestId("bereich-sdlaender").click();
+  await expect(page.getByTestId("frage-karte")).toContainText("Mecklenburg-Vorpommern");
+  await page.locator('[data-test="antwort-opt"][data-richtig="1"]').click();
+  await expect(page.locator('[data-test="aufgaben-bild"][data-art="dkarte"][data-merk="1"]')).toContainText("Schwerin");
+  await page.getByTestId("abbrechen").click();
+  // 🎵 Musik: eigenes Fach mit der Nationalhymne – eine ganze Runde
+  await page.getByTestId("ueben-fach-musik").click();
+  await page.getByTestId("bereich-hymne").click();
+  await expect(page.getByTestId("frage-karte")).toContainText("1841");
+  for (let i = 0; i < 10; i++) {
+    await page.locator('[data-test="antwort-opt"][data-richtig="1"]').click();
+    await page.getByTestId("weiter-knopf").click();
+  }
+  await expect(page.getByTestId("runde-ergebnis")).toContainText("10 von 10");
+});
+
 test("Zahlenblöcke: Stellenwert-Aufgaben zeigen das Dienes-Material als Grafik", async ({ page }) => {
   await tresorAnlegen(page);
   await page.getByTestId("nav-ueben").click();

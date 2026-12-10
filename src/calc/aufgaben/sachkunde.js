@@ -1,5 +1,7 @@
 /* Aufgaben-Pools Sachkunde (aus der Alt-App v1.86, Bildungsplan BW Kl. 3/4).
    Reine Daten: je Bereich { easy, hard }, Aufgabe = { f, r, x:[2], tipp, kontext? } */
+import { DL_DATEN, DL_BEREICHE } from "./deutschland.js";
+
 export const SACH_DATEN={
   sstrom:{
     easy:[
@@ -165,4 +167,6 @@ export const SACH_BEREICHE = [
   { key: "sgemeinde", emoji: "🏛️", name: "Gemeinde & Demokratie" },
   { key: "skoerper", emoji: "🫀", name: "Körper & Gesundheit" },
   { key: "szeit", emoji: "🕰️", name: "Zeit & Geschichte" },
+  ...DL_BEREICHE, // 🇩🇪 Deutschland: Bundesländer, Nachbarn & Steckbrief, Seen/Flüsse/Gebirge
 ];
+Object.assign(SACH_DATEN, DL_DATEN);

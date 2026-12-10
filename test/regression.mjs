@@ -36,6 +36,30 @@ function versionMindestens(v) {
 }
 const releaseNoteVorhanden = (id) => JSON.parse(quelle("src/releaseNotes.json")).some((r) => r.id === id);
 
+// ---------- v0.90.0: Deutschland, Rechenregeln, Nationalhymne ----------
+console.log("== v0.90.0: Deutschland, Rechenregeln, Nationalhymne ==");
+test("v0.90: APP_VERSION mindestens 0.90.0", versionMindestens("0.90.0"));
+test("v0.90: Release-Note rn-118 vorhanden", releaseNoteVorhanden("rn-118"));
+test("v0.90: Sachkunde-Felder Deutschland verdrahtet (Bundesländer, Nachbarn, Natur)", (() => {
+  const d = quelle("src/calc/aufgaben/deutschland.js");
+  return ["sdlaender", "sdnachbarn", "sdnatur"].every((k) => d.includes(`${k}: {`) && quelle("src/calc/wozu.js").includes(`${k}:`))
+    && quelle("src/calc/aufgaben/sachkunde.js").includes("Object.assign(SACH_DATEN, DL_DATEN)");
+})());
+test("v0.90: Mathe-Felder Rechenregeln verdrahtet, Merk-Bild schriftlich malnehmen, Nachrechen-Test", (() => {
+  const r = quelle("src/calc/aufgaben/rechenregeln.js");
+  return ["mgleich", "mklammer", "mschriftmal"].every((k) => r.includes(`${k}: {`) && quelle("src/calc/wozu.js").includes(`${k}:`))
+    && /Object\.assign\(MATHE_DATEN, MK_DATEN, UHR_DATEN, RR_DATEN\)/.test(quelle("src/calc/aufgaben/mathe.js"))
+    && quelle("src/features/AufgabenBild.jsx").includes("malschrift: Malschrift")
+    && quelle("src/calc/rechenregeln.test.js").includes("function rechne(");
+})());
+test("v0.90: Fach Musik mit Feld Nationalhymne (Klasse 3/4), eigenes Zeichen, Smoke-Test", (() => {
+  const k = quelle("src/calc/klassen.js");
+  return k.includes('id: "musik"') && k.includes('musik: "Musik"')
+    && quelle("src/calc/aufgaben/musik.js").includes("Einigkeit und Recht und Freiheit")
+    && quelle("src/features/Ueben.jsx").includes('musik: "music"') && quelle("src/features/Icon.jsx").includes("music:")
+    && quelle("e2e/smoke.spec.js").includes("ueben-fach-musik");
+})());
+
 // ---------- v0.89.0: Bericht schreiben ----------
 console.log("== v0.89.0: Bericht schreiben ==");
 test("v0.89: APP_VERSION mindestens 0.89.0", versionMindestens("0.89.0"));
@@ -320,10 +344,10 @@ test("v0.83: Mathe-Feld muhr mit nachgerechneten Uhr-Loesungen, Sprechweisen und
     && uz.includes("export function uhrPlus") && uz.includes("export function uhrDauer")
     && uz.includes('key: "muhr"') && uz.includes("dreiviertel") && uz.includes("Fahrplan")
     && uz.includes('art: "uhr"') && uz.includes('art: "uhrplus"')
-    && quelle("src/calc/aufgaben/mathe.js").includes("Object.assign(MATHE_DATEN, MK_DATEN, UHR_DATEN)")
+    && quelle("src/calc/aufgaben/mathe.js").includes("Object.assign(MATHE_DATEN, MK_DATEN, UHR_DATEN") // seit v0.90 + RR_DATEN
     && quelle("src/calc/wozu.js").includes("muhr:")
     && quelle("src/calc/uhrzeit.test.js").includes("uhrPlus(a.bild.von, a.bild.plus)")
-    && quelle("src/calc/engines.test.js").includes("MATHE_BEREICHE.length).toBe(9)")
+    && /MATHE_BEREICHE\.length\)\.toBe\((9|12)\)/.test(quelle("src/calc/engines.test.js")) // seit v0.90: 12
     && quelle("e2e/smoke.spec.js").includes("bereich-muhr")
     && releaseNoteVorhanden("rn-105");
 })());
@@ -680,7 +704,7 @@ test("v0.66: drei Mathekönner-Pools in Mathe verdrahtet, Wochenend-Planer mit E
   const kp = quelle("src/calc/koennerPlan.js");
   return ["mk1x1", "mkgesch", "mkzr"].every((k) => mk.includes(`${k}:`))
     && mk.includes("Rechengeschichten") && mk.includes("Zahlen bis 10 000")
-    && /Object\.assign\(MATHE_DATEN, MK_DATEN(, UHR_DATEN)?\)/.test(quelle("src/calc/aufgaben/mathe.js")) // seit v0.83 auch UHR_DATEN
+    && /Object\.assign\(MATHE_DATEN, MK_DATEN(, UHR_DATEN)?(, RR_DATEN)?\)/.test(quelle("src/calc/aufgaben/mathe.js")) // seit v0.83 auch UHR_DATEN, seit v0.90 RR_DATEN
     && kp.includes("export function koennerEinplanen") && kp.includes("KOENNER_FELD_NAMEN")
     && quelle("src/calc/kompassPlan.js").includes("KOENNER_FELD_NAMEN")
     && quelle("src/features/Start.jsx").includes("koenner-einplanen")

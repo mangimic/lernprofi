@@ -96,9 +96,9 @@ describe("aufgabenRunde", () => {
     expect(antwortRichtig(a, "3")).toBe(false);
   });
 
-  it("die echten Pools (Mathe 5 + Uhrzeit + 3 Mathekönner · Sachkunde 6) sind gesund", () => {
-    expect(MATHE_BEREICHE.length).toBe(9); // 5 Stamm + 🕐 muhr + 🏅 mk1x1/mkgesch/mkzr
-    expect(SACH_BEREICHE.length).toBe(6);
+  it("die echten Pools (Mathe 5 + Uhrzeit + 3 Mathekönner + 3 Rechenregeln · Sachkunde 6 + 3 Deutschland) sind gesund", () => {
+    expect(MATHE_BEREICHE.length).toBe(12); // 5 Stamm + 🕐 muhr + 🏅 mk1x1/mkgesch/mkzr + ⚖️ mgleich/mklammer/mschriftmal
+    expect(SACH_BEREICHE.length).toBe(9); // 6 Stamm + 🇩🇪 sdlaender/sdnachbarn/sdnatur
     for (const b of MATHE_BEREICHE) expect(poolGesund(MATHE_DATEN[b.key]), b.key).toBe(true);
     for (const b of SACH_BEREICHE) expect(poolGesund(SACH_DATEN[b.key]), b.key).toBe(true);
     for (const b of MATHE_BEREICHE) {
@@ -106,8 +106,8 @@ describe("aufgabenRunde", () => {
       expect(MATHE_DATEN[b.key].hard.length).toBeGreaterThanOrEqual(12);
     }
     for (const b of SACH_BEREICHE) {
-      expect(SACH_DATEN[b.key].easy.length).toBe(10);
-      expect(SACH_DATEN[b.key].hard.length).toBe(10);
+      expect(SACH_DATEN[b.key].easy.length).toBeGreaterThanOrEqual(10);
+      expect(SACH_DATEN[b.key].hard.length).toBeGreaterThanOrEqual(10);
     }
   });
 
@@ -171,7 +171,7 @@ describe("aufgabenRunde", () => {
   });
 
   it("🖼️ Aufgaben-Bilder: jede bild-Angabe hat eine bekannte Art und gültige Felder", () => {
-    const ARTEN = ["strahl", "folge", "mauer", "form", "buchstaben", "kaestchen", "wuerfelturm", "netz", "uhr", "kugeln", "rad", "balken", "striche", "schilder", "stromkreis", "kompassrose", "sonne", "dkarte", "wuerfel", "spielwuerfel", "laengen", "uhrplus"];
+    const ARTEN = ["strahl", "folge", "mauer", "form", "buchstaben", "kaestchen", "wuerfelturm", "netz", "uhr", "kugeln", "rad", "balken", "striche", "schilder", "stromkreis", "kompassrose", "sonne", "dkarte", "wuerfel", "spielwuerfel", "laengen", "uhrplus", "malschrift"];
     const alle = [MATHE_DATEN, SACH_DATEN].flatMap((daten) =>
       Object.values(daten).flatMap((pool) => [...pool.easy, ...pool.hard]));
     const mitBild = alle.flatMap((a) => [a.bild, a.merkbild].filter(Boolean).map((b) => ({ ...b, f: a.f })));
@@ -704,7 +704,8 @@ describe("übungs-welten & wozu-anker", () => {
     const { WOZU, wozuSatz } = await import("./wozu.js");
     const KEYS = ["subj", "praed", "satzglied", "rede", "zeit", "wa", "faelle", "gk", "gws", "gesch", "dd", "doppel", "vorgang", "bericht",
       "mrechnen", "mzahlen", "mgeo", "mgroessen", "mdaten",
-      "sstrom", "srad", "skarte", "sgemeinde", "skoerper", "szeit", "stark"];
+      "sstrom", "srad", "skarte", "sgemeinde", "skoerper", "szeit", "stark",
+      "mgleich", "mklammer", "mschriftmal", "sdlaender", "sdnachbarn", "sdnatur", "hymne"];
     for (const k of KEYS) {
       expect(WOZU[k], k).toBeTruthy();
       expect(WOZU[k].length).toBeLessThan(120);

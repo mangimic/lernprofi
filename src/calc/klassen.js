@@ -11,6 +11,7 @@ import { DEUTSCH_LISTE, DEUTSCH_GRUPPEN } from "./uebenGruppen.js";
 import { MATHE_DATEN, MATHE_BEREICHE } from "./aufgaben/mathe.js";
 import { SACH_DATEN, SACH_BEREICHE } from "./aufgaben/sachkunde.js";
 import { STARK_DATEN, STARK_BEREICHE } from "./aufgaben/stark.js";
+import { MUSIK_DATEN, MUSIK_BEREICHE } from "./aufgaben/musik.js";
 import { GESCH_DATEN, ddPool, doppelPool } from "./aufgaben/deutsch.js";
 import { subjektPool, praedikatPool, gkPool } from "./aufgaben/saetze.js";
 import { umstellenPool } from "./aufgaben/satzglieder.js";
@@ -66,11 +67,12 @@ export function faecherFuerKlasse(klasse, thema = "alltag") {
     { id: "deutsch", name: "Deutsch", bereiche: DEUTSCH_LISTE, daten: deutschDaten(thema), gruppen: DEUTSCH_GRUPPEN, welten: true },
     { id: "mathe", name: "Mathe", bereiche: MATHE_BEREICHE, daten: MATHE_DATEN, gruppen: null, welten: false },
     { id: "sachkunde", name: "Sachkunde", bereiche: SACH_BEREICHE, daten: SACH_DATEN, gruppen: null, welten: false },
+    { id: "musik", name: "Musik", bereiche: MUSIK_BEREICHE, daten: MUSIK_DATEN, gruppen: null, welten: false },
     STARK_FACH,
   ];
 }
 
-const FACH_NAME = { deutsch: "Deutsch", mathe: "Mathe", sachkunde: "Sachkunde", stark: "Stark mit Leo" };
+const FACH_NAME = { deutsch: "Deutsch", mathe: "Mathe", sachkunde: "Sachkunde", musik: "Musik", stark: "Stark mit Leo" };
 
 /** Flache Liste aller Bereiche einer Klasse: [{ key, name, emoji, typ?, fach, fachName }]. */
 export function bereicheFuerKlasse(klasse) {
