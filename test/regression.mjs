@@ -36,6 +36,26 @@ function versionMindestens(v) {
 }
 const releaseNoteVorhanden = (id) => JSON.parse(quelle("src/releaseNotes.json")).some((r) => r.id === id);
 
+// ---------- v0.91.0: Wörter der Woche ----------
+console.log("== v0.91.0: Wörter der Woche ==");
+test("v0.91: APP_VERSION mindestens 0.91.0", versionMindestens("0.91.0"));
+test("v0.91: Release-Note rn-119 vorhanden", releaseNoteVorhanden("rn-119"));
+test("v0.91: Lernwörter-Liste mit Strategie und Fehlschreibungen, Pool + Diktat-Logik rein und getestet", (() => {
+  const w = quelle("src/calc/aufgaben/wochenwoerter.js");
+  return w.includes("export const WOCHENWOERTER") && w.includes("export function diktatPruefen") && w.includes("export function diktatVergleich")
+    && w.includes('key: "wochendiktat"') && w.includes('typ: "modul"') && !/document\.|window\.|Date\.now\(/.test(w)
+    && quelle("src/calc/wochenwoerter.test.js").includes("diktatPruefen");
+})());
+test("v0.91: verdrahtet – Gruppe Richtig schreiben, Deutsch-Pools, Diktat-Ansicht ohne Autokorrektur, Wozu, Smoke", (() => {
+  const d = quelle("src/features/WochenDiktat.jsx");
+  return quelle("src/calc/uebenGruppen.js").includes('felder: ["wochenwort", "wochendiktat"')
+    && quelle("src/calc/klassen.js").includes("...WOCHE_DATEN")
+    && quelle("src/features/Ueben.jsx").includes('runde.key === "wochendiktat"')
+    && d.includes('autoCorrect="off"') && d.includes("spellCheck={false}") && d.includes("muenzenNachRunde")
+    && quelle("src/calc/wozu.js").includes("wochendiktat:")
+    && quelle("e2e/smoke.spec.js").includes("diktat-wackel");
+})());
+
 // ---------- v0.90.0: Deutschland, Rechenregeln, Nationalhymne ----------
 console.log("== v0.90.0: Deutschland, Rechenregeln, Nationalhymne ==");
 test("v0.90: APP_VERSION mindestens 0.90.0", versionMindestens("0.90.0"));

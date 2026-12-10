@@ -1,5 +1,25 @@
 [
   {
+    "id": "rn-119",
+    "version": "0.91.0",
+    "datum": "2026-12-10",
+    "titel": "Wörter der Woche – mit Diktat",
+    "entries": [
+      {
+        "type": "neu",
+        "text": "📝 Neu in Deutsch unter „Richtig schreiben“: Wörter der Woche – die 15 Lernwörter aus dem Heft (Montag: zusammengesetzte Nomen, Mittwoch: i oder ie, Donnerstag: Nachsilben -schaft, -keit, -nis, -ung). Leicht: das richtig geschriebene Wort finden. Schwer: Lückensätze und Fragen zu den Rechtschreib-Strategien. Jeder Tipp erklärt den Trick zum Wort."
+      },
+      {
+        "type": "neu",
+        "text": "🔊 Diktat der Woche: Das Gerät liest Wort – Satz – Wort vor, das Kind tippt das Wort und die App prüft sofort (Groß und klein zählt). Falsche Wörter werden mit markierter Fehlerstelle gezeigt und kommen am Ende noch einmal dran, bis alle sitzen. Auswahl: alle Wörter oder nur ein Tag. Ohne Sprachausgabe liest ein Erwachsener vor."
+      },
+      {
+        "type": "technik",
+        "text": "⚙️ Die Lernwörter stehen in einer Liste – nächste Woche wird nur die Liste ausgetauscht, Übung und Diktat entstehen daraus von selbst."
+      }
+    ]
+  },
+  {
     "id": "rn-118",
     "version": "0.90.0",
     "datum": "2026-12-10",

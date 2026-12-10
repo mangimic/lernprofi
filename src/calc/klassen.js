@@ -17,6 +17,7 @@ import { subjektPool, praedikatPool, gkPool } from "./aufgaben/saetze.js";
 import { umstellenPool } from "./aufgaben/satzglieder.js";
 import { KOMPASS_DEUTSCH_DATEN } from "./aufgaben/kompassDeutsch.js";
 import { HOEREN_DATEN } from "./aufgaben/hoeren.js";
+import { WOCHE_DATEN } from "./aufgaben/wochenwoerter.js";
 import { zeitPool, wortartenPool, faellePool, redePool, gwsPool } from "./aufgaben/deutschKonverter.js";
 import { EINSTUFUNG_FELDER } from "./einstufung.js";
 import { K1_MATHE_DATEN, K1_MATHE_BEREICHE } from "./aufgaben/klasse1Mathe.js";
@@ -41,6 +42,7 @@ export function deutschDaten(thema) {
     gesch: GESCH_DATEN, dd: ddPool(), doppel: doppelPool(), satzglied: umstellenPool(),
     ...KOMPASS_DEUTSCH_DATEN, // Kompass-Training (themenfrei)
     ...HOEREN_DATEN, // Hör-Detektiv (Rechtschreib-Fehlermuster)
+    ...WOCHE_DATEN, // Wörter der Woche
   };
 }
 

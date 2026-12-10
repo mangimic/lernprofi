@@ -48,6 +48,9 @@ export const WOZU = {
   sdlaender: "16 Länder, 16 Hauptstädte – damit weißt du bei jeder Reise und jeder Nachricht, wo das ist.",
   sdnachbarn: "Wer die Nachbarn kennt, weiß, wohin die Reise im Urlaub gehen kann.",
   sdnatur: "Seen, Flüsse und Berge – so liest du die Deutschlandkarte wie ein Profi.",
+  // 📝 Wörter der Woche
+  wochenwort: "Das sind DEINE Lernwörter für diese Woche – wer sie kann, schreibt das Diktat entspannt.",
+  wochendiktat: "Hören, schreiben, prüfen – genau wie im echten Diktat, nur ohne Druck.",
   // 🎵 Musik
   hymne: "Die Hymne erklingt bei jedem Länderspiel – und du kannst mitsingen und weißt, was sie bedeutet.",
 };

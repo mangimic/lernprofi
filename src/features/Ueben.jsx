@@ -17,6 +17,7 @@ import { muenzenNachRunde, aufgabenZaehlen, heutigerTag, lernspur } from "../cal
 import { missionsOpts, tagesModus } from "../calc/tagesform.js";
 import Vorgang from "./Vorgang.jsx";
 import BerichtText from "./BerichtText.jsx";
+import WochenDiktat from "./WochenDiktat.jsx";
 import { kiErklaeren } from "../ki.js";
 import { THEMEN_WELTEN } from "../calc/aufgaben/themen.js";
 import { istEmpfohlen } from "../calc/onboarding.js";
@@ -353,6 +354,7 @@ export default function Ueben() {
   // --- Modul (Vorgangsbeschreibung, Bericht): eigene Ansicht statt Runde ---
   if (runde?.typ === "modul") {
     if (runde.key === "bericht") return <BerichtText zurueck={rundeZu} />;
+    if (runde.key === "wochendiktat") return <WochenDiktat zurueck={rundeZu} />;
     return <Vorgang zurueck={rundeZu} />;
   }
 

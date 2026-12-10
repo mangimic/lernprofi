@@ -52,6 +52,7 @@ async function erstStartBisWelten(page) {
 const GRUPPE_VON = {
   lesen: "lesen",
   gk: "schreiben", gws: "schreiben", dd: "schreiben", doppel: "schreiben", strategie: "schreiben", wortfam: "schreiben", hoeren: "schreiben",
+  wochenwort: "schreiben", wochendiktat: "schreiben",
   wa: "woerter", zeit: "woerter", verbform: "woerter", steigern: "woerter", zusnomen: "woerter", faelle: "woerter",
   subj: "saetze", praed: "saetze", satzglied: "saetze", rede: "saetze",
   gesch: "texte", vorgang: "texte", bericht: "texte",
@@ -861,6 +862,44 @@ test("v0.90: Rechenregeln, Deutschland und Musik – neue Felder starten, Merk-B
     await page.getByTestId("weiter-knopf").click();
   }
   await expect(page.getByTestId("runde-ergebnis")).toContainText("10 von 10");
+});
+
+test("v0.91: Wörter der Woche – Übung startet, Diktat wiederholt falsche Wörter bis alle sitzen", async ({ page }) => {
+  await tresorAnlegen(page);
+  await page.getByTestId("nav-ueben").click();
+  await page.getByTestId("ueben-fach-deutsch").click();
+  // 📝 Übung: erste Aufgabe ist ein Lernwort
+  await deutschBereich(page, "wochenwort");
+  await expect(page.getByTestId("frage-karte")).toBeVisible();
+  await page.locator('[data-test="antwort-opt"][data-richtig="1"]').click();
+  await expect(page.getByTestId("feedback")).toContainText("Richtig");
+  await page.getByTestId("abbrechen").click();
+  // 🔊 Diktat (Montag, 5 Wörter): erst alles falsch → die App zeigt das richtige Wort
+  await deutschBereich(page, "wochendiktat");
+  await page.getByTestId("diktat-tag-Montag").click();
+  await page.getByTestId("diktat-start").click();
+  const wortZuSatz = {};
+  for (let i = 0; i < 5; i++) {
+    const satz = await page.getByTestId("diktat-satz").innerText();
+    await page.getByTestId("diktat-eingabe").fill("quatsch");
+    await page.getByTestId("diktat-pruefen").click();
+    await expect(page.getByTestId("diktat-feedback")).toContainText("am Ende noch einmal");
+    wortZuSatz[satz] = await page.getByTestId("diktat-richtig").innerText();
+    await page.getByTestId("diktat-weiter").click();
+  }
+  // Wiederholung: jetzt richtig (Enter schickt ab)
+  for (let i = 0; i < 5; i++) {
+    await expect(page.getByTestId("diktat-karte")).toContainText("Wiederholung");
+    const satz = await page.getByTestId("diktat-satz").innerText();
+    await page.getByTestId("diktat-eingabe").fill(wortZuSatz[satz]);
+    await page.getByTestId("diktat-eingabe").press("Enter");
+    await expect(page.getByTestId("diktat-feedback")).toContainText("Richtig");
+    await page.getByTestId("diktat-weiter").click();
+  }
+  await expect(page.getByTestId("diktat-ergebnis")).toContainText("0 von 5");
+  await expect(page.getByTestId("diktat-wackel")).toContainText("Honigglas");
+  await page.getByTestId("diktat-fertig").click();
+  await expect(page.getByTestId("ueben-bereiche")).toBeVisible();
 });
 
 test("Zahlenblöcke: Stellenwert-Aufgaben zeigen das Dienes-Material als Grafik", async ({ page }) => {
