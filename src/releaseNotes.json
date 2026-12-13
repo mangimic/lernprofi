@@ -1,5 +1,57 @@
 [
   {
+    "id": "rn-122",
+    "version": "0.94.0",
+    "datum": "2026-12-13",
+    "titel": "Probetest Deutschland",
+    "entries": [
+      {
+        "type": "neu",
+        "text": "📋 Neu in Sachkunde: „Probetest Deutschland“ zur Vorbereitung auf die Arbeit. 22 Aufgaben zu allen Punkten des Lernplans, gemischt wie in einer echten Arbeit: Nachbarländer, Bundesländer und Hauptstädte (vier davon zum Selberschreiben), Meere, Seen, Flüsse, Gebirge, Einwohnerzahlen und Bundeskanzler. Während des Tests gibt es keine Rückmeldung, Antworten lassen sich bis zum Abgeben ändern."
+      },
+      {
+        "type": "neu",
+        "text": "📊 Nach dem Abgeben: Auswertung je Lernplan-Punkt ohne Noten, mit „Üben“-Knopf, der direkt ins passende Übungsfeld führt. Dazu alle falschen Aufgaben mit der richtigen Lösung und einem Merksatz. „Neuer Probetest“ stellt andere Aufgaben zusammen."
+      },
+      {
+        "type": "neu",
+        "text": "🖨️ Test zum Ausdrucken: der gleiche Test als Arbeitsblatt zum Ankreuzen und Schreiben, das Lösungsblatt kommt auf eine eigene Seite."
+      },
+      {
+        "type": "verbessert",
+        "text": "✍️ „Wie heißt die Hauptstadt vom Saarland?“ statt „von Saarland“."
+      }
+    ]
+  },
+  {
+    "id": "rn-121",
+    "version": "0.93.0",
+    "datum": "2026-12-13",
+    "titel": "Hauptstädte schreiben",
+    "entries": [
+      {
+        "type": "neu",
+        "text": "✍️ Neu in Sachkunde: „Hauptstädte schreiben“ – wie auf den Arbeitsblättern „Bundesländer und ihre Hauptstädte“. Das Bundesland steht da, das Kind tippt die Hauptstadt, die App prüft jeden Buchstaben und markiert die Fehlerstelle. Falsche Städte kommen am Ende noch einmal dran. Auswahl: alle 16 oder Blatt 1 / Blatt 2, auf Wunsch mit dem Kästchen als Hilfe. Zu jeder Stadt gibt es eine Schreib-Hilfe, zum Beispiel Wiesbaden mit ie und ohne ß, Dresden mit d, Stuttgart mit tt."
+      },
+      {
+        "type": "technik",
+        "text": "⚙️ Das Diktat ist jetzt ein Baustein für beide Übungen (Wörter der Woche und Hauptstädte) – gleiche Prüfung, gleiche Wiederholung."
+      }
+    ]
+  },
+  {
+    "id": "rn-120",
+    "version": "0.92.0",
+    "datum": "2026-12-13",
+    "titel": "Wissenswertes: Deutschland",
+    "entries": [
+      {
+        "type": "neu",
+        "text": "📄 Neu in Sachkunde: „Wissenswertes: Deutschland“ nach dem Arbeitsblatt der Klasse – 83,6 Millionen Einwohner, Berlin mit 3,8 Millionen, warum es „Bundesrepublik“ heißt, NRW mit den meisten (18 Millionen) und Bremen mit den wenigsten Einwohnern (0,7 Millionen), Bundestag in Berlin, Bundeskanzler Friedrich Merz, Wahl alle vier Jahre. Stufe 1 mit kurzem Textabschnitt zum Nachlesen, Stufe 2 aus dem Kopf – dazu die Schreibweise von „Nordrhein-Westfalen“ und „Millionen“."
+      }
+    ]
+  },
+  {
     "id": "rn-119",
     "version": "0.91.0",
     "datum": "2026-12-10",

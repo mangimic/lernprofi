@@ -18,6 +18,7 @@ import { missionsOpts, tagesModus } from "../calc/tagesform.js";
 import Vorgang from "./Vorgang.jsx";
 import BerichtText from "./BerichtText.jsx";
 import WochenDiktat from "./WochenDiktat.jsx";
+import ProbeTest from "./ProbeTest.jsx";
 import { kiErklaeren } from "../ki.js";
 import { THEMEN_WELTEN } from "../calc/aufgaben/themen.js";
 import { istEmpfohlen } from "../calc/onboarding.js";
@@ -186,13 +187,18 @@ export default function Ueben() {
     setRunde(null);
     if (kamVonAussen.current) { kamVonAussen.current = false; navZurueck(); }
   };
+  // Ein Lernfeld per Schlüssel starten (Deep-Link, Probetest „Üben“)
+  const feldStarten = (key) => {
+    for (const f of faecher) {
+      const b = f.bereiche.find((x) => x.key === key);
+      if (b) { setFachId(f.id); starten(b, f); return true; }
+    }
+    return false;
+  };
   useEffect(() => {
     if (!uebenZiel || runde) return;
     kamVonAussen.current = true;
-    for (const f of faecher) {
-      const b = f.bereiche.find((x) => x.key === uebenZiel);
-      if (b) { setFachId(f.id); starten(b, f); break; }
-    }
+    feldStarten(uebenZiel);
     uebenZielSetzen(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [uebenZiel]);
@@ -355,6 +361,8 @@ export default function Ueben() {
   if (runde?.typ === "modul") {
     if (runde.key === "bericht") return <BerichtText zurueck={rundeZu} />;
     if (runde.key === "wochendiktat") return <WochenDiktat zurueck={rundeZu} />;
+    if (runde.key === "sdhauptschreiben") return <WochenDiktat art="hauptstadt" zurueck={rundeZu} />;
+    if (runde.key === "sdprobetest") return <ProbeTest zurueck={rundeZu} feldStarten={feldStarten} />;
     return <Vorgang zurueck={rundeZu} />;
   }
 

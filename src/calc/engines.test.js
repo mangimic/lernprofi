@@ -96,16 +96,18 @@ describe("aufgabenRunde", () => {
     expect(antwortRichtig(a, "3")).toBe(false);
   });
 
-  it("die echten Pools (Mathe 5 + Uhrzeit + 3 Mathekönner + 3 Rechenregeln · Sachkunde 6 + 3 Deutschland) sind gesund", () => {
+  it("die echten Pools (Mathe 5 + Uhrzeit + 3 Mathekönner + 3 Rechenregeln · Sachkunde 6 + 4 Deutschland) sind gesund", () => {
     expect(MATHE_BEREICHE.length).toBe(12); // 5 Stamm + 🕐 muhr + 🏅 mk1x1/mkgesch/mkzr + ⚖️ mgleich/mklammer/mschriftmal
-    expect(SACH_BEREICHE.length).toBe(9); // 6 Stamm + 🇩🇪 sdlaender/sdnachbarn/sdnatur
+    expect(SACH_BEREICHE.length).toBe(12); // 6 Stamm + 🇩🇪 sdprobetest (Modul)/sdwissen/sdlaender/sdhauptschreiben (Modul)/sdnachbarn/sdnatur
+    const sachPools = SACH_BEREICHE.filter((b) => b.typ !== "modul");
+    expect(sachPools.length).toBe(10);
     for (const b of MATHE_BEREICHE) expect(poolGesund(MATHE_DATEN[b.key]), b.key).toBe(true);
-    for (const b of SACH_BEREICHE) expect(poolGesund(SACH_DATEN[b.key]), b.key).toBe(true);
+    for (const b of sachPools) expect(poolGesund(SACH_DATEN[b.key]), b.key).toBe(true);
     for (const b of MATHE_BEREICHE) {
       expect(MATHE_DATEN[b.key].easy.length).toBeGreaterThanOrEqual(12);
       expect(MATHE_DATEN[b.key].hard.length).toBeGreaterThanOrEqual(12);
     }
-    for (const b of SACH_BEREICHE) {
+    for (const b of sachPools) {
       expect(SACH_DATEN[b.key].easy.length).toBeGreaterThanOrEqual(10);
       expect(SACH_DATEN[b.key].hard.length).toBeGreaterThanOrEqual(10);
     }
@@ -705,7 +707,7 @@ describe("übungs-welten & wozu-anker", () => {
     const KEYS = ["subj", "praed", "satzglied", "rede", "zeit", "wa", "faelle", "gk", "gws", "gesch", "dd", "doppel", "vorgang", "bericht",
       "mrechnen", "mzahlen", "mgeo", "mgroessen", "mdaten",
       "sstrom", "srad", "skarte", "sgemeinde", "skoerper", "szeit", "stark",
-      "mgleich", "mklammer", "mschriftmal", "sdlaender", "sdnachbarn", "sdnatur", "hymne"];
+      "mgleich", "mklammer", "mschriftmal", "sdwissen", "sdlaender", "sdnachbarn", "sdnatur", "hymne"];
     for (const k of KEYS) {
       expect(WOZU[k], k).toBeTruthy();
       expect(WOZU[k].length).toBeLessThan(120);

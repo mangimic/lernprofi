@@ -902,6 +902,86 @@ test("v0.91: Wörter der Woche – Übung startet, Diktat wiederholt falsche Wö
   await expect(page.getByTestId("ueben-bereiche")).toBeVisible();
 });
 
+test("v0.92: Wissenswertes Deutschland – Feld startet, Stufe 2 fragt die Zahlen aus dem Kopf ab", async ({ page }) => {
+  await tresorAnlegen(page);
+  await page.getByTestId("nav-ueben").click();
+  await page.getByTestId("ueben-fach-sachkunde").click();
+  await page.getByTestId("bereich-sdwissen").click();
+  // Klasse 4 startet auf Stufe 2: Frage ohne Text, Antwort 83,6 Millionen
+  await expect(page.getByTestId("frage-karte")).toContainText("Wie viele Menschen leben in Deutschland?");
+  await page.locator('[data-test="antwort-opt"][data-richtig="1"]').click();
+  await expect(page.getByTestId("feedback")).toContainText("Richtig");
+  await expect(page.locator('[data-test="antwort-opt"][data-richtig="1"]')).toContainText("83,6 Millionen");
+});
+
+test("v0.93: Hauptstädte schreiben – Blatt 2, Kästchen hilft, falsche Städte kommen wieder", async ({ page }) => {
+  await tresorAnlegen(page);
+  await page.getByTestId("nav-ueben").click();
+  await page.getByTestId("ueben-fach-sachkunde").click();
+  await page.getByTestId("bereich-sdhauptschreiben").click();
+  await page.getByTestId("diktat-tag-Blatt 2").click();
+  await page.getByTestId("diktat-start").click();
+  // Kästchen mit den 8 Städten von Blatt 2
+  await page.getByTestId("diktat-kaestchen").click();
+  await expect(page.getByTestId("diktat-kaestchen-inhalt")).toContainText("Magdeburg");
+  const stadtZuLand = {};
+  for (let i = 0; i < 8; i++) {
+    const frage = await page.getByTestId("diktat-satz").innerText();
+    expect(frage).toMatch(/^Wie heißt die Hauptstadt vo[nm] /); // „vom Saarland“ seit v0.94
+    await page.getByTestId("diktat-eingabe").fill("Marktebrrg");
+    await page.getByTestId("diktat-pruefen").click();
+    stadtZuLand[frage] = await page.getByTestId("diktat-richtig").innerText();
+    await page.getByTestId("diktat-weiter").click();
+  }
+  for (let i = 0; i < 8; i++) {
+    const frage = await page.getByTestId("diktat-satz").innerText();
+    await page.getByTestId("diktat-eingabe").fill(stadtZuLand[frage]);
+    await page.getByTestId("diktat-eingabe").press("Enter");
+    await expect(page.getByTestId("diktat-feedback")).toContainText("Richtig");
+    await page.getByTestId("diktat-weiter").click();
+  }
+  await expect(page.getByTestId("diktat-ergebnis")).toContainText("0 von 8");
+  expect(Object.values(stadtZuLand).sort()).toEqual(["Dresden", "Düsseldorf", "Erfurt", "Hannover", "Kiel", "Magdeburg", "Mainz", "Saarbrücken"]);
+});
+
+test("v0.94: Probetest Deutschland – ohne Rückmeldung bis zum Abgeben, Auswertung je Lernplan-Punkt, Üben-Knopf, Druck mit Lösungen", async ({ page }) => {
+  await tresorAnlegen(page);
+  await page.getByTestId("nav-ueben").click();
+  await page.getByTestId("ueben-fach-sachkunde").click();
+  await page.getByTestId("bereich-sdprobetest").click();
+  await expect(page.getByTestId("probe-themen")).toContainText("Nachbarländer");
+  // Druckversion: 22 Aufgaben und Lösungsblatt
+  await page.getByTestId("probe-druckansicht").click();
+  await expect(page.locator('[data-test="probe-blatt"] .vg-kasten').first()).toBeVisible();
+  await expect(page.getByTestId("probe-loesungen")).toContainText("22.");
+  await page.getByTestId("probe-druck-zurueck").click();
+
+  await page.getByTestId("probe-start").click();
+  for (let i = 0; i < 22; i++) {
+    await expect(page.getByTestId("probe-fortschritt")).toContainText(`Aufgabe ${i + 1} von 22`);
+    if (await page.getByTestId("probe-option").count()) {
+      await page.locator('[data-test="probe-option"][data-richtig="1"]').click();
+      await expect(page.locator('[data-test="probe-option"][aria-pressed="true"]')).toHaveCount(1);
+    } else {
+      await expect(page.getByTestId("probe-frage")).toContainText("Schreibe die Hauptstadt");
+      await page.getByTestId("probe-eingabe").fill("quatsch");
+    }
+    // keine Rückmeldung während des Tests
+    await expect(page.getByTestId("feedback")).toHaveCount(0);
+    if (i < 21) await page.getByTestId("probe-weiter").click();
+  }
+  await expect(page.getByTestId("probe-offen")).toHaveCount(0);
+  await page.getByTestId("probe-abgeben").click();
+  await expect(page.getByTestId("probe-punkte")).toContainText("18 von 22");
+  await expect(page.getByTestId("probe-thema-laender")).toContainText("2 von 6");
+  await expect(page.getByTestId("probe-thema-nachbarn")).toContainText("3 von 3");
+  await expect(page.getByTestId("probe-ueben-nachbarn")).toHaveCount(0);
+  await expect(page.getByTestId("probe-falsch")).toContainText("quatsch");
+  // Üben-Knopf führt direkt zum Schreib-Training der Hauptstädte
+  await page.getByTestId("probe-ueben-laender").click();
+  await expect(page.getByTestId("wochendiktat")).toContainText("Hauptstädte schreiben");
+});
+
 test("Zahlenblöcke: Stellenwert-Aufgaben zeigen das Dienes-Material als Grafik", async ({ page }) => {
   await tresorAnlegen(page);
   await page.getByTestId("nav-ueben").click();

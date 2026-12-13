@@ -216,6 +216,7 @@ button > svg { vertical-align: -0.2em; margin-right: 2px; }
     background: #fff !important; color: #000; }
   body[data-druck] .vg-zeile { border-bottom-color: #888; }
   body[data-druck] .vg-kasten { border-color: #555; }
+  body[data-druck] .pt-seitenumbruch { break-before: page; }
 }
 
 /* 🔊 Lautsprecher-Knopf in den Spielen (Klasse 1/2, v0.87) */
