@@ -112,8 +112,9 @@ describe("⚖️ Rechenregeln (Klasse 4)", () => {
 
 describe("🇩🇪 Deutschland (Sachkunde Klasse 4)", () => {
   it("vier Übungs-Felder (gesund, 12 + 12) und das Schreib-Modul „Hauptstädte schreiben“", () => {
-    expect(DL_BEREICHE.map((b) => b.key)).toEqual(["sdwissen", "sdlaender", "sdhauptschreiben", "sdnachbarn", "sdnatur"]);
+    expect(DL_BEREICHE.map((b) => b.key)).toEqual(["sdprobetest", "sdwissen", "sdlaender", "sdhauptschreiben", "sdnachbarn", "sdnatur"]);
     expect(DL_BEREICHE.find((b) => b.key === "sdhauptschreiben").typ).toBe("modul");
+    expect(DL_BEREICHE.find((b) => b.key === "sdprobetest").typ).toBe("modul");
     for (const b of DL_BEREICHE.filter((x) => x.typ !== "modul")) {
       expect(poolGesund(DL_DATEN[b.key]), b.key).toBe(true);
       expect(DL_DATEN[b.key].easy.length).toBeGreaterThanOrEqual(12);

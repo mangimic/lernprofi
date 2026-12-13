@@ -46,6 +46,7 @@ export const WOZU = {
   mschriftmal: "Schriftlich malnehmen schafft auch riesige Zahlen – ganz ohne Taschenrechner.",
   // 🇩🇪 Deutschland
   sdwissen: "Die wichtigsten Zahlen über Deutschland – wer sie kennt, kann bei jeder Nachricht mitreden.",
+  sdprobetest: "Einmal alles wie in der echten Arbeit – danach weißt du genau, was du noch üben solltest.",
   sdhauptschreiben: "Wer die Hauptstädte richtig schreiben kann, holt sich im Test jeden Punkt.",
   sdlaender: "16 Länder, 16 Hauptstädte – damit weißt du bei jeder Reise und jeder Nachricht, wo das ist.",
   sdnachbarn: "Wer die Nachbarn kennt, weiß, wohin die Reise im Urlaub gehen kann.",

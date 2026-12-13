@@ -98,7 +98,7 @@ describe("aufgabenRunde", () => {
 
   it("die echten Pools (Mathe 5 + Uhrzeit + 3 Mathekönner + 3 Rechenregeln · Sachkunde 6 + 4 Deutschland) sind gesund", () => {
     expect(MATHE_BEREICHE.length).toBe(12); // 5 Stamm + 🕐 muhr + 🏅 mk1x1/mkgesch/mkzr + ⚖️ mgleich/mklammer/mschriftmal
-    expect(SACH_BEREICHE.length).toBe(11); // 6 Stamm + 🇩🇪 sdwissen/sdlaender/sdhauptschreiben (Modul)/sdnachbarn/sdnatur
+    expect(SACH_BEREICHE.length).toBe(12); // 6 Stamm + 🇩🇪 sdprobetest (Modul)/sdwissen/sdlaender/sdhauptschreiben (Modul)/sdnachbarn/sdnatur
     const sachPools = SACH_BEREICHE.filter((b) => b.typ !== "modul");
     expect(sachPools.length).toBe(10);
     for (const b of MATHE_BEREICHE) expect(poolGesund(MATHE_DATEN[b.key]), b.key).toBe(true);

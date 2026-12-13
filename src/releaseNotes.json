@@ -1,5 +1,29 @@
 [
   {
+    "id": "rn-122",
+    "version": "0.94.0",
+    "datum": "2026-12-13",
+    "titel": "Probetest Deutschland",
+    "entries": [
+      {
+        "type": "neu",
+        "text": "📋 Neu in Sachkunde: „Probetest Deutschland“ zur Vorbereitung auf die Arbeit. 22 Aufgaben zu allen Punkten des Lernplans, gemischt wie in einer echten Arbeit: Nachbarländer, Bundesländer und Hauptstädte (vier davon zum Selberschreiben), Meere, Seen, Flüsse, Gebirge, Einwohnerzahlen und Bundeskanzler. Während des Tests gibt es keine Rückmeldung, Antworten lassen sich bis zum Abgeben ändern."
+      },
+      {
+        "type": "neu",
+        "text": "📊 Nach dem Abgeben: Auswertung je Lernplan-Punkt ohne Noten, mit „Üben“-Knopf, der direkt ins passende Übungsfeld führt. Dazu alle falschen Aufgaben mit der richtigen Lösung und einem Merksatz. „Neuer Probetest“ stellt andere Aufgaben zusammen."
+      },
+      {
+        "type": "neu",
+        "text": "🖨️ Test zum Ausdrucken: der gleiche Test als Arbeitsblatt zum Ankreuzen und Schreiben, das Lösungsblatt kommt auf eine eigene Seite."
+      },
+      {
+        "type": "verbessert",
+        "text": "✍️ „Wie heißt die Hauptstadt vom Saarland?“ statt „von Saarland“."
+      }
+    ]
+  },
+  {
     "id": "rn-121",
     "version": "0.93.0",
     "datum": "2026-12-13",

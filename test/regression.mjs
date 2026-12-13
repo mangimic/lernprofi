@@ -36,6 +36,24 @@ function versionMindestens(v) {
 }
 const releaseNoteVorhanden = (id) => JSON.parse(quelle("src/releaseNotes.json")).some((r) => r.id === id);
 
+// ---------- v0.94.0: Probetest Deutschland ----------
+console.log("== v0.94.0: Probetest Deutschland ==");
+test("v0.94: APP_VERSION mindestens 0.94.0", versionMindestens("0.94.0"));
+test("v0.94: Release-Note rn-122 vorhanden", releaseNoteVorhanden("rn-122"));
+test("v0.94: Probetest aus allen Lernplan-Punkten, Modul in Sachkunde, Auswertung mit Üben-Knopf, Druck mit Lösungen, getestet, Smoke", (() => {
+  const p = quelle("src/calc/probetest.js");
+  const v = quelle("src/features/ProbeTest.jsx");
+  return p.includes("export const PROBE_THEMEN") && p.includes("export function probetestErstellen") && p.includes("export function probetestAuswerten")
+    && ["nachbarn", "laender", "meere", "seen", "fluesse", "gebirge", "zahlen", "regierung"].every((k) => p.includes(`key: "${k}"`))
+    && quelle("src/calc/aufgaben/deutschland.js").includes('key: "sdprobetest"')
+    && quelle("src/features/Ueben.jsx").includes("<ProbeTest") && quelle("src/features/Ueben.jsx").includes("const feldStarten")
+    && v.includes("probe-ueben-") && v.includes("probe-loesungen") && v.includes("vg-druck")
+    && quelle("src/styles/tokens.css").includes(".pt-seitenumbruch")
+    && quelle("src/calc/wozu.js").includes("sdprobetest:")
+    && quelle("src/calc/probetest.test.js").includes("Probetest")
+    && quelle("e2e/smoke.spec.js").includes("bereich-sdprobetest");
+})());
+
 // ---------- v0.93.0: Hauptstädte schreiben ----------
 console.log("== v0.93.0: Hauptstädte schreiben ==");
 test("v0.93: APP_VERSION mindestens 0.93.0", versionMindestens("0.93.0"));

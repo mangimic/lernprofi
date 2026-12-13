@@ -162,6 +162,7 @@ export const HAUPTSTAEDTE = [
 ];
 
 export const DL_BEREICHE = [
+  { key: "sdprobetest", emoji: "📋", name: "Probetest Deutschland", typ: "modul" },
   { key: "sdwissen", emoji: "📄", name: "Wissenswertes: Deutschland" },
   { key: "sdlaender", emoji: "🏙️", name: "Bundesländer & Hauptstädte" },
   { key: "sdhauptschreiben", emoji: "✍️", name: "Hauptstädte schreiben", typ: "modul" },

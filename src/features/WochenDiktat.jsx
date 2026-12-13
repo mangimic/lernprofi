@@ -8,6 +8,7 @@ import { vorlesbar, vorlesen, vorleseStopp } from "../vorlesen.js";
 import { muenzenNachRunde, aufgabenZaehlen } from "../calc/lerntage.js";
 import { missionsOpts } from "../calc/tagesform.js";
 import { HAUPTSTAEDTE, HAUPTSTADT_BLAETTER } from "../calc/aufgaben/deutschland.js";
+import { vonLand } from "../calc/probetest.js";
 import VorleseKnopf from "./VorleseKnopf.jsx";
 
 /* 🔊 DIKTAT (Schreib-Training mit Prüfung) – zwei Arten:
@@ -27,7 +28,7 @@ const ARTEN = {
   hauptstadt: {
     titel: "✍️ Hauptstädte schreiben", woerter: HAUPTSTAEDTE, gruppen: HAUPTSTADT_BLAETTER, vorlesen: false, kaestchen: true,
     intro: "Wie auf dem Arbeitsblatt: Das Bundesland steht da – du schreibst die Hauptstadt. Achte auf jeden Buchstaben!",
-    liste: "Alle Bundesländer und Hauptstädte", frage: (w) => `Wie heißt die Hauptstadt von ${w.land}?`,
+    liste: "Alle Bundesländer und Hauptstädte", frage: (w) => `Wie heißt die Hauptstadt ${vonLand(w.land)}?`,
     zeile: (w) => `${w.land}: ${w.wort}`, start: "Los geht's", protokoll: "Hauptstädte schreiben",
   },
 };
