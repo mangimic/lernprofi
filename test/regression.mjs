@@ -36,6 +36,19 @@ function versionMindestens(v) {
 }
 const releaseNoteVorhanden = (id) => JSON.parse(quelle("src/releaseNotes.json")).some((r) => r.id === id);
 
+// ---------- v0.92.0: Wissenswertes Deutschland ----------
+console.log("== v0.92.0: Wissenswertes Deutschland ==");
+test("v0.92: APP_VERSION mindestens 0.92.0", versionMindestens("0.92.0"));
+test("v0.92: Release-Note rn-120 vorhanden", releaseNoteVorhanden("rn-120"));
+test("v0.92: Feld sdwissen mit den Zahlen des Arbeitsblatts, verdrahtet, getestet, Smoke", (() => {
+  const d = quelle("src/calc/aufgaben/deutschland.js");
+  return d.includes("sdwissen: {") && d.includes('key: "sdwissen"')
+    && ["83,6 Millionen", "3,8 Millionen", "0,7 Millionen", "Nordrhein-Westfalen"].every((z) => d.includes(z))
+    && quelle("src/calc/wozu.js").includes("sdwissen:")
+    && quelle("src/calc/rechenregeln.test.js").includes("DL_DATEN.sdwissen")
+    && quelle("e2e/smoke.spec.js").includes("bereich-sdwissen");
+})());
+
 // ---------- v0.91.0: Wörter der Woche ----------
 console.log("== v0.91.0: Wörter der Woche ==");
 test("v0.91: APP_VERSION mindestens 0.91.0", versionMindestens("0.91.0"));

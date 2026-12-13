@@ -109,8 +109,8 @@ describe("⚖️ Rechenregeln (Klasse 4)", () => {
 });
 
 describe("🇩🇪 Deutschland (Sachkunde Klasse 4)", () => {
-  it("drei Felder, gesund, mit mindestens 12 + 12 Aufgaben", () => {
-    expect(DL_BEREICHE.map((b) => b.key)).toEqual(["sdlaender", "sdnachbarn", "sdnatur"]);
+  it("vier Felder, gesund, mit mindestens 12 + 12 Aufgaben", () => {
+    expect(DL_BEREICHE.map((b) => b.key)).toEqual(["sdwissen", "sdlaender", "sdnachbarn", "sdnatur"]);
     for (const b of DL_BEREICHE) {
       expect(poolGesund(DL_DATEN[b.key]), b.key).toBe(true);
       expect(DL_DATEN[b.key].easy.length).toBeGreaterThanOrEqual(12);
@@ -132,6 +132,21 @@ describe("🇩🇪 Deutschland (Sachkunde Klasse 4)", () => {
       "83 Millionen", "Bundeskanzler", "Friedrich Merz"]) {
       expect(text, w).toContain(w);
     }
+  });
+
+  it("📄 Wissenswertes: die Zahlen des Arbeitsblatts stimmen und stehen im leichten Teil im Textabschnitt", () => {
+    const text = JSON.stringify(DL_DATEN.sdwissen);
+    for (const z of ["83,6 Millionen", "3,8 Millionen", "18 Millionen", "0,7 Millionen", "vier Jahre", "Friedrich Merz", "16 Bundesländern"]) {
+      expect(text, z).toContain(z);
+    }
+    // leicht: Antwort steht im Abschnitt (Lesen und Finden)
+    for (const a of DL_DATEN.sdwissen.easy) {
+      expect(a.kontext, a.f).toBeTruthy();
+      const kern = a.r.replace(/^(etwa|ca\.|In|Weil es|Die|Alle) /i, "").split(" ")[0].toLowerCase();
+      expect(a.kontext.toLowerCase(), a.f).toContain(kern);
+    }
+    // schwer: aus dem Kopf, ohne Text
+    for (const a of DL_DATEN.sdwissen.hard) expect(a.kontext, a.f).toBeUndefined();
   });
 
   it("Merk-Karten zeigen nur bekannte Punkte", () => {

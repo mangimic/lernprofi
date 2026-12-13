@@ -1,5 +1,17 @@
 [
   {
+    "id": "rn-120",
+    "version": "0.92.0",
+    "datum": "2026-12-13",
+    "titel": "Wissenswertes: Deutschland",
+    "entries": [
+      {
+        "type": "neu",
+        "text": "📄 Neu in Sachkunde: „Wissenswertes: Deutschland“ nach dem Arbeitsblatt der Klasse – 83,6 Millionen Einwohner, Berlin mit 3,8 Millionen, warum es „Bundesrepublik“ heißt, NRW mit den meisten (18 Millionen) und Bremen mit den wenigsten Einwohnern (0,7 Millionen), Bundestag in Berlin, Bundeskanzler Friedrich Merz, Wahl alle vier Jahre. Stufe 1 mit kurzem Textabschnitt zum Nachlesen, Stufe 2 aus dem Kopf – dazu die Schreibweise von „Nordrhein-Westfalen“ und „Millionen“."
+      }
+    ]
+  },
+  {
     "id": "rn-119",
     "version": "0.91.0",
     "datum": "2026-12-10",

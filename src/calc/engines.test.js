@@ -96,9 +96,9 @@ describe("aufgabenRunde", () => {
     expect(antwortRichtig(a, "3")).toBe(false);
   });
 
-  it("die echten Pools (Mathe 5 + Uhrzeit + 3 Mathekönner + 3 Rechenregeln · Sachkunde 6 + 3 Deutschland) sind gesund", () => {
+  it("die echten Pools (Mathe 5 + Uhrzeit + 3 Mathekönner + 3 Rechenregeln · Sachkunde 6 + 4 Deutschland) sind gesund", () => {
     expect(MATHE_BEREICHE.length).toBe(12); // 5 Stamm + 🕐 muhr + 🏅 mk1x1/mkgesch/mkzr + ⚖️ mgleich/mklammer/mschriftmal
-    expect(SACH_BEREICHE.length).toBe(9); // 6 Stamm + 🇩🇪 sdlaender/sdnachbarn/sdnatur
+    expect(SACH_BEREICHE.length).toBe(10); // 6 Stamm + 🇩🇪 sdwissen/sdlaender/sdnachbarn/sdnatur
     for (const b of MATHE_BEREICHE) expect(poolGesund(MATHE_DATEN[b.key]), b.key).toBe(true);
     for (const b of SACH_BEREICHE) expect(poolGesund(SACH_DATEN[b.key]), b.key).toBe(true);
     for (const b of MATHE_BEREICHE) {
@@ -705,7 +705,7 @@ describe("übungs-welten & wozu-anker", () => {
     const KEYS = ["subj", "praed", "satzglied", "rede", "zeit", "wa", "faelle", "gk", "gws", "gesch", "dd", "doppel", "vorgang", "bericht",
       "mrechnen", "mzahlen", "mgeo", "mgroessen", "mdaten",
       "sstrom", "srad", "skarte", "sgemeinde", "skoerper", "szeit", "stark",
-      "mgleich", "mklammer", "mschriftmal", "sdlaender", "sdnachbarn", "sdnatur", "hymne"];
+      "mgleich", "mklammer", "mschriftmal", "sdwissen", "sdlaender", "sdnachbarn", "sdnatur", "hymne"];
     for (const k of KEYS) {
       expect(WOZU[k], k).toBeTruthy();
       expect(WOZU[k].length).toBeLessThan(120);

@@ -902,6 +902,18 @@ test("v0.91: Wörter der Woche – Übung startet, Diktat wiederholt falsche Wö
   await expect(page.getByTestId("ueben-bereiche")).toBeVisible();
 });
 
+test("v0.92: Wissenswertes Deutschland – Feld startet, Stufe 2 fragt die Zahlen aus dem Kopf ab", async ({ page }) => {
+  await tresorAnlegen(page);
+  await page.getByTestId("nav-ueben").click();
+  await page.getByTestId("ueben-fach-sachkunde").click();
+  await page.getByTestId("bereich-sdwissen").click();
+  // Klasse 4 startet auf Stufe 2: Frage ohne Text, Antwort 83,6 Millionen
+  await expect(page.getByTestId("frage-karte")).toContainText("Wie viele Menschen leben in Deutschland?");
+  await page.locator('[data-test="antwort-opt"][data-richtig="1"]').click();
+  await expect(page.getByTestId("feedback")).toContainText("Richtig");
+  await expect(page.locator('[data-test="antwort-opt"][data-richtig="1"]')).toContainText("83,6 Millionen");
+});
+
 test("Zahlenblöcke: Stellenwert-Aufgaben zeigen das Dienes-Material als Grafik", async ({ page }) => {
   await tresorAnlegen(page);
   await page.getByTestId("nav-ueben").click();

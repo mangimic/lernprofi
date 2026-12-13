@@ -11,6 +11,39 @@
 const karte = (punkt, name) => ({ art: "dkarte", punkt, name });
 
 export const DL_DATEN = {
+  /* 📄 Wissenswertes: Deutschland – nach dem Arbeitsblatt der Klasse.
+     leicht: mit kurzem Textabschnitt (lesen und finden) · schwer: aus dem Kopf.
+     Die Abschnitte sind eigene, kurze Sätze mit den Zahlen des Blatts. */
+  sdwissen: {
+    easy: [
+      {kontext:"Deutschland ist eines der größten Länder in Europa. Hier leben insgesamt 83,6 Millionen Menschen.", f:"Wie viele Menschen leben in Deutschland?", r:"83,6 Millionen", x:["8,36 Millionen","3,8 Millionen"], tipp:"83,6 Millionen – das ist die Zahl für ganz Deutschland. 3,8 Millionen leben nur in Berlin."},
+      {kontext:"Deutschland ist eines der größten Länder in Europa. Hier leben insgesamt 83,6 Millionen Menschen.", f:"Auf welchem Kontinent liegt Deutschland?", r:"Europa", x:["Asien","Afrika"], tipp:"Deutschland liegt mitten in Europa."},
+      {kontext:"Etwa 3,8 Millionen Menschen leben in der Hauptstadt Berlin.", f:"Wie viele Menschen leben in Berlin?", r:"etwa 3,8 Millionen", x:["etwa 83,6 Millionen","etwa 0,7 Millionen"], tipp:"Berlin: 3,8 Millionen. Merk dir: Die Hauptstadt hat die 3 und die 8 – wie in 83, nur andersherum."},
+      {kontext:"Deutschland heißt auch „Bundesrepublik Deutschland“. Das kommt daher, dass es aus 16 Bundesländern besteht.", f:"Warum heißt Deutschland auch „Bundesrepublik Deutschland“?", r:"Weil es aus 16 Bundesländern besteht", x:["Weil es einen Bundestrainer hat","Weil es das größte Land der Welt ist"], tipp:"Die 16 Bundesländer bilden zusammen einen Bund – die Bundesrepublik."},
+      {kontext:"In Nordrhein-Westfalen (NRW) leben die meisten Menschen: ungefähr 18 Millionen.", f:"Welches Bundesland hat die meisten Einwohner?", r:"Nordrhein-Westfalen", x:["Bayern","Berlin"], tipp:"NRW hat die meisten Einwohner. Bayern ist das größte Land nach der Fläche – nicht verwechseln!"},
+      {kontext:"In Nordrhein-Westfalen (NRW) leben die meisten Menschen: ungefähr 18 Millionen.", f:"Wie viele Menschen leben ungefähr in NRW?", r:"18 Millionen", x:["3,8 Millionen","83,6 Millionen"], tipp:"NRW: rund 18 Millionen – mehr als jedes andere Bundesland."},
+      {kontext:"In Bremen leben die wenigsten Menschen: weniger als eine Million, nämlich 0,7 Millionen.", f:"Welches Bundesland hat die wenigsten Einwohner?", r:"Bremen", x:["Saarland","Berlin"], tipp:"Bremen hat nur 0,7 Millionen Einwohner – das ist weniger als eine Million."},
+      {kontext:"In Bremen leben die wenigsten Menschen: weniger als eine Million, nämlich 0,7 Millionen.", f:"Wie viele Menschen leben in Bremen?", r:"0,7 Millionen", x:["7 Millionen","18 Millionen"], tipp:"0,7 Millionen – also weniger als eine Million (genau: 700 000)."},
+      {kontext:"Der Bundestag ist in der Hauptstadt Berlin. Dort arbeiten die Politikerinnen und Politiker, die das Land regieren.", f:"Wo ist der Bundestag?", r:"In Berlin", x:["In Bonn","In Stuttgart"], tipp:"Bundestag und Regierung arbeiten in der Hauptstadt Berlin."},
+      {kontext:"Zur Regierung gehören die gewählten Parteien und der Bundeskanzler. Der Bundeskanzler heißt Friedrich Merz.", f:"Wer ist der derzeitige Bundeskanzler?", r:"Friedrich Merz", x:["Olaf Scholz","Angela Merkel"], tipp:"Friedrich Merz. Angela Merkel und Olaf Scholz waren früher Bundeskanzler."},
+      {kontext:"Der Bundestag wird normalerweise alle vier Jahre neu gewählt.", f:"Wie oft wird der Bundestag neu gewählt?", r:"Alle vier Jahre", x:["Jedes Jahr","Alle zehn Jahre"], tipp:"Alle 4 Jahre ist Bundestagswahl."},
+      {kontext:"Der Bundestag wird normalerweise alle vier Jahre von den Menschen in Deutschland neu gewählt.", f:"Wer wählt den Bundestag?", r:"Die Menschen in Deutschland", x:["Der Bundeskanzler","Der Bundespräsident allein"], tipp:"Gewählt wird vom Volk – genauer: von den Erwachsenen mit deutschem Pass ab 18 Jahren."},
+    ],
+    hard: [
+      {f:"Wie viele Menschen leben in Deutschland?", r:"83,6 Millionen", x:["38,6 Millionen","836 Millionen"], tipp:"83,6 Millionen – eine 8, eine 3, Komma 6."},
+      {f:"Wie viele Menschen leben in der Hauptstadt Berlin?", r:"etwa 3,8 Millionen", x:["etwa 8,3 Millionen","etwa 18 Millionen"], tipp:"Berlin: 3,8 Millionen. 18 Millionen leben in ganz NRW."},
+      {f:"Welche Zahl gehört zu Nordrhein-Westfalen?", r:"ca. 18 Millionen Einwohner", x:["ca. 0,7 Millionen Einwohner","ca. 3,8 Millionen Einwohner"], tipp:"NRW: 18 Millionen · Berlin: 3,8 Millionen · Bremen: 0,7 Millionen."},
+      {f:"Wie viel sind 0,7 Millionen?", r:"700 000", x:["7 000 000","70 000"], tipp:"Eine Million = 1 000 000. Davon 7 Zehntel = 700 000 – weniger als eine Million."},
+      {f:"Ordne nach Einwohnern – von den meisten zu den wenigsten:", r:"Deutschland – NRW – Berlin – Bremen", x:["Deutschland – Berlin – NRW – Bremen","NRW – Deutschland – Bremen – Berlin"], tipp:"83,6 Mio. – 18 Mio. – 3,8 Mio. – 0,7 Mio."},
+      {f:"Welches Bundesland hat die wenigsten Einwohner?", r:"Bremen", x:["Saarland","Hamburg"], tipp:"Bremen mit 0,7 Millionen – als einziges Bundesland unter einer Million."},
+      {f:"Wie oft wählen die Menschen in Deutschland den Bundestag normalerweise neu?", r:"Alle 4 Jahre", x:["Alle 2 Jahre","Alle 6 Jahre"], tipp:"Alle 4 Jahre ist Bundestagswahl."},
+      {f:"In welcher Stadt arbeiten Bundestag und Regierung?", r:"Berlin", x:["Bonn","Frankfurt am Main"], tipp:"In der Hauptstadt Berlin. Bonn war früher die Hauptstadt von Westdeutschland."},
+      {f:"Warum ist Berlin etwas Besonderes?", r:"Berlin ist Hauptstadt UND eines der 16 Bundesländer", x:["In Berlin leben die meisten Menschen","Berlin liegt am Meer"], tipp:"Berlin ist ein Stadtstaat: Stadt und Bundesland zugleich – wie Hamburg und Bremen."},
+      {f:"Wie schreibt man das Bundesland mit den meisten Einwohnern richtig?", r:"Nordrhein-Westfalen", x:["Nordreinwestfalen","Nordrhein Westfalen"], tipp:"Nord + Rhein (der Fluss, mit h!) – Bindestrich – Westfalen."},
+      {f:"Welches Wort ist richtig geschrieben?", r:"Millionen", x:["Milionen","millionen"], tipp:"Mil-li-o-nen: zwei l. Und groß, denn es ist ein Nomen: die Million."},
+      {f:"Welcher Steckbrief stimmt?", r:"Berlin: Hauptstadt, ca. 3,8 Millionen Einwohner", x:["Berlin: Hauptstadt, ca. 18 Millionen Einwohner","Bremen: Hauptstadt, ca. 3,8 Millionen Einwohner"], tipp:"Berlin ist die Hauptstadt und hat rund 3,8 Millionen Einwohner."},
+    ],
+  },
   sdlaender: {
     easy: [
       {f:"Wie viele Bundesländer hat Deutschland?", r:"16", x:["12","20"], tipp:"16 Bundesländer – Baden-Württemberg ist eines davon."},
@@ -49,7 +82,7 @@ export const DL_DATEN = {
       {f:"Welches Nachbarland hat die Hauptstadt Paris?", r:"Frankreich", x:["Belgien","Schweiz"], tipp:"Frankreich liegt im Westen – und grenzt direkt an Baden-Württemberg."},
       {f:"Welche zwei Meere grenzen an Deutschland?", r:"Nordsee und Ostsee", x:["Mittelmeer und Nordsee","Ostsee und Schwarzes Meer"], tipp:"Oben links die Nordsee, oben rechts die Ostsee – dazwischen Schleswig-Holstein.", merkbild:karte("n","Nord- und Ostsee")},
       {f:"An welchem Meer gibt es Ebbe und Flut und das Wattenmeer?", r:"An der Nordsee", x:["An der Ostsee","Am Bodensee"], tipp:"In der Nordsee geht das Wasser zweimal am Tag weg und kommt wieder: Ebbe und Flut."},
-      {f:"Wie viele Menschen leben ungefähr in Deutschland?", r:"ca. 83 Millionen", x:["ca. 8 Millionen","ca. 830 Millionen"], tipp:"Rund 83 Millionen Menschen – so viele wie in keinem anderen Land der EU."},
+      {f:"Wie viele Menschen leben ungefähr in Deutschland?", r:"ca. 83 Millionen", x:["ca. 8 Millionen","ca. 830 Millionen"], tipp:"Genau sind es 83,6 Millionen Menschen – so viele wie in keinem anderen Land der EU."},
       {f:"Wie heißt die Hauptstadt von Deutschland?", r:"Berlin", x:["Bonn","Frankfurt am Main"], tipp:"Berlin – dort arbeiten Bundestag und Bundesregierung. Bonn war früher die Hauptstadt von Westdeutschland.", merkbild:karte("no","Berlin")},
       {f:"Wer leitet die Bundesregierung?", r:"Der Bundeskanzler", x:["Der Bundespräsident","Der Bürgermeister von Berlin"], tipp:"Der Bundeskanzler (oder die Bundeskanzlerin) ist der Chef der Regierung."},
       {f:"Wie heißt der Bundeskanzler (Stand: Dezember 2026)?", r:"Friedrich Merz", x:["Olaf Scholz","Frank-Walter Steinmeier"], tipp:"Friedrich Merz ist seit Mai 2025 Bundeskanzler. Olaf Scholz war es davor, Frank-Walter Steinmeier ist der Bundespräsident."},
@@ -105,6 +138,7 @@ export const DL_DATEN = {
 };
 
 export const DL_BEREICHE = [
+  { key: "sdwissen", emoji: "📄", name: "Wissenswertes: Deutschland" },
   { key: "sdlaender", emoji: "🏙️", name: "Bundesländer & Hauptstädte" },
   { key: "sdnachbarn", emoji: "🧭", name: "Nachbarländer, Meere & Steckbrief" },
   { key: "sdnatur", emoji: "⛰️", name: "Seen, Flüsse & Gebirge" },

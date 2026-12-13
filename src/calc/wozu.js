@@ -45,6 +45,7 @@ export const WOZU = {
   mklammer: "Wer die Rechenregeln kennt, rechnet lange Aufgaben richtig – Schritt für Schritt.",
   mschriftmal: "Schriftlich malnehmen schafft auch riesige Zahlen – ganz ohne Taschenrechner.",
   // 🇩🇪 Deutschland
+  sdwissen: "Die wichtigsten Zahlen über Deutschland – wer sie kennt, kann bei jeder Nachricht mitreden.",
   sdlaender: "16 Länder, 16 Hauptstädte – damit weißt du bei jeder Reise und jeder Nachricht, wo das ist.",
   sdnachbarn: "Wer die Nachbarn kennt, weiß, wohin die Reise im Urlaub gehen kann.",
   sdnatur: "Seen, Flüsse und Berge – so liest du die Deutschlandkarte wie ein Profi.",
