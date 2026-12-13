@@ -98,14 +98,16 @@ describe("aufgabenRunde", () => {
 
   it("die echten Pools (Mathe 5 + Uhrzeit + 3 Mathekönner + 3 Rechenregeln · Sachkunde 6 + 4 Deutschland) sind gesund", () => {
     expect(MATHE_BEREICHE.length).toBe(12); // 5 Stamm + 🕐 muhr + 🏅 mk1x1/mkgesch/mkzr + ⚖️ mgleich/mklammer/mschriftmal
-    expect(SACH_BEREICHE.length).toBe(10); // 6 Stamm + 🇩🇪 sdwissen/sdlaender/sdnachbarn/sdnatur
+    expect(SACH_BEREICHE.length).toBe(11); // 6 Stamm + 🇩🇪 sdwissen/sdlaender/sdhauptschreiben (Modul)/sdnachbarn/sdnatur
+    const sachPools = SACH_BEREICHE.filter((b) => b.typ !== "modul");
+    expect(sachPools.length).toBe(10);
     for (const b of MATHE_BEREICHE) expect(poolGesund(MATHE_DATEN[b.key]), b.key).toBe(true);
-    for (const b of SACH_BEREICHE) expect(poolGesund(SACH_DATEN[b.key]), b.key).toBe(true);
+    for (const b of sachPools) expect(poolGesund(SACH_DATEN[b.key]), b.key).toBe(true);
     for (const b of MATHE_BEREICHE) {
       expect(MATHE_DATEN[b.key].easy.length).toBeGreaterThanOrEqual(12);
       expect(MATHE_DATEN[b.key].hard.length).toBeGreaterThanOrEqual(12);
     }
-    for (const b of SACH_BEREICHE) {
+    for (const b of sachPools) {
       expect(SACH_DATEN[b.key].easy.length).toBeGreaterThanOrEqual(10);
       expect(SACH_DATEN[b.key].hard.length).toBeGreaterThanOrEqual(10);
     }

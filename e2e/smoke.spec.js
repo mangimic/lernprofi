@@ -914,6 +914,36 @@ test("v0.92: Wissenswertes Deutschland – Feld startet, Stufe 2 fragt die Zahle
   await expect(page.locator('[data-test="antwort-opt"][data-richtig="1"]')).toContainText("83,6 Millionen");
 });
 
+test("v0.93: Hauptstädte schreiben – Blatt 2, Kästchen hilft, falsche Städte kommen wieder", async ({ page }) => {
+  await tresorAnlegen(page);
+  await page.getByTestId("nav-ueben").click();
+  await page.getByTestId("ueben-fach-sachkunde").click();
+  await page.getByTestId("bereich-sdhauptschreiben").click();
+  await page.getByTestId("diktat-tag-Blatt 2").click();
+  await page.getByTestId("diktat-start").click();
+  // Kästchen mit den 8 Städten von Blatt 2
+  await page.getByTestId("diktat-kaestchen").click();
+  await expect(page.getByTestId("diktat-kaestchen-inhalt")).toContainText("Magdeburg");
+  const stadtZuLand = {};
+  for (let i = 0; i < 8; i++) {
+    const frage = await page.getByTestId("diktat-satz").innerText();
+    expect(frage).toMatch(/^Wie heißt die Hauptstadt von /);
+    await page.getByTestId("diktat-eingabe").fill("Marktebrrg");
+    await page.getByTestId("diktat-pruefen").click();
+    stadtZuLand[frage] = await page.getByTestId("diktat-richtig").innerText();
+    await page.getByTestId("diktat-weiter").click();
+  }
+  for (let i = 0; i < 8; i++) {
+    const frage = await page.getByTestId("diktat-satz").innerText();
+    await page.getByTestId("diktat-eingabe").fill(stadtZuLand[frage]);
+    await page.getByTestId("diktat-eingabe").press("Enter");
+    await expect(page.getByTestId("diktat-feedback")).toContainText("Richtig");
+    await page.getByTestId("diktat-weiter").click();
+  }
+  await expect(page.getByTestId("diktat-ergebnis")).toContainText("0 von 8");
+  expect(Object.values(stadtZuLand).sort()).toEqual(["Dresden", "Düsseldorf", "Erfurt", "Hannover", "Kiel", "Magdeburg", "Mainz", "Saarbrücken"]);
+});
+
 test("Zahlenblöcke: Stellenwert-Aufgaben zeigen das Dienes-Material als Grafik", async ({ page }) => {
   await tresorAnlegen(page);
   await page.getByTestId("nav-ueben").click();

@@ -129,9 +129,10 @@ export function diktatVergleich(eingabe, wort) {
   return bloecke;
 }
 
-/** Reihenfolge fürs Diktat: deterministisch gemischt (Seed), Tag-Filter optional. */
-export function diktatListe(tag, rng) {
-  const liste = WOCHENWOERTER.filter((w) => !tag || w.tag === tag);
+/** Reihenfolge fürs Diktat: deterministisch gemischt (Seed), Tag-Filter optional.
+    `woerter` erlaubt andere Listen mit { wort, tag } (z. B. die Hauptstädte). */
+export function diktatListe(tag, rng, woerter = WOCHENWOERTER) {
+  const liste = woerter.filter((w) => !tag || w.tag === tag);
   const a = liste.slice();
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;

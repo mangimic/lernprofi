@@ -36,6 +36,19 @@ function versionMindestens(v) {
 }
 const releaseNoteVorhanden = (id) => JSON.parse(quelle("src/releaseNotes.json")).some((r) => r.id === id);
 
+// ---------- v0.93.0: Hauptstädte schreiben ----------
+console.log("== v0.93.0: Hauptstädte schreiben ==");
+test("v0.93: APP_VERSION mindestens 0.93.0", versionMindestens("0.93.0"));
+test("v0.93: Release-Note rn-121 vorhanden", releaseNoteVorhanden("rn-121"));
+test("v0.93: 16 Hauptstädte mit Schreib-Hilfe, Modul in Sachkunde, Diktat-Baustein mit Art „hauptstadt“, Smoke", (() => {
+  const d = quelle("src/calc/aufgaben/deutschland.js");
+  return d.includes("export const HAUPTSTAEDTE") && d.includes('key: "sdhauptschreiben"') && d.includes("Wies-ba-den")
+    && quelle("src/features/WochenDiktat.jsx").includes("hauptstadt: {")
+    && quelle("src/features/Ueben.jsx").includes('art="hauptstadt"')
+    && quelle("src/calc/wozu.js").includes("sdhauptschreiben:")
+    && quelle("e2e/smoke.spec.js").includes("bereich-sdhauptschreiben");
+})());
+
 // ---------- v0.92.0: Wissenswertes Deutschland ----------
 console.log("== v0.92.0: Wissenswertes Deutschland ==");
 test("v0.92: APP_VERSION mindestens 0.92.0", versionMindestens("0.92.0"));

@@ -355,6 +355,7 @@ export default function Ueben() {
   if (runde?.typ === "modul") {
     if (runde.key === "bericht") return <BerichtText zurueck={rundeZu} />;
     if (runde.key === "wochendiktat") return <WochenDiktat zurueck={rundeZu} />;
+    if (runde.key === "sdhauptschreiben") return <WochenDiktat art="hauptstadt" zurueck={rundeZu} />;
     return <Vorgang zurueck={rundeZu} />;
   }
 

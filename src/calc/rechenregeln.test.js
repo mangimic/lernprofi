@@ -1,6 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { RR_DATEN, RR_BEREICHE, malSchritte } from "./aufgaben/rechenregeln.js";
-import { DL_DATEN, DL_BEREICHE } from "./aufgaben/deutschland.js";
+import { DL_DATEN, DL_BEREICHE, HAUPTSTAEDTE, HAUPTSTADT_BLAETTER } from "./aufgaben/deutschland.js";
+import { diktatListe } from "./aufgaben/wochenwoerter.js";
+import { rngAusSeed } from "./rng.js";
 import { MUSIK_DATEN, MUSIK_BEREICHE, HYMNE_ZEILEN } from "./aufgaben/musik.js";
 import { poolGesund } from "./aufgabenRunde.js";
 import { faecherFuerKlasse, bereicheFuerKlasse } from "./klassen.js";
@@ -109,9 +111,10 @@ describe("⚖️ Rechenregeln (Klasse 4)", () => {
 });
 
 describe("🇩🇪 Deutschland (Sachkunde Klasse 4)", () => {
-  it("vier Felder, gesund, mit mindestens 12 + 12 Aufgaben", () => {
-    expect(DL_BEREICHE.map((b) => b.key)).toEqual(["sdwissen", "sdlaender", "sdnachbarn", "sdnatur"]);
-    for (const b of DL_BEREICHE) {
+  it("vier Übungs-Felder (gesund, 12 + 12) und das Schreib-Modul „Hauptstädte schreiben“", () => {
+    expect(DL_BEREICHE.map((b) => b.key)).toEqual(["sdwissen", "sdlaender", "sdhauptschreiben", "sdnachbarn", "sdnatur"]);
+    expect(DL_BEREICHE.find((b) => b.key === "sdhauptschreiben").typ).toBe("modul");
+    for (const b of DL_BEREICHE.filter((x) => x.typ !== "modul")) {
       expect(poolGesund(DL_DATEN[b.key]), b.key).toBe(true);
       expect(DL_DATEN[b.key].easy.length).toBeGreaterThanOrEqual(12);
       expect(DL_DATEN[b.key].hard.length).toBeGreaterThanOrEqual(12);
@@ -147,6 +150,22 @@ describe("🇩🇪 Deutschland (Sachkunde Klasse 4)", () => {
     }
     // schwer: aus dem Kopf, ohne Text
     for (const a of DL_DATEN.sdwissen.hard) expect(a.kontext, a.f).toBeUndefined();
+  });
+
+  it("✍️ Hauptstädte schreiben: 16 Länder auf zwei Blättern, passend zu den MC-Fragen, mit Schreib-Hilfe", () => {
+    expect(HAUPTSTAEDTE).toHaveLength(16);
+    expect(new Set(HAUPTSTAEDTE.map((h) => h.land)).size).toBe(16);
+    for (const b of HAUPTSTADT_BLAETTER) expect(HAUPTSTAEDTE.filter((h) => h.tag === b), b).toHaveLength(8);
+    const mc = Object.values(DL_DATEN).flatMap((p) => [...p.easy, ...p.hard]);
+    for (const h of HAUPTSTAEDTE) {
+      expect(h.regel.length, h.wort).toBeGreaterThan(10);
+      // Jede Hauptstadt, nach der eine MC-Frage fragt, ist dieselbe wie in der Schreib-Liste
+      const frage = mc.find((a) => a.f === `Wie heißt die Hauptstadt von ${h.land}?` || a.f === `Wie heißt die Hauptstadt vom ${h.land}?`);
+      if (frage) expect(frage.r, h.land).toBe(h.wort);
+    }
+    // Die Diktat-Liste kann auch Hauptstädte mischen (Blatt-Filter)
+    const blatt2 = diktatListe("Blatt 2", rngAusSeed("x"), HAUPTSTAEDTE);
+    expect(blatt2.map((h) => h.wort).sort()).toEqual(["Dresden", "Düsseldorf", "Erfurt", "Hannover", "Kiel", "Magdeburg", "Mainz", "Saarbrücken"]);
   });
 
   it("Merk-Karten zeigen nur bekannte Punkte", () => {

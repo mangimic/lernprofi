@@ -137,9 +137,34 @@ export const DL_DATEN = {
   },
 };
 
+/* ✍️ HAUPTSTÄDTE SCHREIBEN – wie auf den Arbeitsblättern „Bundesländer
+   und ihre Hauptstädte (1) und (2)“: Bundesland steht da, das Kind
+   schreibt die Hauptstadt. `tag` = Blatt (für die Auswahl), `regel` =
+   Schreib-Hilfe für die typischen Stolperstellen. */
+export const HAUPTSTADT_BLAETTER = ["Blatt 1", "Blatt 2"];
+export const HAUPTSTAEDTE = [
+  { land: "Baden-Württemberg", wort: "Stuttgart", tag: "Blatt 1", regel: "Stutt-gart: in der Mitte zwei t (Stutt), am Ende noch ein t." },
+  { land: "Bayern", wort: "München", tag: "Blatt 1", regel: "Mün-chen: mit ü und ch." },
+  { land: "Berlin", wort: "Berlin", tag: "Blatt 1", regel: "Berlin ist Stadt und Bundesland zugleich – beide heißen gleich." },
+  { land: "Brandenburg", wort: "Potsdam", tag: "Blatt 1", regel: "Pots-dam: ein s, am Ende m – direkt neben Berlin." },
+  { land: "Bremen", wort: "Bremen", tag: "Blatt 1", regel: "Stadtstaat: Bundesland und Hauptstadt heißen gleich." },
+  { land: "Hamburg", wort: "Hamburg", tag: "Blatt 1", regel: "Stadtstaat: Bundesland und Hauptstadt heißen gleich. Am Ende burg mit g." },
+  { land: "Hessen", wort: "Wiesbaden", tag: "Blatt 1", regel: "Wies-ba-den: ie, dann nur EIN s (kein ß!). Und „baden“ wie im See baden – ohne r." },
+  { land: "Mecklenburg-Vorpommern", wort: "Schwerin", tag: "Blatt 1", regel: "Schwe-rin – mit Sch am Anfang." },
+  { land: "Niedersachsen", wort: "Hannover", tag: "Blatt 2", regel: "Han-no-ver: zwei n, am Ende ver mit v." },
+  { land: "Nordrhein-Westfalen", wort: "Düsseldorf", tag: "Blatt 2", regel: "Düs-sel-dorf: kurzes ü → ss, am Ende Dorf mit f." },
+  { land: "Rheinland-Pfalz", wort: "Mainz", tag: "Blatt 2", regel: "Mainz: ai wie in Mai, am Ende z." },
+  { land: "Saarland", wort: "Saarbrücken", tag: "Blatt 2", regel: "Saar (der Fluss, zwei a, mit r) + Brücken (ck) – die Brücken über die Saar." },
+  { land: "Sachsen", wort: "Dresden", tag: "Blatt 2", regel: "Dres-den: in der Mitte s und d – kein t! Sprich deutlich: Dres-DEN." },
+  { land: "Sachsen-Anhalt", wort: "Magdeburg", tag: "Blatt 2", regel: "Mag-de-burg: in der Mitte g und d (Mag-de), am Ende burg mit g." },
+  { land: "Schleswig-Holstein", wort: "Kiel", tag: "Blatt 2", regel: "Kiel: langes i → ie." },
+  { land: "Thüringen", wort: "Erfurt", tag: "Blatt 2", regel: "Er-furt: am Ende t." },
+];
+
 export const DL_BEREICHE = [
   { key: "sdwissen", emoji: "📄", name: "Wissenswertes: Deutschland" },
   { key: "sdlaender", emoji: "🏙️", name: "Bundesländer & Hauptstädte" },
+  { key: "sdhauptschreiben", emoji: "✍️", name: "Hauptstädte schreiben", typ: "modul" },
   { key: "sdnachbarn", emoji: "🧭", name: "Nachbarländer, Meere & Steckbrief" },
   { key: "sdnatur", emoji: "⛰️", name: "Seen, Flüsse & Gebirge" },
 ];
