@@ -1,0 +1,1602 @@
+[
+  {
+    "id": "nenne-1",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 3,
+    "aufgabenwort": "nenne",
+    "thema": "tiere",
+    "aufgabe": "Manche Tiere schlafen im Winter viele Wochen lang. Nenne drei Tiere, die Winterschlaf halten.",
+    "antworten": [
+      "Igel, Siebenschläfer und Fledermaus.",
+      "Der Igel liegt zusammengerollt in einem Nest aus Laub.",
+      "Igel halten Winterschlaf, weil sie im Winter kaum Futter finden."
+    ],
+    "antwort_arten": [
+      "nenne",
+      "beschreibe",
+      "erklaere"
+    ],
+    "richtige_antwort": "Igel, Siebenschläfer und Fledermaus.",
+    "erklaerung": "Hier reicht eine kurze Aufzählung: drei Tiere, mehr nicht.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "nenne-2",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 3,
+    "aufgabenwort": "nenne",
+    "thema": "natur",
+    "aufgabe": "Nenne drei Laubbäume.",
+    "antworten": [
+      "Eiche, Buche und Ahorn.",
+      "Die Eiche hat einen dicken Stamm und Blätter mit runden Buchten.",
+      "Laubbäume werfen ihre Blätter ab, weil sie im Winter Wasser sparen müssen."
+    ],
+    "antwort_arten": [
+      "nenne",
+      "beschreibe",
+      "erklaere"
+    ],
+    "richtige_antwort": "Eiche, Buche und Ahorn.",
+    "erklaerung": "Gefragt sind nur drei Namen von Laubbäumen.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "nenne-3",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 3,
+    "aufgabenwort": "nenne",
+    "thema": "schule",
+    "aufgabe": "Für den Unterricht brauchst du viele Dinge. Nenne vier Dinge aus deinem Mäppchen.",
+    "antworten": [
+      "Bleistift, Radiergummi, Spitzer und Füller.",
+      "Mein Füller ist blau und hat eine glänzende Feder.",
+      "Ein Radiergummi ist wichtig, weil man damit Fehler wegmachen kann."
+    ],
+    "antwort_arten": [
+      "nenne",
+      "beschreibe",
+      "begruende"
+    ],
+    "richtige_antwort": "Bleistift, Radiergummi, Spitzer und Füller.",
+    "erklaerung": "Vier Dinge aufzählen genügt. Aussehen und Gründe sind nicht gefragt.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "nenne-4",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 3,
+    "aufgabenwort": "nenne",
+    "thema": "sport",
+    "aufgabe": "Nenne drei Sportarten mit einem Ball.",
+    "antworten": [
+      "Fußball, Handball und Tennis.",
+      "Beim Handball werfen die Spieler den Ball mit der Hand ins Tor.",
+      "Ich mag Fußball am liebsten, weil man im Team spielt."
+    ],
+    "antwort_arten": [
+      "nenne",
+      "beschreibe",
+      "begruende"
+    ],
+    "richtige_antwort": "Fußball, Handball und Tennis.",
+    "erklaerung": "Drei Sportarten aufzählen, dann ist die Aufgabe gelöst.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "nenne-5",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 3,
+    "aufgabenwort": "nenne",
+    "thema": "alltag",
+    "aufgabe": "Beim Frühstück steht viel auf dem Tisch. Nenne drei Getränke.",
+    "antworten": [
+      "Wasser, Milch und Tee.",
+      "Kakao ist braun, süß und schmeckt nach Schokolade.",
+      "Milch und Wasser kann man beide trinken. Aber Milch ist weiß und Wasser ist durchsichtig."
+    ],
+    "antwort_arten": [
+      "nenne",
+      "beschreibe",
+      "vergleiche"
+    ],
+    "richtige_antwort": "Wasser, Milch und Tee.",
+    "erklaerung": "Drei Getränke aufzählen reicht. Du musst sie nicht beschreiben.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "nenne-6",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 4,
+    "aufgabenwort": "nenne",
+    "thema": "technik",
+    "aufgabe": "Viele Geräte im Haus brauchen Strom. Nenne vier davon.",
+    "antworten": [
+      "Kühlschrank, Lampe, Waschmaschine und Fernseher.",
+      "Die Waschmaschine ist ein großer Kasten mit einer runden Tür.",
+      "Der Kühlschrank braucht Strom, weil darin ein Motor für die Kälte arbeitet."
+    ],
+    "antwort_arten": [
+      "nenne",
+      "beschreibe",
+      "erklaere"
+    ],
+    "richtige_antwort": "Kühlschrank, Lampe, Waschmaschine und Fernseher.",
+    "erklaerung": "Vier Geräte aufzählen, ohne zu sagen, wie sie arbeiten.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "nenne-7",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 4,
+    "aufgabenwort": "nenne",
+    "thema": "natur",
+    "aufgabe": "Ein Jahr hat vier Jahreszeiten. Nenne sie der Reihe nach.",
+    "antworten": [
+      "Frühling, Sommer, Herbst und Winter.",
+      "Im Herbst werden die Blätter bunt und fallen von den Bäumen.",
+      "Im Sommer sind die Tage lang, im Winter sind sie kurz."
+    ],
+    "antwort_arten": [
+      "nenne",
+      "beschreibe",
+      "nur_unterschied"
+    ],
+    "richtige_antwort": "Frühling, Sommer, Herbst und Winter.",
+    "erklaerung": "Vier Namen in der richtigen Reihenfolge, das ist alles.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "nenne-8",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 4,
+    "aufgabenwort": "nenne",
+    "thema": "tiere",
+    "aufgabe": "Fast alle Vögel können fliegen. Nenne drei Vögel, die es nicht können.",
+    "antworten": [
+      "Strauß, Pinguin und Emu.",
+      "Der Strauß hat lange Beine, einen langen Hals und kleine Flügel.",
+      "Der Strauß kann nicht fliegen, weil er für seine Flügel zu schwer ist."
+    ],
+    "antwort_arten": [
+      "nenne",
+      "beschreibe",
+      "erklaere"
+    ],
+    "richtige_antwort": "Strauß, Pinguin und Emu.",
+    "erklaerung": "Gefragt sind drei Vogelnamen. Warum sie nicht fliegen, ist eine andere Aufgabe.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "beschreibe-1",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 3,
+    "aufgabenwort": "beschreibe",
+    "thema": "tiere",
+    "aufgabe": "Beschreibe, wie ein Eichhörnchen aussieht.",
+    "antworten": [
+      "Es hat rotbraunes Fell, einen weißen Bauch und einen langen, buschigen Schwanz.",
+      "Fell, Ohren, Pfoten und Schwanz.",
+      "Es vergräbt Nüsse, weil es im Winter Futter braucht."
+    ],
+    "antwort_arten": [
+      "beschreibe",
+      "nenne",
+      "erklaere"
+    ],
+    "richtige_antwort": "Es hat rotbraunes Fell, einen weißen Bauch und einen langen, buschigen Schwanz.",
+    "erklaerung": "Mit Farben und Formen kann man sich das Tier genau vorstellen.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "beschreibe-2",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 3,
+    "aufgabenwort": "beschreibe",
+    "thema": "natur",
+    "aufgabe": "Im Frühling blüht auf der Wiese der Löwenzahn. Beschreibe seine Blüte.",
+    "antworten": [
+      "Sie ist gelb und rund. Sie besteht aus vielen schmalen Blättchen.",
+      "Löwenzahn, Gänseblümchen und Klee.",
+      "Bienen fliegen zum Löwenzahn, weil sie dort Nektar finden."
+    ],
+    "antwort_arten": [
+      "beschreibe",
+      "nenne",
+      "erklaere"
+    ],
+    "richtige_antwort": "Sie ist gelb und rund. Sie besteht aus vielen schmalen Blättchen.",
+    "erklaerung": "Die Antwort sagt genau, wie die Blüte aussieht.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "beschreibe-3",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 3,
+    "aufgabenwort": "beschreibe",
+    "thema": "schule",
+    "aufgabe": "Beschreibe dein Klassenzimmer.",
+    "antworten": [
+      "Vorne hängt eine große Tafel. In der Mitte stehen die Tische, am Fenster stehen Pflanzen.",
+      "Tafel, Tische, Stühle und Regal.",
+      "Ich mag unser Klassenzimmer, weil es dort so hell ist."
+    ],
+    "antwort_arten": [
+      "beschreibe",
+      "nenne",
+      "begruende"
+    ],
+    "richtige_antwort": "Vorne hängt eine große Tafel. In der Mitte stehen die Tische, am Fenster stehen Pflanzen.",
+    "erklaerung": "Die Antwort sagt, was wo steht. So entsteht ein Bild im Kopf.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "beschreibe-4",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 3,
+    "aufgabenwort": "beschreibe",
+    "thema": "alltag",
+    "aufgabe": "Saubere Zähne bleiben gesund. Beschreibe, wie du deine Zähne putzt.",
+    "antworten": [
+      "Zuerst gebe ich Zahnpasta auf die Bürste. Dann putze ich alle Zähne. Zum Schluss spucke ich aus.",
+      "Zahnbürste, Zahnpasta und Becher.",
+      "Man putzt sich die Zähne, damit sie keine Löcher bekommen."
+    ],
+    "antwort_arten": [
+      "beschreibe",
+      "nenne",
+      "erklaere"
+    ],
+    "richtige_antwort": "Zuerst gebe ich Zahnpasta auf die Bürste. Dann putze ich alle Zähne. Zum Schluss spucke ich aus.",
+    "erklaerung": "Hier geht es um einen Ablauf: zuerst, dann, zum Schluss.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "beschreibe-5",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 3,
+    "aufgabenwort": "beschreibe",
+    "thema": "technik",
+    "aufgabe": "Beschreibe, wie ein Fahrrad aussieht.",
+    "antworten": [
+      "Es hat zwei gleich große Räder, einen Rahmen mit Sattel und vorne einen Lenker.",
+      "Roller, Auto, Bus und Fahrrad.",
+      "Ein Fahrrad braucht Licht, damit man es im Dunkeln sieht."
+    ],
+    "antwort_arten": [
+      "beschreibe",
+      "nenne",
+      "erklaere"
+    ],
+    "richtige_antwort": "Es hat zwei gleich große Räder, einen Rahmen mit Sattel und vorne einen Lenker.",
+    "erklaerung": "Die Antwort sagt, welche Teile es hat und wo sie sind.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "beschreibe-6",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 4,
+    "aufgabenwort": "beschreibe",
+    "thema": "sport",
+    "aufgabe": "Im Sportunterricht übt ihr den Purzelbaum. Beschreibe, wie er geht.",
+    "antworten": [
+      "Ich gehe in die Hocke und stütze die Hände auf. Dann rolle ich über den runden Rücken nach vorne.",
+      "Purzelbaum, Handstand und Rad.",
+      "Unter mir liegt eine Matte, weil der Rücken sonst wehtun kann."
+    ],
+    "antwort_arten": [
+      "beschreibe",
+      "nenne",
+      "erklaere"
+    ],
+    "richtige_antwort": "Ich gehe in die Hocke und stütze die Hände auf. Dann rolle ich über den runden Rücken nach vorne.",
+    "erklaerung": "Der Ablauf wird Schritt für Schritt gesagt.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "beschreibe-7",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 4,
+    "aufgabenwort": "beschreibe",
+    "thema": "natur",
+    "aufgabe": "Beschreibe, wie aus einer Kaulquappe ein Frosch wird.",
+    "antworten": [
+      "Zuerst wachsen die Hinterbeine, dann die Vorderbeine. Der Schwanz wird immer kürzer. Zum Schluss geht der Frosch an Land.",
+      "Laich, Kaulquappe, Jungfrosch und Frosch.",
+      "Kaulquappen bleiben im Wasser, weil sie mit Kiemen atmen."
+    ],
+    "antwort_arten": [
+      "beschreibe",
+      "nenne",
+      "erklaere"
+    ],
+    "richtige_antwort": "Zuerst wachsen die Hinterbeine, dann die Vorderbeine. Der Schwanz wird immer kürzer. Zum Schluss geht der Frosch an Land.",
+    "erklaerung": "Die Antwort erzählt die Schritte in der richtigen Reihenfolge.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "beschreibe-8",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 4,
+    "aufgabenwort": "beschreibe",
+    "thema": "tiere",
+    "aufgabe": "Im Wald klopft ein Buntspecht. Beschreibe den Vogel.",
+    "antworten": [
+      "Er hat schwarz-weiße Federn und einen spitzen Schnabel. Unter dem Schwanz ist er rot.",
+      "Buntspecht, Amsel, Meise und Eule.",
+      "Der Specht klopft an Bäume, weil er unter der Rinde Insekten sucht."
+    ],
+    "antwort_arten": [
+      "beschreibe",
+      "nenne",
+      "erklaere"
+    ],
+    "richtige_antwort": "Er hat schwarz-weiße Federn und einen spitzen Schnabel. Unter dem Schwanz ist er rot.",
+    "erklaerung": "Farben und Körperteile machen das Bild genau.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "erklaere-1",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 3,
+    "aufgabenwort": "erklaere",
+    "thema": "tiere",
+    "aufgabe": "Erkläre, warum der Igel Winterschlaf hält.",
+    "antworten": [
+      "Im Winter findet er kaum Insekten und Würmer. Im Schlaf braucht er nur wenig Kraft. So übersteht er die kalte Zeit.",
+      "Igel, Fledermaus und Siebenschläfer.",
+      "Der Igel hat Stacheln, eine spitze Nase und kurze Beine."
+    ],
+    "antwort_arten": [
+      "erklaere",
+      "nenne",
+      "beschreibe"
+    ],
+    "richtige_antwort": "Im Winter findet er kaum Insekten und Würmer. Im Schlaf braucht er nur wenig Kraft. So übersteht er die kalte Zeit.",
+    "erklaerung": "Die Antwort macht klar, warum der Igel so lange schläft.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "erklaere-2",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 3,
+    "aufgabenwort": "erklaere",
+    "thema": "natur",
+    "aufgabe": "Manchmal steht ein Regenbogen am Himmel. Erkläre, wie er entsteht.",
+    "antworten": [
+      "Die Sonne scheint auf viele Regentropfen. Die Tropfen teilen das Licht in Farben auf. Dadurch sehen wir einen bunten Bogen.",
+      "Rot, Orange, Gelb, Grün, Blau und Violett.",
+      "Ich finde Regenbögen wunderschön."
+    ],
+    "antwort_arten": [
+      "erklaere",
+      "nenne",
+      "nur_meinung"
+    ],
+    "richtige_antwort": "Die Sonne scheint auf viele Regentropfen. Die Tropfen teilen das Licht in Farben auf. Dadurch sehen wir einen bunten Bogen.",
+    "erklaerung": "Die Antwort zeigt, wie eins zum anderen führt: Sonne, Tropfen, Farben.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "erklaere-3",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 3,
+    "aufgabenwort": "erklaere",
+    "thema": "schule",
+    "aufgabe": "Erkläre, warum es in der Schule Pausen gibt.",
+    "antworten": [
+      "Nach langem Lernen wird der Kopf müde. In der Pause erholt er sich. Danach kann man wieder besser aufpassen.",
+      "Fangen, Seilspringen und Fußball.",
+      "In der Pause laufen viele Kinder über den Hof. Andere essen ihr Brot."
+    ],
+    "antwort_arten": [
+      "erklaere",
+      "nenne",
+      "beschreibe"
+    ],
+    "richtige_antwort": "Nach langem Lernen wird der Kopf müde. In der Pause erholt er sich. Danach kann man wieder besser aufpassen.",
+    "erklaerung": "Die Antwort macht klar, wozu die Pause gut ist.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "erklaere-4",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 3,
+    "aufgabenwort": "erklaere",
+    "thema": "alltag",
+    "aufgabe": "Im Kühlschrank bleibt Essen länger frisch. Erkläre, warum das so ist.",
+    "antworten": [
+      "Kälte bremst die Bakterien. Sie vermehren sich dann nur langsam. Deshalb verdirbt das Essen nicht so schnell.",
+      "Milch, Käse, Wurst und Joghurt.",
+      "Der Kühlschrank ist innen hell und hat mehrere Fächer."
+    ],
+    "antwort_arten": [
+      "erklaere",
+      "nenne",
+      "beschreibe"
+    ],
+    "richtige_antwort": "Kälte bremst die Bakterien. Sie vermehren sich dann nur langsam. Deshalb verdirbt das Essen nicht so schnell.",
+    "erklaerung": "Ursache und Folge gehören zusammen: Kälte bremst Bakterien, das Essen hält länger.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "erklaere-5",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 3,
+    "aufgabenwort": "erklaere",
+    "thema": "sport",
+    "aufgabe": "Erkläre, warum man sich vor dem Sport aufwärmt.",
+    "antworten": [
+      "Beim Aufwärmen werden die Muskeln warm und beweglich. Dadurch verletzt man sich nicht so leicht.",
+      "Laufen, Hüpfen und Armkreisen.",
+      "Zuerst laufen wir zwei Runden. Dann kreisen wir mit den Armen."
+    ],
+    "antwort_arten": [
+      "erklaere",
+      "nenne",
+      "beschreibe"
+    ],
+    "richtige_antwort": "Beim Aufwärmen werden die Muskeln warm und beweglich. Dadurch verletzt man sich nicht so leicht.",
+    "erklaerung": "Gefragt ist der Zusammenhang, nicht der Ablauf.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "erklaere-6",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 4,
+    "aufgabenwort": "erklaere",
+    "thema": "technik",
+    "aufgabe": "Erkläre, warum eine Taschenlampe ohne Batterie nicht leuchtet.",
+    "antworten": [
+      "Die Lampe braucht Strom. Den Strom liefert die Batterie. Ohne Batterie fließt kein Strom und die Lampe bleibt dunkel.",
+      "Batterie, Schalter, Lampe und Gehäuse.",
+      "Die Taschenlampe ist klein und rund. Vorne hat sie ein Glas."
+    ],
+    "antwort_arten": [
+      "erklaere",
+      "nenne",
+      "beschreibe"
+    ],
+    "richtige_antwort": "Die Lampe braucht Strom. Den Strom liefert die Batterie. Ohne Batterie fließt kein Strom und die Lampe bleibt dunkel.",
+    "erklaerung": "Die Antwort zeigt Schritt für Schritt, woran es liegt.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "erklaere-7",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 4,
+    "aufgabenwort": "erklaere",
+    "thema": "natur",
+    "aufgabe": "Laubbäume verlieren im Herbst ihre Blätter. Erkläre, warum das so ist.",
+    "antworten": [
+      "Über die Blätter verliert der Baum viel Wasser. Aus gefrorenem Boden kann er kaum neues holen. Ohne Blätter vertrocknet er nicht.",
+      "Die Blätter werden gelb, rot und braun. Dann fallen sie auf den Boden.",
+      "Die Buche verliert ihre Blätter, die Fichte behält ihre Nadeln."
+    ],
+    "antwort_arten": [
+      "erklaere",
+      "beschreibe",
+      "nur_unterschied"
+    ],
+    "richtige_antwort": "Über die Blätter verliert der Baum viel Wasser. Aus gefrorenem Boden kann er kaum neues holen. Ohne Blätter vertrocknet er nicht.",
+    "erklaerung": "Die Antwort sagt, warum der Baum ohne Blätter besser durch den Winter kommt.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "erklaere-8",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 4,
+    "aufgabenwort": "erklaere",
+    "thema": "technik",
+    "aufgabe": "Fahrradreifen haben ein Profil. Erkläre, wozu das gut ist.",
+    "antworten": [
+      "Das Profil greift in den Boden. Dadurch rutscht das Rad auf Erde und Kies nicht so leicht weg.",
+      "Reifen, Klingel, Lenker und Sattel.",
+      "Das Profil besteht aus vielen kleinen Rillen und Noppen."
+    ],
+    "antwort_arten": [
+      "erklaere",
+      "nenne",
+      "beschreibe"
+    ],
+    "richtige_antwort": "Das Profil greift in den Boden. Dadurch rutscht das Rad auf Erde und Kies nicht so leicht weg.",
+    "erklaerung": "Die Antwort macht klar, was das Profil bewirkt.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "begruende-1",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 3,
+    "aufgabenwort": "begruende",
+    "thema": "tiere",
+    "aufgabe": "Welches Haustier passt gut zu dir? Begründe deine Meinung.",
+    "antworten": [
+      "Ein Hund passt zu mir, weil ich gern draußen bin und viel Zeit für ihn habe.",
+      "Zu mir passt am besten ein Hund.",
+      "Ein Hund hat vier Beine, ein Fell und eine feuchte Nase."
+    ],
+    "antwort_arten": [
+      "begruende",
+      "nur_meinung",
+      "beschreibe"
+    ],
+    "richtige_antwort": "Ein Hund passt zu mir, weil ich gern draußen bin und viel Zeit für ihn habe.",
+    "erklaerung": "Zur Meinung gehört ein Grund. Er steht hier nach „weil“.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "begruende-2",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 3,
+    "aufgabenwort": "begruende",
+    "thema": "schule",
+    "aufgabe": "Sollen alle Kinder in der Klasse einen Dienst haben? Begründe deine Meinung.",
+    "antworten": [
+      "Ja, denn dann hilft jeder mit und keiner muss alles allein machen.",
+      "Tafeldienst, Blumendienst und Austeildienst.",
+      "Ja, ich bin für Klassendienste."
+    ],
+    "antwort_arten": [
+      "begruende",
+      "nenne",
+      "nur_meinung"
+    ],
+    "richtige_antwort": "Ja, denn dann hilft jeder mit und keiner muss alles allein machen.",
+    "erklaerung": "Auch „denn“ leitet einen Grund ein. Ein „Ja“ allein reicht nicht.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "begruende-3",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 3,
+    "aufgabenwort": "begruende",
+    "thema": "sport",
+    "aufgabe": "Trägst du beim Radfahren einen Helm? Begründe deine Entscheidung.",
+    "antworten": [
+      "Ja, weil der Helm meinen Kopf bei einem Sturz schützt.",
+      "Helm, Handschuhe und Knieschoner.",
+      "Mein Helm ist blau und hat unter dem Kinn einen Verschluss."
+    ],
+    "antwort_arten": [
+      "begruende",
+      "nenne",
+      "beschreibe"
+    ],
+    "richtige_antwort": "Ja, weil der Helm meinen Kopf bei einem Sturz schützt.",
+    "erklaerung": "Die Antwort nennt den Grund für die Entscheidung.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "begruende-4",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 3,
+    "aufgabenwort": "begruende",
+    "thema": "alltag",
+    "aufgabe": "Was gehört in die Brotdose: Obst oder Süßigkeiten? Begründe deine Antwort.",
+    "antworten": [
+      "Obst gehört hinein, weil es Vitamine hat und gesünder ist.",
+      "Apfel, Banane und Trauben.",
+      "Ich finde, Obst gehört hinein."
+    ],
+    "antwort_arten": [
+      "begruende",
+      "nenne",
+      "nur_meinung"
+    ],
+    "richtige_antwort": "Obst gehört hinein, weil es Vitamine hat und gesünder ist.",
+    "erklaerung": "Erst die Meinung, dann der Grund mit „weil“.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "begruende-5",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 3,
+    "aufgabenwort": "begruende",
+    "thema": "natur",
+    "aufgabe": "Müll gehört nicht in den Wald. Begründe diese Regel.",
+    "antworten": [
+      "Die Regel ist wichtig, weil sich Tiere an Scherben und Dosen verletzen können.",
+      "Dosen, Flaschen und Plastiktüten.",
+      "Neben dem Weg liegen eine leere Dose und eine Plastiktüte."
+    ],
+    "antwort_arten": [
+      "begruende",
+      "nenne",
+      "beschreibe"
+    ],
+    "richtige_antwort": "Die Regel ist wichtig, weil sich Tiere an Scherben und Dosen verletzen können.",
+    "erklaerung": "Die Antwort nennt einen Grund, der für die Regel spricht.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "begruende-6",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 4,
+    "aufgabenwort": "begruende",
+    "thema": "technik",
+    "aufgabe": "Ab wann sollten Kinder ein eigenes Handy haben? Begründe deine Meinung.",
+    "antworten": [
+      "Ich finde, ab Klasse 5 ist es richtig, weil der Schulweg dann oft länger ist.",
+      "Ich finde, ab Klasse 5 ist es richtig.",
+      "Telefonieren, Fotos machen und Nachrichten schreiben."
+    ],
+    "antwort_arten": [
+      "begruende",
+      "nur_meinung",
+      "nenne"
+    ],
+    "richtige_antwort": "Ich finde, ab Klasse 5 ist es richtig, weil der Schulweg dann oft länger ist.",
+    "erklaerung": "Andere Meinungen sind auch richtig. Wichtig ist, dass ein Grund dabei ist.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "begruende-7",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 4,
+    "aufgabenwort": "begruende",
+    "thema": "schule",
+    "aufgabe": "Zoo oder Museum: Wohin soll euer Ausflug gehen? Begründe deine Wahl.",
+    "antworten": [
+      "Ich schlage den Zoo vor, denn wir lernen gerade viel über Tiere.",
+      "Ich schlage den Zoo vor.",
+      "Im Zoo gibt es große Gehege, einen Spielplatz und ein Affenhaus."
+    ],
+    "antwort_arten": [
+      "begruende",
+      "nur_meinung",
+      "beschreibe"
+    ],
+    "richtige_antwort": "Ich schlage den Zoo vor, denn wir lernen gerade viel über Tiere.",
+    "erklaerung": "Die Wahl bekommt einen Grund. So kann sie andere überzeugen.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "begruende-8",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 4,
+    "aufgabenwort": "begruende",
+    "thema": "sport",
+    "aufgabe": "Sollten alle Kinder schwimmen lernen? Begründe deine Meinung.",
+    "antworten": [
+      "Ja, weil man sich dann im tiefen Wasser selbst helfen kann.",
+      "Ja, das finde ich sehr wichtig.",
+      "Beim Brustschwimmen bewegt man die Arme und Beine ähnlich wie ein Frosch."
+    ],
+    "antwort_arten": [
+      "begruende",
+      "nur_meinung",
+      "beschreibe"
+    ],
+    "richtige_antwort": "Ja, weil man sich dann im tiefen Wasser selbst helfen kann.",
+    "erklaerung": "„Sehr wichtig“ ist nur eine Meinung. Der Grund kommt nach „weil“.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "vergleiche-1",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 3,
+    "aufgabenwort": "vergleiche",
+    "thema": "tiere",
+    "aufgabe": "Vergleiche Hund und Katze.",
+    "antworten": [
+      "Beide haben vier Beine und ein Fell. Aber der Hund bellt und die Katze miaut.",
+      "Der Hund bellt und die Katze miaut.",
+      "Beide haben vier Beine und ein Fell."
+    ],
+    "antwort_arten": [
+      "vergleiche",
+      "nur_unterschied",
+      "nur_gemeinsam"
+    ],
+    "richtige_antwort": "Beide haben vier Beine und ein Fell. Aber der Hund bellt und die Katze miaut.",
+    "erklaerung": "Erst kommt, was gleich ist. Dann kommt, was anders ist.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "vergleiche-2",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 3,
+    "aufgabenwort": "vergleiche",
+    "thema": "natur",
+    "aufgabe": "Vergleiche Sommer und Winter.",
+    "antworten": [
+      "Beide sind Jahreszeiten. Aber im Sommer ist es warm und im Winter ist es kalt.",
+      "Im Winter ist es kalt. Manchmal liegt Schnee.",
+      "Im Sommer ist es warm, im Winter ist es kalt."
+    ],
+    "antwort_arten": [
+      "vergleiche",
+      "beschreibe",
+      "nur_unterschied"
+    ],
+    "richtige_antwort": "Beide sind Jahreszeiten. Aber im Sommer ist es warm und im Winter ist es kalt.",
+    "erklaerung": "Mit „beide“ sagst du das Gleiche, mit „aber“ den Unterschied.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "vergleiche-3",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 3,
+    "aufgabenwort": "vergleiche",
+    "thema": "schule",
+    "aufgabe": "Füller und Bleistift liegen im Mäppchen. Vergleiche die beiden Stifte.",
+    "antworten": [
+      "Mit beiden kann man schreiben. Aber Bleistift kann man wegradieren, Tinte braucht einen Tintenlöscher.",
+      "Mit beiden kann man schreiben und zeichnen.",
+      "Der Füller ist glatt und hat vorne eine Feder."
+    ],
+    "antwort_arten": [
+      "vergleiche",
+      "nur_gemeinsam",
+      "beschreibe"
+    ],
+    "richtige_antwort": "Mit beiden kann man schreiben. Aber Bleistift kann man wegradieren, Tinte braucht einen Tintenlöscher.",
+    "erklaerung": "Die Antwort nennt eine Gemeinsamkeit und einen Unterschied.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "vergleiche-4",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 3,
+    "aufgabenwort": "vergleiche",
+    "thema": "technik",
+    "aufgabe": "Vergleiche Fahrrad und Auto.",
+    "antworten": [
+      "Beide sind Fahrzeuge. Aber das Fahrrad hat zwei Räder und das Auto hat vier.",
+      "Das Fahrrad hat zwei Räder, das Auto hat vier.",
+      "Fahrrad, Auto, Bus und Zug."
+    ],
+    "antwort_arten": [
+      "vergleiche",
+      "nur_unterschied",
+      "nenne"
+    ],
+    "richtige_antwort": "Beide sind Fahrzeuge. Aber das Fahrrad hat zwei Räder und das Auto hat vier.",
+    "erklaerung": "Der Unterschied allein ist nur der halbe Vergleich.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "vergleiche-5",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 3,
+    "aufgabenwort": "vergleiche",
+    "thema": "alltag",
+    "aufgabe": "Auf dem Tisch liegen ein Apfel und eine Banane. Vergleiche die beiden.",
+    "antworten": [
+      "Beide sind Obst und schmecken süß. Aber der Apfel ist rund und die Banane ist krumm.",
+      "Beide sind Obst und schmecken süß.",
+      "Die Banane ist gelb, lang und krumm."
+    ],
+    "antwort_arten": [
+      "vergleiche",
+      "nur_gemeinsam",
+      "beschreibe"
+    ],
+    "richtige_antwort": "Beide sind Obst und schmecken süß. Aber der Apfel ist rund und die Banane ist krumm.",
+    "erklaerung": "Gleiches und Anderes gehören beide in die Antwort.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "vergleiche-6",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 4,
+    "aufgabenwort": "vergleiche",
+    "thema": "sport",
+    "aufgabe": "Vergleiche Fußball und Handball.",
+    "antworten": [
+      "Bei beiden Spielen will man Tore machen. Aber Fußball spielt man mit dem Fuß, Handball mit der Hand.",
+      "Fußball spielt man mit dem Fuß, Handball spielt man mit der Hand.",
+      "Ich spiele lieber Handball, weil dabei mehr Tore fallen."
+    ],
+    "antwort_arten": [
+      "vergleiche",
+      "nur_unterschied",
+      "begruende"
+    ],
+    "richtige_antwort": "Bei beiden Spielen will man Tore machen. Aber Fußball spielt man mit dem Fuß, Handball mit der Hand.",
+    "erklaerung": "Beide Spiele kommen vor, mit Gemeinsamkeit und Unterschied.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "vergleiche-7",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 4,
+    "aufgabenwort": "vergleiche",
+    "thema": "tiere",
+    "aufgabe": "Biene und Wespe werden oft verwechselt. Vergleiche die beiden Insekten.",
+    "antworten": [
+      "Beide haben sechs Beine und Flügel. Aber die Biene ist braun und pelzig. Die Wespe ist gelb-schwarz und fast kahl.",
+      "Die Biene ist braun und pelzig. Die Wespe ist gelb-schwarz und fast kahl.",
+      "Beide haben sechs Beine und Flügel."
+    ],
+    "antwort_arten": [
+      "vergleiche",
+      "nur_unterschied",
+      "nur_gemeinsam"
+    ],
+    "richtige_antwort": "Beide haben sechs Beine und Flügel. Aber die Biene ist braun und pelzig. Die Wespe ist gelb-schwarz und fast kahl.",
+    "erklaerung": "Nur zusammen ergeben Gleiches und Anderes einen Vergleich.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "vergleiche-8",
+    "modus": [
+      1,
+      2
+    ],
+    "klasse": 4,
+    "aufgabenwort": "vergleiche",
+    "thema": "natur",
+    "aufgabe": "Vergleiche Fluss und See.",
+    "antworten": [
+      "In beiden leben Fische. Aber im Fluss fließt das Wasser, im See steht es fast still.",
+      "Im Fluss fließt das Wasser, im See steht es fast still.",
+      "Rhein, Donau, Neckar und Bodensee."
+    ],
+    "antwort_arten": [
+      "vergleiche",
+      "nur_unterschied",
+      "nenne"
+    ],
+    "richtige_antwort": "In beiden leben Fische. Aber im Fluss fließt das Wasser, im See steht es fast still.",
+    "erklaerung": "Die Antwort sagt auch, was Fluss und See gemeinsam haben.",
+    "beispielantwort": "",
+    "checkliste": []
+  },
+  {
+    "id": "nenne-karte-tiere",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "nenne",
+    "thema": "tiere",
+    "aufgabe": "Nenne fünf Tiere, die auf dem Bauernhof leben.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "Kuh, Schwein, Huhn, Pferd und Ziege.",
+    "checkliste": [
+      "Ich habe fünf Tiere genannt.",
+      "Alles passt zur Frage.",
+      "Ich habe kurz geantwortet, ohne Erklärung."
+    ]
+  },
+  {
+    "id": "nenne-karte-natur",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "nenne",
+    "thema": "natur",
+    "aufgabe": "Nenne vier Dinge, die du im Wald findest.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "Zapfen, Moos, Pilze und Blätter.",
+    "checkliste": [
+      "Ich habe vier Dinge genannt.",
+      "Alles passt zur Frage.",
+      "Ich habe kurz geantwortet, ohne Erklärung."
+    ]
+  },
+  {
+    "id": "nenne-karte-schule",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "nenne",
+    "thema": "schule",
+    "aufgabe": "Nenne vier Fächer, die du in der Schule hast.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "Deutsch, Mathe, Musik und Sport.",
+    "checkliste": [
+      "Ich habe vier Fächer genannt.",
+      "Alles passt zur Frage.",
+      "Ich habe kurz geantwortet, ohne Erklärung."
+    ]
+  },
+  {
+    "id": "nenne-karte-sport",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "nenne",
+    "thema": "sport",
+    "aufgabe": "Nenne vier Dinge, die man zum Fußballspielen braucht.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "Ball, Tore, Fußballschuhe und Schienbeinschoner.",
+    "checkliste": [
+      "Ich habe vier Dinge genannt.",
+      "Alles passt zur Frage.",
+      "Ich habe kurz geantwortet, ohne Erklärung."
+    ]
+  },
+  {
+    "id": "nenne-karte-technik",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "nenne",
+    "thema": "technik",
+    "aufgabe": "Nenne vier Fahrzeuge mit einem Motor.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "Auto, Bus, Motorrad und Traktor.",
+    "checkliste": [
+      "Ich habe vier Fahrzeuge genannt.",
+      "Alles passt zur Frage.",
+      "Ich habe kurz geantwortet, ohne Erklärung."
+    ]
+  },
+  {
+    "id": "nenne-karte-alltag",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "nenne",
+    "thema": "alltag",
+    "aufgabe": "Nenne vier Aufgaben, bei denen du zu Hause helfen kannst.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "Tisch decken, Müll rausbringen, Zimmer aufräumen und Blumen gießen.",
+    "checkliste": [
+      "Ich habe vier Aufgaben genannt.",
+      "Alles passt zur Frage.",
+      "Ich habe kurz geantwortet, ohne Erklärung."
+    ]
+  },
+  {
+    "id": "beschreibe-karte-tiere",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "beschreibe",
+    "thema": "tiere",
+    "aufgabe": "Beschreibe ein Tier, das du gut kennst.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "Unser Meerschweinchen hat braun-weißes Fell. Seine Ohren sind klein und rund. Einen Schwanz sieht man nicht.",
+    "checkliste": [
+      "Ich habe gesagt, wie das Tier aussieht.",
+      "Ich habe mindestens drei Einzelheiten gesagt.",
+      "Ein anderes Kind kann es sich gut vorstellen."
+    ]
+  },
+  {
+    "id": "beschreibe-karte-natur",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "beschreibe",
+    "thema": "natur",
+    "aufgabe": "Beschreibe einen Laubbaum im Herbst.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "Seine Blätter sind gelb und rot. Viele liegen schon auf dem Boden. Der Stamm ist braun und rau.",
+    "checkliste": [
+      "Ich habe Farben und Formen gesagt.",
+      "Ich habe mindestens drei Einzelheiten gesagt.",
+      "Ein anderes Kind kann es sich gut vorstellen."
+    ]
+  },
+  {
+    "id": "beschreibe-karte-schule",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "beschreibe",
+    "thema": "schule",
+    "aufgabe": "Beschreibe deinen Schulranzen.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "Mein Ranzen ist blau mit grünen Streifen. Vorne hat er zwei Taschen. Innen ist Platz für Hefte und Bücher.",
+    "checkliste": [
+      "Ich habe Farben und Teile gesagt.",
+      "Ich habe mindestens drei Einzelheiten gesagt.",
+      "Ein anderes Kind kann es sich gut vorstellen."
+    ]
+  },
+  {
+    "id": "beschreibe-karte-sport",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "beschreibe",
+    "thema": "sport",
+    "aufgabe": "Beschreibe, wie man einen Ball fängt.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "Zuerst schaue ich auf den Ball. Dann strecke ich die Hände nach vorne. Zum Schluss ziehe ich den Ball an den Bauch.",
+    "checkliste": [
+      "Meine Schritte sind in der richtigen Reihenfolge.",
+      "Ich habe jeden wichtigen Schritt gesagt.",
+      "Ein anderes Kind könnte es nachmachen."
+    ]
+  },
+  {
+    "id": "beschreibe-karte-technik",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "beschreibe",
+    "thema": "technik",
+    "aufgabe": "Beschreibe eine Ampel für Autos.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "Sie hat drei runde Lichter übereinander. Oben ist Rot, in der Mitte Gelb und unten Grün. Sie hängt an einem Mast.",
+    "checkliste": [
+      "Ich habe Farben und Formen gesagt.",
+      "Ich habe mindestens drei Einzelheiten gesagt.",
+      "Ein anderes Kind kann es sich gut vorstellen."
+    ]
+  },
+  {
+    "id": "beschreibe-karte-alltag",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "beschreibe",
+    "thema": "alltag",
+    "aufgabe": "Beschreibe, wie du ein Käsebrot machst.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "Zuerst nehme ich eine Scheibe Brot. Dann streiche ich Butter darauf. Zum Schluss lege ich eine Scheibe Käse darüber.",
+    "checkliste": [
+      "Meine Schritte sind in der richtigen Reihenfolge.",
+      "Ich habe jeden wichtigen Schritt gesagt.",
+      "Ein anderes Kind könnte es nachmachen."
+    ]
+  },
+  {
+    "id": "erklaere-karte-tiere",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "erklaere",
+    "thema": "tiere",
+    "aufgabe": "Erkläre, warum viele Zugvögel im Herbst in den Süden fliegen.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "Im Winter finden sie bei uns zu wenig Futter, zum Beispiel Insekten. Im Süden ist es wärmer. Deshalb gibt es dort genug zu fressen.",
+    "checkliste": [
+      "Ich habe gesagt, wie oder warum es so ist.",
+      "Meine Sätze hängen zusammen, zum Beispiel mit „deshalb“.",
+      "Ein anderes Kind versteht es jetzt."
+    ]
+  },
+  {
+    "id": "erklaere-karte-natur",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "erklaere",
+    "thema": "natur",
+    "aufgabe": "Erkläre, warum Pflanzen Wasser brauchen.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "Mit dem Wasser kommen Nährstoffe aus der Erde in die Pflanze. Das Wasser macht Stängel und Blätter fest. Ohne Wasser wird sie deshalb welk.",
+    "checkliste": [
+      "Ich habe gesagt, wie oder warum es so ist.",
+      "Meine Sätze hängen zusammen, zum Beispiel mit „deshalb“.",
+      "Ein anderes Kind versteht es jetzt."
+    ]
+  },
+  {
+    "id": "erklaere-karte-schule",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "erklaere",
+    "thema": "schule",
+    "aufgabe": "Erkläre, warum es in der Klasse Regeln gibt.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "In der Klasse sind viele Kinder zusammen. Wenn alle durcheinanderreden, versteht man nichts. Regeln sorgen deshalb dafür, dass alle lernen können.",
+    "checkliste": [
+      "Ich habe gesagt, wie oder warum es so ist.",
+      "Meine Sätze hängen zusammen, zum Beispiel mit „deshalb“.",
+      "Ein anderes Kind versteht es jetzt."
+    ]
+  },
+  {
+    "id": "erklaere-karte-sport",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "erklaere",
+    "thema": "sport",
+    "aufgabe": "Erkläre, warum man beim Sport schwitzt.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "Beim Sport wird der Körper warm. Auf der Haut verdunstet dann der Schweiß. Dadurch kühlt der Körper wieder ab.",
+    "checkliste": [
+      "Ich habe gesagt, wie oder warum es so ist.",
+      "Meine Sätze hängen zusammen, zum Beispiel mit „deshalb“.",
+      "Ein anderes Kind versteht es jetzt."
+    ]
+  },
+  {
+    "id": "erklaere-karte-technik",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "erklaere",
+    "thema": "technik",
+    "aufgabe": "Erkläre, wie eine Fahrradbremse funktioniert.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "Ich ziehe am Bremshebel. Bei vielen Rädern drücken dann zwei Klötze gegen die Felge. Dadurch dreht sich das Rad langsamer.",
+    "checkliste": [
+      "Ich habe gesagt, wie oder warum es so ist.",
+      "Meine Sätze hängen zusammen, zum Beispiel mit „deshalb“.",
+      "Ein anderes Kind versteht es jetzt."
+    ]
+  },
+  {
+    "id": "erklaere-karte-alltag",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "erklaere",
+    "thema": "alltag",
+    "aufgabe": "Erkläre, warum man sich vor dem Essen die Hände wäscht.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "An den Händen sind oft Keime. Beim Essen können sie in den Mund kommen. Seife und Wasser spülen sie weg. Deshalb wird man seltener krank.",
+    "checkliste": [
+      "Ich habe gesagt, wie oder warum es so ist.",
+      "Meine Sätze hängen zusammen, zum Beispiel mit „deshalb“.",
+      "Ein anderes Kind versteht es jetzt."
+    ]
+  },
+  {
+    "id": "begruende-karte-tiere",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "begruende",
+    "thema": "tiere",
+    "aufgabe": "Sollte jede Familie ein Haustier haben? Begründe deine Meinung.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "Nein, denn ein Tier braucht jeden Tag Zeit. Nicht jede Familie hat genug Zeit dafür.",
+    "checkliste": [
+      "Ich habe gesagt, was ich meine.",
+      "Ich habe mindestens einen Grund genannt.",
+      "Ich habe „weil“ oder „denn“ benutzt."
+    ]
+  },
+  {
+    "id": "begruende-karte-natur",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "begruende",
+    "thema": "natur",
+    "aufgabe": "Welche Jahreszeit magst du am liebsten? Begründe deine Wahl.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "Ich mag den Sommer am liebsten, weil ich dann im See baden kann.",
+    "checkliste": [
+      "Ich habe gesagt, was ich meine.",
+      "Ich habe mindestens einen Grund genannt.",
+      "Ich habe „weil“ oder „denn“ benutzt."
+    ]
+  },
+  {
+    "id": "begruende-karte-schule",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "begruende",
+    "thema": "schule",
+    "aufgabe": "Welches Schulfach magst du am liebsten? Begründe deine Wahl.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "Ich mag Sport am liebsten, weil ich mich gern bewege.",
+    "checkliste": [
+      "Ich habe gesagt, was ich meine.",
+      "Ich habe mindestens einen Grund genannt.",
+      "Ich habe „weil“ oder „denn“ benutzt."
+    ]
+  },
+  {
+    "id": "begruende-karte-sport",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "begruende",
+    "thema": "sport",
+    "aufgabe": "Welche Sportart möchtest du gern ausprobieren? Begründe deine Wahl.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "Ich möchte Klettern ausprobieren, weil ich gern hoch hinauf will.",
+    "checkliste": [
+      "Ich habe gesagt, was ich meine.",
+      "Ich habe mindestens einen Grund genannt.",
+      "Ich habe „weil“ oder „denn“ benutzt."
+    ]
+  },
+  {
+    "id": "begruende-karte-technik",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "begruende",
+    "thema": "technik",
+    "aufgabe": "Welche Erfindung ist für dich die wichtigste? Begründe deine Meinung.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "Für mich ist es die Lampe, weil wir damit auch abends lesen können.",
+    "checkliste": [
+      "Ich habe gesagt, was ich meine.",
+      "Ich habe mindestens einen Grund genannt.",
+      "Ich habe „weil“ oder „denn“ benutzt."
+    ]
+  },
+  {
+    "id": "begruende-karte-alltag",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "begruende",
+    "thema": "alltag",
+    "aufgabe": "Sollten Kinder beim Kochen helfen? Begründe deine Meinung.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "Ja, denn so lernen sie, wie man Essen selbst macht.",
+    "checkliste": [
+      "Ich habe gesagt, was ich meine.",
+      "Ich habe mindestens einen Grund genannt.",
+      "Ich habe „weil“ oder „denn“ benutzt."
+    ]
+  },
+  {
+    "id": "vergleiche-karte-tiere",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "vergleiche",
+    "thema": "tiere",
+    "aufgabe": "Vergleiche Pferd und Kuh.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "Beide haben vier Beine und fressen Gras. Aber das Pferd wiehert und die Kuh muht.",
+    "checkliste": [
+      "Ich habe gesagt, was gleich ist.",
+      "Ich habe gesagt, was anders ist.",
+      "Ich habe über beide gesprochen."
+    ]
+  },
+  {
+    "id": "vergleiche-karte-natur",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "vergleiche",
+    "thema": "natur",
+    "aufgabe": "Vergleiche Laubbaum und Nadelbaum.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "Beide haben Wurzeln, einen Stamm und Äste. Aber der Laubbaum hat breite Blätter. Der Nadelbaum hat schmale Nadeln.",
+    "checkliste": [
+      "Ich habe gesagt, was gleich ist.",
+      "Ich habe gesagt, was anders ist.",
+      "Ich habe über beide gesprochen."
+    ]
+  },
+  {
+    "id": "vergleiche-karte-schule",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "vergleiche",
+    "thema": "schule",
+    "aufgabe": "Vergleiche Unterricht und Pause.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "Beide gehören zum Schultag. Aber im Unterricht lernen wir, in der Pause spielen und essen wir.",
+    "checkliste": [
+      "Ich habe gesagt, was gleich ist.",
+      "Ich habe gesagt, was anders ist.",
+      "Ich habe über beide gesprochen."
+    ]
+  },
+  {
+    "id": "vergleiche-karte-sport",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "vergleiche",
+    "thema": "sport",
+    "aufgabe": "Vergleiche Schwimmen und Laufen.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "Beide Sportarten machen fit. Aber schwimmen kann man nur im Wasser, laufen kann man fast überall.",
+    "checkliste": [
+      "Ich habe gesagt, was gleich ist.",
+      "Ich habe gesagt, was anders ist.",
+      "Ich habe über beide gesprochen."
+    ]
+  },
+  {
+    "id": "vergleiche-karte-technik",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "vergleiche",
+    "thema": "technik",
+    "aufgabe": "Vergleiche Brief und E-Mail.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "Mit beiden kann man eine Nachricht schicken. Aber der Brief ist aus Papier und braucht länger. Die E-Mail ist schnell da.",
+    "checkliste": [
+      "Ich habe gesagt, was gleich ist.",
+      "Ich habe gesagt, was anders ist.",
+      "Ich habe über beide gesprochen."
+    ]
+  },
+  {
+    "id": "vergleiche-karte-alltag",
+    "modus": [
+      3
+    ],
+    "klasse": 3,
+    "aufgabenwort": "vergleiche",
+    "thema": "alltag",
+    "aufgabe": "Vergleiche Löffel und Gabel.",
+    "antworten": [],
+    "antwort_arten": [],
+    "richtige_antwort": "",
+    "erklaerung": "",
+    "beispielantwort": "Mit beiden kann man essen. Aber der Löffel ist rund und gut für Suppe. Die Gabel hat Zinken zum Aufspießen.",
+    "checkliste": [
+      "Ich habe gesagt, was gleich ist.",
+      "Ich habe gesagt, was anders ist.",
+      "Ich habe über beide gesprochen."
+    ]
+  }
+]

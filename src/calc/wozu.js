@@ -54,6 +54,7 @@ export const WOZU = {
   // 📝 Wörter der Woche
   wochenwort: "Das sind DEINE Lernwörter für diese Woche – wer sie kann, schreibt das Diktat entspannt.",
   wochendiktat: "Hören, schreiben, prüfen – genau wie im echten Diktat, nur ohne Druck.",
+  aufgabenwoerter: "Wer weiß, was eine Aufgabe will, antwortet passend – in jedem Fach und in jeder Arbeit.",
   // 🎵 Musik
   hymne: "Die Hymne erklingt bei jedem Länderspiel – und du kannst mitsingen und weißt, was sie bedeutet.",
 };
