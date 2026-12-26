@@ -36,6 +36,22 @@ function versionMindestens(v) {
 }
 const releaseNoteVorhanden = (id) => JSON.parse(quelle("src/releaseNotes.json")).some((r) => r.id === id);
 
+// ---------- v0.95.0: Knobel-Ecke ----------
+console.log("== v0.95.0: Knobel-Ecke ==");
+test("v0.95: APP_VERSION mindestens 0.95.0", versionMindestens("0.95.0"));
+test("v0.95: Release-Note rn-123 vorhanden", releaseNoteVorhanden("rn-123"));
+test("v0.95: fünf Übungen, Rätsel mit bewiesener Eindeutigkeit, im Training ab Klasse 3, Stand im Tresor, Suche, Smoke", (() => {
+  const k = quelle("src/calc/knobeln.js");
+  return ["gitter", "drehen", "logik", "reihen", "salat"].every((x) => k.includes(`key: "${x}"`))
+    && quelle("src/calc/knobelLogik.js").includes("export function logikLoesungen")
+    && quelle("src/calc/knobeln.test.js").includes("GENAU EINE Lösung")
+    && quelle("src/App.jsx").includes('route === "knobeln"')
+    && quelle("src/features/Training.jsx").includes("zum-knobeln")
+    && quelle("src/calc/migrateData.js").includes("knobelStand")
+    && quelle("src/calc/suche.js").includes("Knobel-Ecke")
+    && quelle("e2e/smoke.spec.js").includes("knobel-start-gitter");
+})());
+
 // ---------- v0.94.0: Probetest Deutschland ----------
 console.log("== v0.94.0: Probetest Deutschland ==");
 test("v0.94: APP_VERSION mindestens 0.94.0", versionMindestens("0.94.0"));

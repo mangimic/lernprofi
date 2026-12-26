@@ -28,6 +28,7 @@ const PFADE = {
   numbers: <><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18" /></>,
   target: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1.5" /></>,
   puzzle: <><path d="M9 4h6v3a2 2 0 002 2h3v6h-3a2 2 0 00-2 2v3H9v-3a2 2 0 00-2-2H4V9h3a2 2 0 002-2z" /></>,
+  bulb: <><path d="M9 17a6.5 6.5 0 116 0v1.5H9z" /><path d="M10 21.5h4" /></>,
   moon: <><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z" /></>,
   sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>,
   x: <><path d="M6 6l12 12M18 6L6 18" /></>,

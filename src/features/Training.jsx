@@ -12,6 +12,8 @@ export default function Training() {
   const kacheln = [
     { test: "zum-konz", route: "konz", icon: "target", titel: "Konzentration", text: "Zahlenkette, ABC und Blitzlesen – kurze Runden für den Fokus." },
     { test: "zum-sudoku", route: "sudoku", icon: "puzzle", titel: "Sudoku", text: "Logik lernen Stufe für Stufe, von 4×4 bis 9×9." },
+    // 🧠 Knobel-Ecke (v0.95): Lesen und Zahlenraum passen erst ab Klasse 3
+    ...(data.profil.klasse >= 3 ? [{ test: "zum-knobeln", route: "knobeln", icon: "bulb", titel: "Knobel-Ecke", text: "Merken, drehen, kombinieren – fünf kurze Denk-Übungen." }] : []),
     // 🧩 Schreib-Training, Aufsatz-Check und Unterlagen gibt es nur mit freigeschaltetem Modul (v0.86)
     ...(modulAn(data, "schrift") ? [{ test: "zum-schrift", route: "schrift", icon: "pencil", titel: "Schreib-Training", text: "Ein Satz am Tag mit der Hand, Leo schaut auf die Schrift." }] : []),
     ...(modulAn(data, "ki") ? [{ test: "zum-aufsatz", route: "aufsatz", icon: "book", titel: "Aufsatz-Check", text: "Foto vom Text, Leo markiert genau eine Stelle." }] : []),

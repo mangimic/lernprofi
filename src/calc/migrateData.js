@@ -11,6 +11,7 @@ import { STARK_SAETZE } from "./aufgaben/stark.js";
 import { THEMEN_KEYS } from "./aufgaben/themen.js";
 import { SCHWERPUNKT_KEYS } from "./onboarding.js";
 import { sudokuStand } from "./sudoku.js";
+import { knobelStand } from "./knobeln.js";
 import { mittagErzwingen, SCHULE_STANDARD, SCHUL_RASTER } from "./wochenplan.js";
 
 export const SCHEMA_VERSION = 2; // v0.86: Module + Schulzeiten als Daten
@@ -51,6 +52,7 @@ export function leeresDokument(heute) {
       wochenplan: null,          // 🗓️ selbst gesetztes Pensum: { montag, bloecke: [{id, tag, typ}] }
       karteikasten: { stand: {}, runden: 0 }, // 🗃️ Leitner-Kasten: Karte → { fach 1-3, zuletzt }
       sudoku: sudokuStand(null), // 🧩 Sudoku-Training: { stufe, geloest, gesamt }
+      knobel: knobelStand(null), // 🧠 Knobel-Ecke: je Übung { stufe, runden }
     },
     einstellungen: {
       thema: "hell",   // "hell" | "dunkel"
@@ -295,6 +297,7 @@ export function migrateData(alt, heute) {
   }
   d.lernstand.karteikasten = { stand: kkStand, runden: Number.isInteger(kk.runden) && kk.runden >= 0 ? kk.runden : 0 };
   d.lernstand.sudoku = sudokuStand(d.lernstand.sudoku); // 🧩 Stufe/Fortschritt gesäubert
+  d.lernstand.knobel = knobelStand(d.lernstand.knobel); // 🧠 dito
 
   // 📂 Dokumenten-Ablage: nur saubere Einträge, höchstens 60.
   d.doks = (Array.isArray(d.doks) ? d.doks : [])

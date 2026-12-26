@@ -11,6 +11,7 @@ import Ueben from "./features/Ueben.jsx";
 import Spielhalle from "./features/Spielhalle.jsx";
 import Konzentration from "./features/Konzentration.jsx";
 import Sudoku from "./features/Sudoku.jsx";
+import Knobeln from "./features/Knobeln.jsx";
 import Einstufung from "./features/Einstufung.jsx";
 import KompassPlan from "./features/KompassPlan.jsx";
 import Karteikarten from "./features/Karteikarten.jsx";
@@ -25,7 +26,7 @@ import Datenschutz from "./features/Datenschutz.jsx";
 import VaultGate from "./features/VaultGate.jsx";
 
 /* App-Shell: Navigation, Routen, Version – KEINE Fachlogik. */
-export const APP_VERSION = "0.94.0";
+export const APP_VERSION = "0.95.0";
 
 const RN_TYP = {
   neu: "✨ Neu",
@@ -136,7 +137,7 @@ export default function App() {
   const karteStil = { maxWidth: 420, width: "100%", textAlign: "center", background: T.karte, borderRadius: T.radius, padding: T.abstand };
 
   // 🚦 Tagesform: freiwillige Frage vor der ersten Lerneinheit des Tages.
-  const lernRoute = ["ueben", "spiele", "konz", "schrift", "aufsatz", "kasten"].includes(route);
+  const lernRoute = ["ueben", "spiele", "konz", "schrift", "aufsatz", "knobeln", "kasten"].includes(route);
   const tagesformWaehlen = (modus) => {
     logChange(
       {
@@ -234,6 +235,7 @@ export default function App() {
          route === "training" ? <Training /> :
          route === "konz" ? <Konzentration /> :
          route === "sudoku" ? <Sudoku /> :
+         route === "knobeln" ? <Knobeln /> :
          route === "schrift" ? <Schrift /> :
          route === "aufsatz" ? <Aufsatz /> :
          route === "plan" ? <Wochenplan /> :
