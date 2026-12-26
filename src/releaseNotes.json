@@ -1,5 +1,29 @@
 [
   {
+    "id": "rn-123",
+    "version": "0.95.0",
+    "datum": "2026-12-26",
+    "titel": "Knobel-Ecke",
+    "entries": [
+      {
+        "type": "neu",
+        "text": "💡 Neu im Training (ab Klasse 3): die Knobel-Ecke mit fünf kurzen Denk-Übungen ohne Zeitdruck. Gitter merken: Punkte anschauen, merken, nachtippen. Muster drehen: Wie sieht es nach einer Vierteldrehung oder halben Drehung aus? Logikrätsel: 18 Rätsel zum Kombinieren. Zahlenreihen: Regel finden, fehlende Zahl ergänzen. Buchstabensalat: vor allem mit den Lernwörtern der Woche."
+      },
+      {
+        "type": "neu",
+        "text": "📈 Jede Übung hat eigene Stufen. Wer in einer Runde höchstens einen Fehler macht, öffnet die nächste. Leichtere Stufen bleiben immer wählbar, zurückgestuft wird nie."
+      },
+      {
+        "type": "neu",
+        "text": "🔎 Hilfreiche Rückmeldung: Das Gitter zeigt, welcher Punkt gefehlt hat, das Muster dreht sich vor den Augen mit, und beim Logikrätsel wird der Hinweis markiert, der noch nicht passt."
+      },
+      {
+        "type": "technik",
+        "text": "⚙️ Tests beweisen für jedes Logikrätsel genau eine Lösung und dass kein Hinweis überflüssig ist. Der Stand liegt wie alles andere verschlüsselt im Tresor."
+      }
+    ]
+  },
+  {
     "id": "rn-122",
     "version": "0.94.0",
     "datum": "2026-12-13",

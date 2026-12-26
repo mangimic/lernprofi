@@ -21,6 +21,7 @@ const SEITEN = [
   ["✍️", "Aufsatz-Check", "aufsatz"],
   ["🧠", "Konzentrations-Training", "konz"],
   ["🧩", "Sudoku-Training", "sudoku"],
+  ["💡", "Knobel-Ecke", "knobeln"],
   ["🎮", "Spielhalle", "spiele"],
   ["📂", "Unsere Unterlagen", "doks"],
   ["🧪", "Einstufungstest", "einstufung"],
@@ -54,7 +55,7 @@ export function sucheIndex(data, elternModus) {
   }
   for (const [emoji, titel, route] of SEITEN) {
     if (!routeErlaubt(route, data)) continue; // 🧩 Seiten abgeschalteter Module fehlen
-    if (route === "kasten" && klasse < 3) continue;
+    if ((route === "kasten" || route === "knobeln") && klasse < 3) continue;
     eintraege.push({ emoji, titel, detail: "Seite", ziel: { route } });
   }
   for (const name of SPIELE) {

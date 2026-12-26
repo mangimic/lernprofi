@@ -1,5 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { TEST_FESTE, TEST_SCHULE } from "../src/calc/testFixtures.js";
+import { LOGIK_RAETSEL, logikLoesungen } from "../src/calc/knobelLogik.js";
+import { salatWoerter } from "../src/calc/knobeln.js";
 
 /* Kernabläufe der Etappe 2: Tresor anlegen, mit Lern-PIN und mit
    Eltern-Passwort entsperren, PIN-Fehler, Elternbereich, Sperren –
@@ -9,6 +11,9 @@ import { TEST_FESTE, TEST_SCHULE } from "../src/calc/testFixtures.js";
 
 const PW = "test-eltern-passwort";
 const PIN = "1234";
+// Fester Mittwoch in einer Schulwoche: Ferien, die mitten in der Woche beginnen
+// (z. B. Weihnachten), sollen die Stundenplan-Tests nicht umwerfen.
+const SCHULTAG = new Date("2026-11-11T10:00:00");
 
 // 🧩 Seit v0.86 startet eine neue Familie im Lern-App-Kern (ohne Plan, Leo,
 // Schreib-Training) und ohne Termine im Code. Die bestehenden Abläufe testen
@@ -982,6 +987,90 @@ test("v0.94: Probetest Deutschland – ohne Rückmeldung bis zum Abgeben, Auswer
   await expect(page.getByTestId("wochendiktat")).toContainText("Hauptstädte schreiben");
 });
 
+// ---------- v0.95: Knobel-Ecke ----------
+async function knobelnOeffnen(page) {
+  await tresorAnlegen(page);
+  await page.evaluate(() => { window.__SPIEL_SCHNELL__ = true; });
+  await page.getByTestId("nav-training").click();
+  await page.getByTestId("zum-knobeln").click();
+  await expect(page.getByTestId("knobel-seite")).toBeVisible();
+}
+
+test("v0.95: Knobel-Ecke – Gitter merken (vergleichen, aufsteigen) und Muster drehen", async ({ page }) => {
+  await knobelnOeffnen(page);
+  await page.getByTestId("knobel-start-gitter").click();
+  for (let i = 0; i < 4; i++) {
+    const punkte = await page.locator('[data-test="gitter-zelle"][data-punkt="1"]').evaluateAll((n) => n.map((x) => x.dataset.i));
+    expect(punkte.length).toBe(3);
+    await page.getByTestId("gitter-gemerkt").click();
+    await expect(page.getByTestId("knobel-pruefen")).toBeVisible();
+    await expect(page.locator('[data-punkt="1"]')).toHaveCount(0); // nichts verrät die Lösung
+    // Aufgabe 1: ein Punkt fehlt → Vergleich zeigt ihn, zählt als Fehler
+    for (const p of i === 0 ? punkte.slice(1) : punkte) await page.locator(`[data-test="gitter-zelle"][data-i="${p}"]`).click();
+    await page.getByTestId("knobel-pruefen").click();
+    await expect(page.getByTestId("knobel-feedback")).toContainText(i === 0 ? "2 von 3 gefunden" : "Alle 3 Punkte gefunden");
+    await page.getByTestId("knobel-weiter").click();
+  }
+  await expect(page.getByTestId("knobel-ergebnis")).toContainText("3 von 4");
+  await expect(page.getByTestId("knobel-aufstieg")).toContainText("Stufe 2");
+  await page.getByTestId("knobel-fertig").click();
+  await expect(page.getByTestId("knobel-start-gitter")).toContainText("Stufe 2 von 6");
+  await expect(page.getByTestId("knobel-stufe-gitter-1")).toBeVisible();
+
+  await page.getByTestId("knobel-start-drehen").click();
+  for (let i = 0; i < 5; i++) {
+    await expect(page.getByTestId("drehen-frage")).toContainText("Vierteldrehung nach rechts");
+    await expect(page.getByTestId("drehen-option")).toHaveCount(4);
+    await page.locator(i < 2 ? '[data-test="drehen-option"]:not([data-richtig])' : '[data-test="drehen-option"][data-richtig="1"]').first().click();
+    await expect(page.getByTestId("knobel-feedback")).toContainText(i < 2 ? "Noch nicht" : "Richtig gedreht");
+    await page.getByTestId("knobel-weiter").click();
+  }
+  await expect(page.getByTestId("knobel-ergebnis")).toContainText("3 von 5");
+  await expect(page.getByTestId("knobel-aufstieg")).toHaveCount(0);
+});
+
+test("v0.95: Knobel-Ecke – Logikrätsel zeigt den unpassenden Hinweis, Zahlenreihe und Buchstabensalat mit zweitem Versuch", async ({ page }) => {
+  await knobelnOeffnen(page);
+  await page.getByTestId("knobel-start-logik").click();
+  for (let i = 0; i < 2; i++) {
+    const r = LOGIK_RAETSEL[i], m = r.merkmale[0], z = logikLoesungen(r)[0][m.key];
+    await expect(page.getByTestId("knobel-spiel")).toContainText(r.titel);
+    if (i === 0) {
+      // zuerst falsch: reihum verschoben
+      for (const [k, t] of r.tiere.entries()) await page.getByTestId(`logik-${m.key}-${t}-${z[r.tiere[(k + 1) % 3]]}`).click();
+      await page.getByTestId("knobel-pruefen").click();
+      await expect(page.getByTestId("knobel-feedback")).toContainText("passt noch nicht");
+    }
+    for (const t of r.tiere) {
+      const knopf = page.getByTestId(`logik-${m.key}-${t}-${z[t]}`);
+      if (await knopf.getAttribute("aria-pressed") !== "true") await knopf.click();
+    }
+    await page.getByTestId("knobel-pruefen").click();
+    await expect(page.getByTestId("knobel-feedback")).toContainText("Gelöst");
+    await page.getByTestId("knobel-weiter").click();
+  }
+  await expect(page.getByTestId("knobel-ergebnis")).toContainText("1 von 2");
+  await page.getByTestId("knobel-fertig").click();
+
+  await page.getByTestId("knobel-start-reihen").click();
+  const z = (await page.locator('[data-test="reihen-zahlen"] span').allTextContents()).slice(0, 5).map(Number);
+  await page.getByTestId("reihen-eingabe").fill("9999");
+  await page.getByTestId("knobel-pruefen").click();
+  await expect(page.getByTestId("knobel-feedback")).toContainText("Noch nicht");
+  await page.getByTestId("reihen-eingabe").fill(String(z[4] + z[1] - z[0]));
+  await page.getByTestId("knobel-pruefen").click();
+  await expect(page.getByTestId("knobel-feedback")).toContainText("Regel gefunden");
+  await page.getByTestId("knobel-abbrechen").click();
+
+  await page.getByTestId("knobel-start-salat").click();
+  const satz = (await page.getByTestId("salat-satz").innerText()).replace("_____", "___");
+  const { woche, extra } = salatWoerter(1);
+  const wort = [...woche, ...extra].find((w) => w.satz === satz).wort;
+  for (const b of [...wort].slice(1)) await page.locator(`[data-test="salat-buchstabe"][data-b="${b}"]:not([disabled])`).first().click();
+  await page.getByTestId("knobel-pruefen").click();
+  await expect(page.getByTestId("salat-loesung")).toHaveText(wort);
+});
+
 test("Zahlenblöcke: Stellenwert-Aufgaben zeigen das Dienes-Material als Grafik", async ({ page }) => {
   await tresorAnlegen(page);
   await page.getByTestId("nav-ueben").click();
@@ -1269,11 +1358,12 @@ test("Wochenbericht + persönliche Übungssätze: Eltern geben frei, prüfen und
 });
 
 test("Wochenplan: Termin, Bausteine per Antippen, 🦁-Wächter-Ampel, Plan überlebt Neustart", async ({ page }) => {
+  await page.clock.setFixedTime(SCHULTAG);
   await tresorAnlegen(page);
 
   // Eltern tragen eine Klassenarbeit am Freitag dieser Woche ein
   const isoLokal = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  const freitag = new Date();
+  const freitag = new Date(SCHULTAG);
   freitag.setDate(freitag.getDate() - ((freitag.getDay() + 6) % 7) + 4);
   await page.getByTestId("nav-eltern").click();
   await page.getByTestId("eb-tab-plan").click();
@@ -2741,6 +2831,7 @@ test("Kern: neue Familie sieht weder Plan noch Leo noch Schreib-Training – und
 });
 
 test("Stundenplan: Eltern tragen ihn als Text ein – Wochenplan zeigt die Schulstunden, Mittag ist schaltbar", async ({ page }) => {
+  await page.clock.setFixedTime(SCHULTAG);
   await tresorAnlegen(page);
   await page.getByTestId("nav-eltern").click();
   await page.getByTestId("eb-tab-plan").click();
