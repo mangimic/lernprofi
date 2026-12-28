@@ -25,6 +25,7 @@
   --tinte-leise: #c9d2de;
   --see: #3e7cb1;            /* Links, Plan */
   --mohn: #d6453d;           /* nur der Stundenzeiger */
+  --flieder: #7d5fa8;        /* Aufgabenwort „Vergleiche“ */
   --schatten: 0 2px 0 var(--rand);
 
   /* Maße */
@@ -56,6 +57,7 @@
   --tinte-leise: #a9b5c6;
   --see: #6ea4d8;
   --mohn: #e2645c;
+  --flieder: #ab90d6;
   --schatten: 0 2px 0 #0c1118;
 }
 

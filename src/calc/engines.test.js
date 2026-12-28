@@ -155,11 +155,11 @@ describe("aufgabenRunde", () => {
     }
   });
 
-  it("🗂️ Übungs-Gruppen decken alle 23 Deutsch-Felder genau einmal ab; Leo wählt fair", () => {
+  it("🗂️ Übungs-Gruppen decken alle 24 Deutsch-Felder genau einmal ab; Leo wählt fair", () => {
     const alleFelder = DEUTSCH_GRUPPEN.flatMap((g) => g.felder);
     expect(alleFelder.length).toBe(new Set(alleFelder).size); // kein Feld doppelt
     expect([...alleFelder].sort()).toEqual([
-      "bericht", "dd", "doppel", "faelle", "gesch", "gk", "gws", "hoeren", "lesen", "praed", "rede", "satzglied",
+      "aufgabenwoerter", "bericht", "dd", "doppel", "faelle", "gesch", "gk", "gws", "hoeren", "lesen", "praed", "rede", "satzglied",
       "steigern", "strategie", "subj", "verbform", "vorgang", "wa", "wochendiktat", "wochenwort", "wortfam", "zeit", "zusnomen",
     ]);
     expect(gruppeVonFeld("lesen").felder).toEqual(["lesen"]); // Ein-Feld-Gruppe startet direkt

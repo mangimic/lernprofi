@@ -1,5 +1,29 @@
 [
   {
+    "id": "rn-124",
+    "version": "0.96.0",
+    "datum": "2026-12-26",
+    "titel": "Aufgabenwörter verstehen",
+    "entries": [
+      {
+        "type": "neu",
+        "text": "🗝️ Neu unter Üben → Deutsch → „Aufgaben verstehen“ (Klasse 3 und 4): Was verlangt eine Aufgabe? Fünf Aufgabenwörter mit fester Farbe, Symbol und Satzanfang: Nenne, Beschreibe, Erkläre, Begründe, Vergleiche."
+      },
+      {
+        "type": "neu",
+        "text": "🎯 Drei Modi: „Finde das Wort“ (antippen und sagen, was die Aufgabe will), „Welche Antwort passt?“ (alle drei stimmen, nur eine erfüllt die Aufgabe) und „Karte und Würfel“ (frei antworten, selbst prüfen, Beispiel ansehen)."
+      },
+      {
+        "type": "neu",
+        "text": "📈 Bei einem Fehler erklärt die App, was das Wort verlangt, dann gibt es einen zweiten Versuch. Unsichere Wörter kommen öfter dran, der Fortschritt steht bei jedem Wort."
+      },
+      {
+        "type": "technik",
+        "text": "⚙️ 70 selbst geschriebene Aufgaben in einer eigenen JSON-Datei. Geschriebene Antworten bei „Karte und Würfel“ werden nicht gespeichert."
+      }
+    ]
+  },
+  {
     "id": "rn-123",
     "version": "0.95.0",
     "datum": "2026-12-26",

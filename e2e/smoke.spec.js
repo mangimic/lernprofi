@@ -987,6 +987,95 @@ test("v0.94: Probetest Deutschland – ohne Rückmeldung bis zum Abgeben, Auswer
   await expect(page.getByTestId("wochendiktat")).toContainText("Hauptstädte schreiben");
 });
 
+// ---------- v0.96: Aufgabenwörter ----------
+async function aufgabenwoerterOeffnen(page) {
+  await tresorAnlegen(page);
+  await page.evaluate(() => { window.__SPIEL_SCHNELL__ = true; });
+  await page.getByTestId("nav-ueben").click();
+  await page.getByTestId("gruppe-aufgaben").click(); // Ein-Feld-Gruppe startet direkt
+  await expect(page.getByTestId("aufgabenwoerter")).toBeVisible();
+}
+const AW_FALSCH = (test) => `[data-test="${test}"]:not([data-richtig]):not([disabled])`;
+
+test("v0.96: Aufgabenwörter – Finde das Wort: antippen, Bedeutung wählen, zweiter Versuch, Fortschritt überlebt Neustart", async ({ page }) => {
+  await aufgabenwoerterOeffnen(page);
+  await expect(page.getByTestId("aw-stand-nenne")).toContainText("noch nicht geübt");
+  await page.getByTestId("aw-modus-1").click();
+  for (let i = 0; i < 8; i++) {
+    await expect(page.getByTestId("aw-zaehler")).toContainText(`Aufgabe ${i + 1} von 8`);
+    if (i === 0) { // zwei Fehlgriffe: Hinweis, dann zeigt die App das Wort
+      await page.locator('[data-test="aw-wort"]:not([data-ziel])').first().click();
+      await expect(page.getByTestId("aw-feedback")).toContainText("was du tun sollst");
+      await page.locator('[data-test="aw-wort"]:not([data-ziel])').first().click();
+      await expect(page.getByTestId("aw-gezeigt")).toBeVisible();
+    } else await page.locator('[data-test="aw-wort"][data-ziel="1"]').click();
+    await expect(page.getByTestId("aw-will")).toHaveCount(3);
+    if (i === 1) {
+      await page.locator(AW_FALSCH("aw-will")).first().click();
+      await expect(page.getByTestId("aw-feedback")).toContainText("Probier es noch einmal");
+      await expect(page.getByTestId("aw-weiter")).toHaveCount(0);
+    }
+    await page.locator('[data-test="aw-will"][data-richtig="1"]').click();
+    await expect(page.getByTestId("aw-feedback")).toContainText("So kannst du anfangen");
+    await page.getByTestId("aw-weiter").click();
+  }
+  await expect(page.getByTestId("aw-ergebnis")).toContainText("6 von 8");
+  await expect(page.getByTestId("aw-wieder")).toContainText("öfter dran");
+  await page.getByTestId("aw-fertig").click();
+  await expect(page.getByTestId("aw-stand-nenne")).toContainText("von 8 geschafft");
+  await page.waitForTimeout(1200); // Speichern abwarten
+  await page.reload();
+  await page.getByTestId("pin-eingabe").fill(PIN);
+  await page.getByTestId("pin-ok").click();
+  await page.getByTestId("nav-ueben").click();
+  await page.getByTestId("tf-gelb").click(); // Kind-Modus: Tagesform einmal am Tag
+  await page.getByTestId("gruppe-aufgaben").click();
+  await expect(page.getByTestId("aw-stand-nenne")).toContainText("von 8 geschafft");
+});
+
+test("v0.96: Aufgabenwörter – Welche Antwort passt? Rückmeldung sagt, was die Antwort tut; nach zwei Fehlern kommt die Lösung", async ({ page }) => {
+  await aufgabenwoerterOeffnen(page);
+  await page.getByTestId("aw-modus-2").click();
+  for (let i = 0; i < 8; i++) {
+    await expect(page.getByTestId("aw-antwort")).toHaveCount(3);
+    await expect(page.locator('[data-test="aw-antwort"][data-richtig="1"]')).toHaveCount(1);
+    if (i === 0) {
+      await page.locator(AW_FALSCH("aw-antwort")).first().click();
+      await expect(page.getByTestId("aw-feedback")).toContainText("Inhaltlich stimmt das. Aber diese Antwort");
+      await page.locator(AW_FALSCH("aw-antwort")).first().click();
+      await expect(page.getByTestId("aw-feedback")).toContainText("Diese Antwort passt.");
+    } else {
+      await page.locator('[data-test="aw-antwort"][data-richtig="1"]').click();
+      await expect(page.getByTestId("aw-feedback")).toContainText("Das passt!");
+    }
+    await page.getByTestId("aw-weiter").click();
+  }
+  await expect(page.getByTestId("aw-ergebnis")).toContainText("7 von 8");
+});
+
+test("v0.96: Aufgabenwörter – Karte und Würfel: ziehen, würfeln, schreiben, selbst prüfen, Beispiel", async ({ page }) => {
+  await aufgabenwoerterOeffnen(page);
+  await page.getByTestId("aw-modus-3").click();
+  await page.getByTestId("aw-ziehen").click();
+  const wort = await page.getByTestId("aw-gezogen").getAttribute("data-wort");
+  await page.getByTestId("aw-wuerfeln").click();
+  await expect(page.getByTestId("aw-thema")).toContainText("Thema:");
+  await page.getByTestId("aw-schreiben").click();
+  await page.getByTestId("aw-text").fill("Meine eigene Antwort");
+  await page.getByTestId("aw-geantwortet").click();
+  await expect(page.getByTestId("aw-text")).toHaveValue("Meine eigene Antwort"); // beim Prüfen noch da
+  await expect(page.getByTestId("aw-haken")).toHaveCount(3);
+  await page.getByTestId("aw-haken").first().click();
+  await expect(page.getByTestId("aw-haken").first()).toHaveAttribute("aria-checked", "true");
+  await expect(page.getByTestId("aw-beispiel")).toHaveCount(0); // erst selbst prüfen
+  await page.getByTestId("aw-beispiel-zeigen").click();
+  await expect(page.getByTestId("aw-beispiel")).toContainText("Deine Antwort darf anders sein");
+  await page.getByTestId("aw-naechste").click();
+  await expect(page.getByTestId("aw-wuerfeln")).toBeVisible();
+  await page.getByTestId("aw-abbrechen").click();
+  await expect(page.getByTestId(`aw-stand-${wort}`)).toContainText("Karten: 1");
+});
+
 // ---------- v0.95: Knobel-Ecke ----------
 async function knobelnOeffnen(page) {
   await tresorAnlegen(page);

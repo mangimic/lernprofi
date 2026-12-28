@@ -36,6 +36,24 @@ function versionMindestens(v) {
 }
 const releaseNoteVorhanden = (id) => JSON.parse(quelle("src/releaseNotes.json")).some((r) => r.id === id);
 
+// ---------- v0.96.0: Aufgabenwörter ----------
+console.log("== v0.96.0: Aufgabenwörter ==");
+test("v0.96: APP_VERSION mindestens 0.96.0", versionMindestens("0.96.0"));
+test("v0.96: Release-Note rn-124 vorhanden", releaseNoteVorhanden("rn-124"));
+test("v0.96: 70 Aufgaben als JSON, jede Modus-2-Aufgabe mit genau einer passenden Antwort", (() => {
+  const l = JSON.parse(quelle("src/calc/aufgaben/aufgabenwoerter.json"));
+  return l.length === 70 && l.filter((a) => a.modus.includes(3)).length === 30
+    && l.filter((a) => a.modus.includes(2)).every((a) => a.antworten.length === 3 && a.antwort_arten.filter((x) => x === a.aufgabenwort).length === 1);
+})());
+test("v0.96: drei Modi eingebunden, eigene Gruppe, Stand im Tresor, Smoke", (() => {
+  const f = quelle("src/features/Aufgabenwoerter.jsx");
+  return f.includes("aw-modus-") && f.includes("aw-ziehen") && f.includes("aw-beispiel") && !/localStorage|fetch\(/.test(f)
+    && quelle("src/features/Ueben.jsx").includes('runde.key === "aufgabenwoerter"')
+    && quelle("src/calc/uebenGruppen.js").includes('felder: ["aufgabenwoerter"]')
+    && quelle("src/calc/migrateData.js").includes("awStand")
+    && quelle("e2e/smoke.spec.js").includes("aw-modus-3");
+})());
+
 // ---------- v0.95.0: Knobel-Ecke ----------
 console.log("== v0.95.0: Knobel-Ecke ==");
 test("v0.95: APP_VERSION mindestens 0.95.0", versionMindestens("0.95.0"));

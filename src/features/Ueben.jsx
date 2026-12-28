@@ -18,6 +18,7 @@ import { missionsOpts, tagesModus } from "../calc/tagesform.js";
 import Vorgang from "./Vorgang.jsx";
 import BerichtText from "./BerichtText.jsx";
 import WochenDiktat from "./WochenDiktat.jsx";
+import Aufgabenwoerter from "./Aufgabenwoerter.jsx";
 import ProbeTest from "./ProbeTest.jsx";
 import { kiErklaeren } from "../ki.js";
 import { THEMEN_WELTEN } from "../calc/aufgaben/themen.js";
@@ -363,6 +364,7 @@ export default function Ueben() {
     if (runde.key === "wochendiktat") return <WochenDiktat zurueck={rundeZu} />;
     if (runde.key === "sdhauptschreiben") return <WochenDiktat art="hauptstadt" zurueck={rundeZu} />;
     if (runde.key === "sdprobetest") return <ProbeTest zurueck={rundeZu} feldStarten={feldStarten} />;
+    if (runde.key === "aufgabenwoerter") return <Aufgabenwoerter zurueck={rundeZu} />;
     return <Vorgang zurueck={rundeZu} />;
   }
 

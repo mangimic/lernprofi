@@ -1,5 +1,5 @@
 /* 🗂️ Übungs-Gruppen: Statt 15 Deutsch-Bereichen auf einen Schlag sieht
-   das Kind erst 5 große Gruppen (plus „Leo wählt für dich") – weniger
+   das Kind erst 6 große Gruppen (plus „Leo wählt für dich") – weniger
    Auswahl auf einmal, klarer erster Schritt. Eine Gruppe mit nur einem
    Feld startet direkt, ohne Zwischenschritt. */
 import { DEUTSCH_BEREICHE } from "./aufgaben/deutsch.js";
@@ -24,10 +24,12 @@ export const DEUTSCH_LISTE = [
   ...WOCHE_BEREICHE, // 📝 Lernwörter der Woche: Übung + Diktat
   { key: "vorgang", emoji: "📝", name: "Vorgangsbeschreibung", typ: "modul" },
   { key: "bericht", emoji: "📰", name: "Bericht schreiben", typ: "modul" },
+  { key: "aufgabenwoerter", emoji: "🗝️", name: "Aufgabenwörter", typ: "modul" },
 ];
 
 export const DEUTSCH_GRUPPEN = [
   { key: "lesen", emoji: "🔍", name: "Lesen & Verstehen", felder: ["lesen"] },
+  { key: "aufgaben", emoji: "🗝️", name: "Aufgaben verstehen", felder: ["aufgabenwoerter"] },
   { key: "schreiben", emoji: "✍️", name: "Richtig schreiben", felder: ["wochenwort", "wochendiktat", "gk", "gws", "dd", "doppel", "strategie", "wortfam", "hoeren"] },
   { key: "woerter", emoji: "🏷️", name: "Wörter & Wortarten", felder: ["wa", "zeit", "verbform", "steigern", "zusnomen", "faelle"] },
   { key: "saetze", emoji: "🧲", name: "Sätze & Satzglieder", felder: ["subj", "praed", "satzglied", "rede"] },
