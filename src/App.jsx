@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon, LeoMark } from "./features/Icon.jsx";
 import { useApp } from "./appContext.jsx";
 import { zeitAbgelaufen } from "./calc/elternWerkzeuge.js";
@@ -26,7 +26,7 @@ import Datenschutz from "./features/Datenschutz.jsx";
 import VaultGate from "./features/VaultGate.jsx";
 
 /* App-Shell: Navigation, Routen, Version – KEINE Fachlogik. */
-export const APP_VERSION = "0.96.0";
+export const APP_VERSION = "0.97.0";
 
 const RN_TYP = {
   neu: "✨ Neu",
@@ -94,9 +94,10 @@ const seitlichJetzt = () => typeof window !== "undefined" && !!window.matchMedia
 
 export default function App() {
   const { T, route, navTo, isMobile, tresor, data, heute, logChange, fokus } = useApp();
-  // 📱 Beim Runterscrollen verschwindet die untere Leiste (mehr Platz),
-  // beim Hochscrollen oder oben ist sie sofort wieder da.
-  const [navWeg, setNavWeg] = useState(false);
+  // 📱 Handy: Beim Runterscrollen verschwindet die untere Leiste (mehr Platz),
+  // beim Hochscrollen oder oben ist sie sofort wieder da. Das läuft direkt am
+  // Element, ohne die Seite neu zu zeichnen – sonst ruckelt das Scrollen.
+  const navRef = useRef(null);
   const [sucheOffen, setSucheOffen] = useState(false); // 🔍 Such-Overlay
   const [seitlich, setSeitlich] = useState(seitlichJetzt);
   useEffect(() => {
@@ -107,26 +108,33 @@ export default function App() {
     return () => mq.removeEventListener("change", auf);
   }, []);
   useEffect(() => {
+    if (seitlich) return undefined; // Die Spalte bleibt stehen: Ausblenden brächte keinen Platz
     // capture:true fängt auch Scrollen in inneren Containern; scrollingElement
     // deckt Browser ab, bei denen window.scrollY nicht mitläuft.
     const leseY = () => window.scrollY || (document.scrollingElement || document.documentElement).scrollTop || 0;
     let letztesY = leseY();
     let timer = null;
+    let weg = false;
+    const navWeg = (ja) => {
+      if (ja === weg) return;
+      weg = ja;
+      if (navRef.current) navRef.current.style.transform = ja ? "translateY(110%)" : "none";
+    };
     const beimScrollen = () => {
       const y = leseY();
       if (y > letztesY + 4 && y > 80) {
-        setNavWeg(true); // beim Runterscrollen Platz machen …
+        navWeg(true); // beim Runterscrollen Platz machen …
         clearTimeout(timer);
-        timer = setTimeout(() => setNavWeg(false), 600); // … und nach kurzem Stillstand zurück
+        timer = setTimeout(() => navWeg(false), 600); // … und nach kurzem Stillstand zurück
       } else if (y < letztesY - 4 || y <= 80) {
         clearTimeout(timer);
-        setNavWeg(false); // hochscrollen oder oben: sofort da
+        navWeg(false); // hochscrollen oder oben: sofort da
       }
       letztesY = y;
     };
     window.addEventListener("scroll", beimScrollen, { passive: true, capture: true });
-    return () => { clearTimeout(timer); window.removeEventListener("scroll", beimScrollen, { capture: true }); };
-  }, []);
+    return () => { clearTimeout(timer); navWeg(false); window.removeEventListener("scroll", beimScrollen, { capture: true }); };
+  }, [seitlich]);
   if (tresor.status === "laden") return null; // kurzer Moment beim Start
   if (tresor.status !== "offen") return <VaultGate />;
 
@@ -204,11 +212,11 @@ export default function App() {
         maxWidth: route === "plan" ? "min(1360px, 100%)" : "var(--breite-max)",
         margin: "0 auto",
         padding: seitlich ? "16px 20px 40px" : isMobile ? "10px 12px 80px" : "16px 20px 90px",
-        paddingLeft: seitlich ? 124 : undefined,
+        paddingLeft: seitlich ? 124 : isMobile ? 12 : 20,
       }}
     >
-      <header style={{ textAlign: "center", marginBottom: T.abstand, position: "relative" }}>
-        <h1 style={{ fontSize: "var(--schrift-gross)", margin: "6px 0 0", display: "flex", alignItems: "center", justifyContent: "center", gap: 10 }}>
+      <header style={{ textAlign: isMobile ? "left" : "center", marginBottom: T.abstand, position: "relative" }}>
+        <h1 style={{ fontSize: "var(--schrift-gross)", margin: "6px 0 0", display: "flex", alignItems: "center", justifyContent: isMobile ? "flex-start" : "center", gap: 10 }}>
           <LeoMark size={34} /> Leos Welten
         </h1>
         <div data-test="version" style={{ color: T.textLeise, fontSize: "var(--schrift-klein)" }}>
@@ -249,6 +257,7 @@ export default function App() {
       </main>
 
       <nav
+        ref={navRef}
         data-test="nav-leiste"
         style={seitlich ? {
           position: "fixed",
@@ -258,8 +267,6 @@ export default function App() {
           width: 100,
           zIndex: 800,
           overflowY: "auto",
-          transform: navWeg ? "translateX(-110%)" : "none",
-          transition: "transform 0.25s ease",
           display: "flex",
           flexDirection: "column",
           gap: 8,
@@ -270,7 +277,6 @@ export default function App() {
           left: 0,
           right: 0,
           bottom: 0,
-          transform: navWeg ? "translateY(110%)" : "none",
           transition: "transform 0.25s ease",
           display: "flex",
           gap: 8,

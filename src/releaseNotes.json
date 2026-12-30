@@ -1,5 +1,53 @@
 [
   {
+    "id": "rn-126",
+    "version": "0.97.0",
+    "datum": "2026-12-30",
+    "titel": "Code-Knacker",
+    "entries": [
+      {
+        "type": "verbessert",
+        "text": "🗝️ Aus den „Aufgabenwörtern“ wird der Code-Knacker: ein großer Knopf „Los geht’s“ führt immer zum nächsten Auftrag. Wer selbst wählen will, klappt die Auswahl auf."
+      },
+      {
+        "type": "neu",
+        "text": "🍕 Zum Einstieg gibt es den Pizza-Trick: Alle fünf Aufgabenwörter an einem Thema, einfach zum Antippen."
+      },
+      {
+        "type": "verbessert",
+        "text": "🔓 Ein Auftrag hat nur noch 5 statt 8 Aufgaben. Jede gelöste öffnet ein Schloss, und jeder Auftrag bringt 1 Münze. Je Wort sammelt das Kind bis zu 3 Sterne, die nie verloren gehen. Der bisherige Fortschritt zählt mit."
+      },
+      {
+        "type": "verbessert",
+        "text": "🔊 Weniger Text, größere Zeichen, und die Aufgaben lassen sich vorlesen."
+      },
+      {
+        "type": "fix",
+        "text": "📱 Handy: Links ist wieder ein Rand, und der Titel liegt nicht mehr unter den Knöpfen."
+      }
+    ]
+  },
+  {
+    "id": "rn-125",
+    "version": "0.96.1",
+    "datum": "2026-12-30",
+    "titel": "Flüssiger auf dem iPad",
+    "entries": [
+      {
+        "type": "fix",
+        "text": "⚡ Die Lernzeit-Uhr hat bisher alle 5 Sekunden alles gespeichert, auf den Server geladen und die App neu gezeichnet. Jetzt sammelt sie und speichert höchstens einmal je Minute, beim Verlassen der App und zusammen mit jeder Übung."
+      },
+      {
+        "type": "fix",
+        "text": "📱 iPad: Die Menü-Spalte links bleibt beim Scrollen ruhig stehen. Auf dem Handy blendet sich die Leiste weiter aus, ohne dass die Seite dabei neu berechnet wird."
+      },
+      {
+        "type": "fix",
+        "text": "🗓️ Wochenplan: Die Seite lässt sich jetzt auch scrollen, wenn der Finger auf einem Baustein liegt. Zum Verschieben den Baustein kurz gedrückt halten."
+      }
+    ]
+  },
+  {
     "id": "rn-124",
     "version": "0.96.0",
     "datum": "2026-12-26",

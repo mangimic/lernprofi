@@ -29,7 +29,7 @@ export const DEUTSCH_LISTE = [
 
 export const DEUTSCH_GRUPPEN = [
   { key: "lesen", emoji: "🔍", name: "Lesen & Verstehen", felder: ["lesen"] },
-  { key: "aufgaben", emoji: "🗝️", name: "Aufgaben verstehen", felder: ["aufgabenwoerter"] },
+  { key: "aufgaben", emoji: "🗝️", name: "Code-Knacker: Aufgaben verstehen", felder: ["aufgabenwoerter"] },
   { key: "schreiben", emoji: "✍️", name: "Richtig schreiben", felder: ["wochenwort", "wochendiktat", "gk", "gws", "dd", "doppel", "strategie", "wortfam", "hoeren"] },
   { key: "woerter", emoji: "🏷️", name: "Wörter & Wortarten", felder: ["wa", "zeit", "verbform", "steigern", "zusnomen", "faelle"] },
   { key: "saetze", emoji: "🧲", name: "Sätze & Satzglieder", felder: ["subj", "praed", "satzglied", "rede"] },

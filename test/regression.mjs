@@ -36,6 +36,27 @@ function versionMindestens(v) {
 }
 const releaseNoteVorhanden = (id) => JSON.parse(quelle("src/releaseNotes.json")).some((r) => r.id === id);
 
+// ---------- v0.97.0: Code-Knacker ----------
+console.log("== v0.97.0: Code-Knacker ==");
+test("v0.97: Ein Startknopf führt, Pizza-Trick, fünf Schlösser, Sterne im Tresor, Vorlesen, Smoke", (() => {
+  const f = quelle("src/features/Aufgabenwoerter.jsx"), c = quelle("src/calc/aufgabenwoerter.js");
+  return versionMindestens("0.97.0") && releaseNoteVorhanden("rn-126")
+    && f.includes('data-test="aw-start"') && f.includes("awNaechster(stand)") && f.includes('data-test="aw-schloss"') && f.includes("VorleseKnopf")
+    && c.includes("AW_RUNDE = 5") && c.includes("awTrickGesehen") && c.includes("sterne")
+    && quelle("e2e/smoke.spec.js").includes("EIN Startknopf führt");
+})());
+
+// ---------- v0.96.1: Tempo ----------
+console.log("== v0.96.1: Tempo ==");
+test("v0.96.1: Lernzeit wird gesammelt, Scrollen zeichnet nicht neu, Plan-Bausteine sperren das Scrollen nicht", (() => {
+  const a = quelle("src/App.jsx"), c = quelle("src/appContext.jsx"), w = quelle("src/features/Wochenplan.jsx");
+  return versionMindestens("0.96.1") && releaseNoteVorhanden("rn-125")
+    && c.includes("zeitFaellig(") && c.includes("pagehide")
+    && !a.includes("setNavWeg") && a.includes("navRef.current.style.transform")
+    && !w.includes('touchAction: "none"') && w.includes("TouchSensor")
+    && quelle("e2e/smoke.spec.js").includes("Nichtstun speichert nicht ständig");
+})());
+
 // ---------- v0.96.0: Aufgabenwörter ----------
 console.log("== v0.96.0: Aufgabenwörter ==");
 test("v0.96: APP_VERSION mindestens 0.96.0", versionMindestens("0.96.0"));
@@ -468,7 +489,7 @@ test("v0.82.1: Hochkant-Tablet zeigt die Navigation als Spalte links, sonst unte
   return versionMindestens("0.82.1")
     && app.includes("const SEITLICH_QUERY")
     && (app.includes("(orientation: portrait) and (min-width: 641px)") || app.includes('SEITLICH_QUERY = "(min-width: 641px)"'))
-    && app.includes("seitlich ? {") && app.includes('translateX(-110%)')
+    && app.includes("seitlich ? {") && (app.includes('translateX(-110%)') || app.includes('Die Spalte bleibt stehen')) /* v0.96.1: ohne Ausblenden */
     && (app.includes('paddingLeft: seitlich ? 136') || app.includes('paddingLeft: seitlich ? 124')) // v0.84: schmalere Leiste
     && app.includes('data-test="nav-leiste"')
     && quelle("e2e/smoke.spec.js").includes("Navigation: iPad hochkant seitlich")
@@ -1851,7 +1872,7 @@ test("v0.17: 20 Gesprächsimpulse in 4 Bereichen mit Frage des Tages", (() => {
 test("v0.17: Zeitzähler nur bei sichtbarer App, Test-Zeitraffer vorhanden", (() => {
   const a = quelle("src/appContext.jsx");
   return a.includes("visibilityState") && a.includes("__ZEIT_SCHNELL__")
-    && a.includes("zeitHeute");
+    && (a.includes("zeitHeute") || a.includes("zeitBuchen(")); // seit v0.96.1 gesammelt gebucht
 })());
 
 // ---------- v0.16: Vorgangsbeschreibung ----------

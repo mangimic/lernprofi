@@ -1,6 +1,6 @@
 import { createContext, useContext, useMemo, useRef, useState, useEffect } from "react";
 import { migrateData } from "./calc/migrateData.js";
-import { zeitHeute } from "./calc/elternWerkzeuge.js";
+import { zeitBuchen, zeitFaellig } from "./calc/elternWerkzeuge.js";
 import { FOKUS_PAUSEN, fokusSerieWeiter } from "./calc/tagesform.js";
 import { importAltdaten, istAltExport } from "./calc/importAltdaten.js";
 import { idbStorage } from "./idbShim.js";
@@ -101,7 +101,8 @@ export function AppProvider({ children }) {
   }, []);
 
   // ⏰ Lernzeit (Time-Boxing) + 🤸 Fokuszeit bis zur Bewegungspause:
-  // alle 5 s, nur bei offenem Tresor und sichtbarer App. Während einer
+  // Takt 5 s, gespeichert wird höchstens jede Minute (zeitFaellig), beim
+  // Verlassen der App und mit jeder anderen Änderung. Nur bei offenem Tresor und sichtbarer App. Während einer
   // Bewegungspause zählt NICHTS (Pausenzeit ist keine Lernzeit).
   // __ZEIT_SCHNELL__ ist der Test-Zeitraffer.
   const LERN_ROUTEN = ["ueben", "spiele", "konz"];
@@ -113,6 +114,7 @@ export function AppProvider({ children }) {
   const routeRef = useRef(route);
   routeRef.current = route;
   const zaehlRef = useRef(null);
+  const zeitOffen = useRef(0); // gezählte, noch nicht gespeicherte Sekunden
   const zaehlDataRef = useRef(data);
   zaehlDataRef.current = data;
   useEffect(() => {
@@ -125,8 +127,8 @@ export function AppProvider({ children }) {
       if (fokusPauseRef.current) return; // Bewegungspause: nichts zählt
       const d = zaehlDataRef.current;
       if (d.einstellungen.zeitLimit > 0) {
-        const z = zeitHeute(d.lernstand.zeit, heute);
-        update({ ...d, lernstand: { ...d.lernstand, zeit: { tag: z.tag, sek: z.sek + schritt } } });
+        zeitOffen.current += schritt;
+        if (zeitFaellig(d.lernstand.zeit, d.einstellungen.zeitLimit, heute, zeitOffen.current)) zeitSichern();
       }
       // Fokuszeit läuft nur beim Lernen (Üben, Spiele, Konzentration)
       if (LERN_ROUTEN.includes(routeRef.current) && d.einstellungen.pausenAktiv !== false) {
@@ -136,7 +138,14 @@ export function AppProvider({ children }) {
         }
       }
     }, takt);
-    return () => clearInterval(zaehlRef.current);
+    const verlassen = () => { if (document.visibilityState === "hidden") zeitSichern(); };
+    document.addEventListener("visibilitychange", verlassen);
+    window.addEventListener("pagehide", zeitSichern);
+    return () => {
+      clearInterval(zaehlRef.current);
+      document.removeEventListener("visibilitychange", verlassen);
+      window.removeEventListener("pagehide", zeitSichern);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tresorStatus]);
 
@@ -200,7 +209,7 @@ export function AppProvider({ children }) {
   };
   const autoSyncAnstossen = () => {
     idbStorage.set(DIRTY_SCHLUESSEL, true).catch(() => {});
-    setAutoSync((a) => (a.stand === "konflikt" ? a : { ...a, stand: "wartet" }));
+    setAutoSync((a) => (a.stand === "konflikt" || a.stand === "wartet" ? a : { ...a, stand: "wartet" }));
     clearTimeout(syncTimer.current);
     syncTimer.current = setTimeout(autoHochladen, AUTOSYNC_RUHE_MS);
   };
@@ -218,9 +227,16 @@ export function AppProvider({ children }) {
 
   const update = (nd) => {
     const sauber = migrateData(nd, heute);
+    if (zeitOffen.current > 0 && sauber.einstellungen.zeitLimit > 0) {
+      sauber.lernstand.zeit = zeitBuchen(sauber.lernstand.zeit, zeitOffen.current, heute);
+    }
+    zeitOffen.current = 0;
     setData(sauber);
     speichern(sauber);
   };
+
+  // Gesammelte Lernzeit festhalten (update bucht sie mit ein)
+  const zeitSichern = () => { if (zeitOffen.current > 0) update(zaehlDataRef.current); };
 
   const logChange = (nd, bereich, art, text) => {
     vorher.current = data;
@@ -296,6 +312,7 @@ export function AppProvider({ children }) {
     // bleibt offen, nur der Eltern-Modus endet (zurück per Eltern-Passwort).
     kindModus: () => setElternModus(false),
     sperren: () => {
+      zeitSichern();
       master.current = null;
       vorher.current = null;
       setElternModus(false);

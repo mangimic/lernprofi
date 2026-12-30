@@ -20,6 +20,22 @@ export function zeitUebrigMin(zeit, limitMin, heute) {
   return Math.max(0, Math.ceil(((limitMin || 0) * 60 - zeitHeute(zeit, heute).sek) / 60));
 }
 
+/* ⏱️ Die Uhr tickt alle paar Sekunden, gespeichert wird höchstens einmal je
+   Minute: Jedes Speichern verschlüsselt das ganze Dokument, sichert es auf
+   dem Server und zeichnet die App neu – das bremste ältere iPads. */
+export const ZEIT_SPEICHERN_SEK = 60;
+/** Bucht gesammelte Sekunden auf den heutigen Tag. */
+export function zeitBuchen(zeit, offen, heute) {
+  const z = zeitHeute(zeit, heute);
+  return { tag: z.tag, sek: z.sek + offen };
+}
+/** Jetzt speichern? Nach einer Minute – oder sofort, wenn das Tageslimit erreicht wird. */
+export function zeitFaellig(zeit, limitMin, heute, offen) {
+  const { sek } = zeitHeute(zeit, heute);
+  const limit = (limitMin || 0) * 60;
+  return offen >= ZEIT_SPEICHERN_SEK || (sek < limit && sek + offen >= limit);
+}
+
 /** Spiel sichtbar? Standard: an – nur ein ausdrückliches false schaltet aus. */
 export function spielAktiv(einstellungen, id) {
   const s = einstellungen && einstellungen.spieleAktiv;
