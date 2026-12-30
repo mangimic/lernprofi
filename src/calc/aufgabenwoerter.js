@@ -13,20 +13,26 @@ import AUFGABEN from "./aufgaben/aufgabenwoerter.json";
 import { mischen, rngAusSeed } from "./rng.js";
 
 export const AW_AUFGABEN = AUFGABEN;
-export const AW_RUNDE = 8;
+export const AW_RUNDE = 5; // kurz halten: ein Auftrag = fünf Schlösser
+export const AW_STERNE = 3; // je Wort
 export const AW_VERLAUF = 8; // so viele letzte Aufgaben zählen für den Fortschritt
 
 export const AUFGABENWOERTER = [
   { key: "nenne", wort: "Nenne", farbe: "var(--see)", symbol: "📋", anfang: ["Das sind: …"],
-    will: "Ich zähle kurz auf, ohne Erklärung.", verlangt: "Zähle kurz auf. Erklären musst du nichts." },
+    will: "Ich zähle kurz auf, ohne Erklärung.", verlangt: "Zähle kurz auf. Erklären musst du nichts.",
+    kurz: "Kurz aufzählen", trick: { frage: "Nenne drei Zutaten für eine Pizza.", antwort: "Teig, Tomatensoße und Käse." } },
   { key: "beschreibe", wort: "Beschreibe", farbe: "var(--ok)", symbol: "🔍", anfang: ["Es sieht so aus: …", "Zuerst …, dann …"],
-    will: "Ich sage genau, wie etwas aussieht oder abläuft.", verlangt: "Sag mit eigenen Worten, wie etwas ist oder abläuft." },
+    will: "Ich sage genau, wie etwas aussieht oder abläuft.", verlangt: "Sag mit eigenen Worten, wie etwas ist oder abläuft.",
+    kurz: "Genau sagen, wie es ist", trick: { frage: "Beschreibe eine Pizza.", antwort: "Sie ist rund und flach. Oben liegt geschmolzener Käse." } },
   { key: "erklaere", wort: "Erkläre", farbe: "var(--primaer)", symbol: "💡", anfang: ["Das ist so, weil …", "Dadurch …"],
-    will: "Ich mache klar, wie oder warum etwas so ist.", verlangt: "Mach klar, wie oder warum etwas so ist." },
+    will: "Ich mache klar, wie oder warum etwas so ist.", verlangt: "Mach klar, wie oder warum etwas so ist.",
+    kurz: "Sagen, wie oder warum", trick: { frage: "Erkläre, warum eine Pizza in den Ofen kommt.", antwort: "Der Teig ist noch roh. Durch die Hitze wird er knusprig." } },
   { key: "begruende", wort: "Begründe", farbe: "var(--mohn)", symbol: "💬", anfang: ["Ich finde …, weil …"],
-    will: "Ich nenne Gründe für eine Meinung oder Aussage.", verlangt: "Nenne Gründe für eine Meinung oder Aussage, zum Beispiel mit „weil“." },
+    will: "Ich nenne Gründe für eine Meinung oder Aussage.", verlangt: "Nenne Gründe für eine Meinung oder Aussage, zum Beispiel mit „weil“.",
+    kurz: "Meinung mit Grund sagen", trick: { frage: "Magst du Pizza? Begründe deine Meinung.", antwort: "Ich mag Pizza, weil der Käse so lecker ist." } },
   { key: "vergleiche", wort: "Vergleiche", farbe: "var(--flieder)", symbol: "⚖️", anfang: ["Beide … Aber …"],
-    will: "Ich sage, was gleich ist und was anders ist.", verlangt: "Sag, was gleich ist UND was anders ist." },
+    will: "Ich sage, was gleich ist und was anders ist.", verlangt: "Sag, was gleich ist UND was anders ist.",
+    kurz: "Gleiches und Anderes sagen", trick: { frage: "Vergleiche Pizza und Brot.", antwort: "Beide sind aus Teig. Aber auf der Pizza liegen Soße und Käse." } },
 ];
 const KEYS = AUFGABENWOERTER.map((w) => w.key);
 export const aufgabenwort = (key) => AUFGABENWOERTER.find((w) => w.key === key);
@@ -74,7 +80,7 @@ export function awWorte(aufgabe) {
 export function awWill(wort, rng) {
   const andere = KEYS.filter((k) => k !== wort && !(ZU_NAH[wort] || []).includes(k));
   return mischen([wort, ...mischen(andere, rng).slice(0, 2)], rng)
-    .map((key) => ({ key, text: aufgabenwort(key).will, richtig: key === wort }));
+    .map((key) => ({ key, text: aufgabenwort(key).kurz, richtig: key === wort }));
 }
 
 /** Die drei Antworten einer Aufgabe, gemischt. */
@@ -87,14 +93,17 @@ export function awAntworten(aufgabe, rng) {
 /* ---------- Lernstand ---------- */
 const zahl = (x) => (Number.isInteger(x) && x > 0 ? x : 0);
 
-/** Sauberer Stand: je Wort { letzte: [1|0 …], m1, m2 (gespielte Aufgaben), karten }. */
+/** Sauberer Stand: { trick, je Wort { letzte: [1|0 …], m1, m2 (gespielte Aufgaben), karten, sterne } }.
+    Sterne (0–3) gibt es für je zwei richtige Antworten; sie gehen nie verloren. */
 export function awStand(roh) {
   const o = roh && typeof roh === "object" ? roh : {};
-  return Object.fromEntries(KEYS.map((k) => {
+  const worte = Object.fromEntries(KEYS.map((k) => {
     const w = o[k] && typeof o[k] === "object" ? o[k] : {};
     const letzte = Array.isArray(w.letzte) ? w.letzte.filter((x) => x === 0 || x === 1).slice(-AW_VERLAUF) : [];
-    return [k, { letzte, m1: zahl(w.m1), m2: zahl(w.m2), karten: zahl(w.karten) }];
+    const sterne = Math.min(AW_STERNE, Math.max(zahl(w.sterne), Math.floor(letzte.filter(Boolean).length / 2)));
+    return [k, { letzte, m1: zahl(w.m1), m2: zahl(w.m2), karten: zahl(w.karten), sterne }];
   }));
+  return { ...worte, trick: o.trick === true };
 }
 
 /** Trägt eine Runde ein. ergebnisse: [{ wort, ok }], ok = beim ersten Versuch. */
@@ -104,7 +113,18 @@ export function awNachRunde(stand, modus, ergebnisse) {
     neu[wort].letzte = [...neu[wort].letzte, ok ? 1 : 0].slice(-AW_VERLAUF);
     neu[wort][`m${modus}`] += 1;
   }
-  return neu;
+  return awStand(neu); // vergibt neue Sterne
+}
+
+export const awTrickGesehen = (stand) => ({ ...awStand(stand), trick: true });
+export const awSterne = (stand) => KEYS.reduce((n, k) => n + stand[k].sterne, 0);
+
+/** Der EINE nächste Auftrag: erst der Pizza-Trick (0), dann der Modus (1–3), der am seltensten dran war. */
+export function awNaechster(stand) {
+  if (!stand.trick) return 0;
+  const summe = (feld) => KEYS.reduce((n, k) => n + stand[k][feld], 0);
+  const mal = [Math.floor(summe("m1") / AW_RUNDE), Math.floor(summe("m2") / AW_RUNDE), summe("karten")];
+  return mal.indexOf(Math.min(...mal)) + 1;
 }
 
 export function awKarteFertig(stand, wort) {
@@ -121,16 +141,13 @@ export function awFortschritt(stand, wort) {
 const fehler = (stand, wort) => stand[wort].letzte.filter((x) => x === 0).length;
 
 /* ---------- Runde (Modus 1 und 2) ---------- */
-/** Jedes Wort einmal, die übrigen Plätze an die unsicheren Wörter. */
+/** Ohne Fehler jedes Wort einmal. Die zwei unsichersten Wörter kommen doppelt, dafür pausieren sichere. */
 function wortFolge(stand, rng) {
-  const anzahl = Object.fromEntries(KEYS.map((k) => [k, 1]));
-  const reihe = mischen(KEYS, rng); // löst Gleichstände zufällig auf
-  for (let i = KEYS.length; i < AW_RUNDE; i++) {
-    // Fehler je schon vergebenem Zusatzplatz; ohne Fehler: das am wenigsten geübte Wort
-    const wert = (k) => fehler(stand, k) / anzahl[k] - (anzahl[k] - 1) / 100 - stand[k].letzte.length / 10000;
-    const bestes = reihe.reduce((a, b) => (wert(b) > wert(a) ? b : a));
-    anzahl[bestes] += 1;
-  }
+  const reihe = mischen(KEYS, rng) // löst Gleichstände zufällig auf
+    .sort((a, b) => fehler(stand, b) - fehler(stand, a) || stand[a].letzte.length - stand[b].letzte.length);
+  const anzahl = Object.fromEntries(KEYS.map((k) => [k, 0]));
+  const doppelt = reihe.slice(0, 2).filter((k) => fehler(stand, k) > 0);
+  for (const k of [...doppelt, ...reihe].slice(0, AW_RUNDE)) anzahl[k] += 1;
   // Reihenfolge: nie dasselbe Wort zweimal direkt hintereinander
   const folge = [];
   while (folge.length < AW_RUNDE) {
@@ -143,7 +160,7 @@ function wortFolge(stand, rng) {
   return folge;
 }
 
-/** Acht Aufgaben. Je Wort geht es dort weiter, wo die letzte Runde aufhörte. */
+/** Ein Auftrag. Je Wort geht es dort weiter, wo die letzte Runde aufhörte. */
 export function awRunde(modus, klasse, stand, seed) {
   const rng = rngAusSeed(`aw:${modus}:${seed}`);
   const dran = Object.fromEntries(KEYS.map((k) => [k, stand[k][`m${modus}`]]));

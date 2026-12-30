@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   AUFGABENWOERTER, AW_AUFGABEN, AW_THEMEN, AW_RUNDE, AW_ARTEN, AW_VERLAUF, aufgabenwort, awListe, awWorte, awWill, awAntworten,
-  awRunde, awStand, awNachRunde, awFortschritt, awKarteZiehen, awThemaWuerfeln, awKarteFertig,
+  awRunde, awStand, awNachRunde, awFortschritt, awSterne, awNaechster, awTrickGesehen, awKarteZiehen, awThemaWuerfeln, awKarteFertig,
 } from "./aufgabenwoerter.js";
 import { rngAusSeed } from "./rng.js";
 import { leeresDokument, migrateData } from "./migrateData.js";
@@ -17,7 +17,7 @@ const karten = AW_AUFGABEN.filter((a) => a.modus.includes(3));
 describe("Aufgabenwörter: Inhalte", () => {
   it("fünf Wörter, je eigene Farbe (Token), eigenes Symbol und Satzanfang", () => {
     expect(AUFGABENWOERTER.map((w) => w.key)).toEqual(WOERTER);
-    for (const feld of ["farbe", "symbol", "will"]) expect(new Set(AUFGABENWOERTER.map((w) => w[feld])).size, feld).toBe(5);
+    for (const feld of ["farbe", "symbol", "will", "kurz"]) expect(new Set(AUFGABENWOERTER.map((w) => w[feld])).size, feld).toBe(5);
     for (const w of AUFGABENWOERTER) {
       expect(w.farbe).toMatch(/^var\(--/);
       expect(w.anfang.length).toBeGreaterThan(0);
@@ -133,27 +133,25 @@ describe("Aufgabenwörter: Modus 1 und 2", () => {
     expect(stellen.size).toBe(3); // richtige Antwort steht nicht immer an derselben Stelle
   });
 
-  it("eine Runde hat 8 verschiedene Aufgaben, jedes Wort kommt vor, Klasse 3 bekommt nur Klasse-3-Aufgaben", () => {
+  it("ein Auftrag hat 5 verschiedene Aufgaben; ohne Fehler kommt jedes Wort einmal, Klasse 3 bekommt nur Klasse-3-Aufgaben", () => {
+    expect(AW_RUNDE).toBe(5);
     for (const klasse of [3, 4]) for (const modus of [1, 2]) for (let i = 0; i < 15; i++) {
       const r = awRunde(modus, klasse, awStand(null), `s${i}`);
-      expect(r.length).toBe(AW_RUNDE);
-      expect(new Set(r.map((a) => a.id)).size).toBe(8);
+      expect(new Set(r.map((a) => a.id)).size).toBe(5);
       expect(new Set(r.map((a) => a.aufgabenwort)).size).toBe(5);
       if (klasse === 3) expect(r.every((a) => a.klasse === 3)).toBe(true);
     }
     expect(awListe(2, "nenne", 4).length).toBe(8);
   });
 
-  it("falsch gelöste Wörter kommen häufiger wieder, nie zweimal direkt hintereinander", () => {
-    const stand = awNachRunde(awStand(null), 2, [{ wort: "vergleiche", ok: false }, { wort: "nenne", ok: true }]);
+  it("falsch gelöste Wörter kommen zweimal dran, nie direkt hintereinander", () => {
+    const stand = awNachRunde(awStand(null), 2, [{ wort: "vergleiche", ok: false }, { wort: "erklaere", ok: false }, { wort: "nenne", ok: true }]);
     for (let i = 0; i < 20; i++) {
       const r = awRunde(2, 3, stand, `s${i}`).map((a) => a.aufgabenwort);
-      expect(r.filter((w) => w === "vergleiche").length).toBe(4);
+      expect(r.filter((w) => w === "vergleiche").length).toBe(2);
+      expect(r.filter((w) => w === "erklaere").length).toBe(2);
       r.forEach((w, k) => { if (k) expect(w).not.toBe(r[k - 1]); });
     }
-    const zwei = awNachRunde(awStand(null), 2, [{ wort: "vergleiche", ok: false }, { wort: "erklaere", ok: false }]);
-    const r = awRunde(2, 4, zwei, "z").map((a) => a.aufgabenwort);
-    expect(r.filter((w) => w === "vergleiche" || w === "erklaere").length).toBe(5);
   });
 
   it("die Aufgaben eines Worts wechseln, bis alle dran waren", () => {
@@ -185,6 +183,44 @@ describe("Aufgabenwörter: Modus 1 und 2", () => {
     s = awNachRunde(s, 1, Array.from({ length: 8 }, () => ({ wort: "nenne", ok: true })));
     expect(awFortschritt(s, "nenne")).toEqual({ richtig: 8, von: 8, geuebt: 8 });
     expect(awFortschritt(s, "erklaere").geuebt).toBe(0);
+  });
+});
+
+describe("Code-Knacker: Trick, Sterne, nächster Auftrag", () => {
+  it("der Pizza-Trick zeigt jedes Wort am selben Thema und hält sich an die Regeln", () => {
+    for (const w of AUFGABENWOERTER) {
+      expect(w.trick.frage, w.key).toMatch(/Pizza/);
+      expect(awWorte({ aufgabe: w.trick.frage, aufgabenwort: w.key }).filter((t) => t.ziel).length, w.key).toBe(1);
+      expect(w.kurz.split(" ").length, w.key).toBeLessThanOrEqual(5);
+    }
+    expect(aufgabenwort("begruende").trick.antwort).toMatch(/weil/);
+    expect(aufgabenwort("vergleiche").trick.antwort).toMatch(/Beide.*Aber/);
+    for (const k of ["nenne", "beschreibe"]) expect(aufgabenwort(k).trick.antwort).not.toMatch(/weil|deshalb/i);
+  });
+
+  it("Sterne: 2, 4 und 6 richtige Antworten – ein Stern geht nie verloren", () => {
+    const ok = (n, w = true) => Array.from({ length: n }, () => ({ wort: "nenne", ok: w }));
+    let s = awStand(null);
+    expect(awSterne(s)).toBe(0);
+    s = awNachRunde(s, 1, ok(1)); expect(s.nenne.sterne).toBe(0);
+    s = awNachRunde(s, 1, ok(1)); expect(s.nenne.sterne).toBe(1);
+    s = awNachRunde(s, 2, ok(4)); expect(s.nenne.sterne).toBe(3);
+    s = awNachRunde(s, 2, ok(8, false)); expect(s.nenne.sterne).toBe(3);
+    expect(awSterne(s)).toBe(3);
+    // Bestand von v0.96 ohne Sterne: aus dem Verlauf berechnet
+    expect(awStand({ nenne: { letzte: [1, 1, 1, 1] } }).nenne.sterne).toBe(2);
+  });
+
+  it("es gibt immer EINEN klaren nächsten Auftrag: Trick, Code finden, Antwort prüfen, Karte, dann im Wechsel", () => {
+    let s = awStand(null);
+    expect(awNaechster(s)).toBe(0);
+    s = awTrickGesehen(s); expect(awNaechster(s)).toBe(1);
+    const runde = (m) => { s = awNachRunde(s, m, WOERTER.map((wort) => ({ wort, ok: true }))); };
+    runde(1); expect(awNaechster(s)).toBe(2);
+    runde(2); expect(awNaechster(s)).toBe(3);
+    s = awKarteFertig(s, "nenne"); expect(awNaechster(s)).toBe(1);
+    runde(1); expect(awNaechster(s)).toBe(2);
+    expect(awStand(JSON.parse(JSON.stringify(s)))).toEqual(s);
   });
 });
 
@@ -220,7 +256,7 @@ describe("Aufgabenwörter: Karte und Würfel", () => {
 describe("Aufgabenwörter: Einbindung", () => {
   it("Stand: leer, robust gegen Unsinn, übersteht das Migrieren", () => {
     expect(awStand("quatsch")).toEqual(awStand(null));
-    expect(awStand({ nenne: { letzte: [1, 0, "x", 1], m1: -3, m2: 2.5, karten: "a" }, fremd: 1 }).nenne).toEqual({ letzte: [1, 0, 1], m1: 0, m2: 0, karten: 0 });
+    expect(awStand({ nenne: { letzte: [1, 0, "x", 1], m1: -3, m2: 2.5, karten: "a" }, fremd: 1 }).nenne).toEqual({ letzte: [1, 0, 1], m1: 0, m2: 0, karten: 0, sterne: 1 });
     const d = leeresDokument("2026-12-26");
     expect(d.lernstand.aufgabenwoerter).toEqual(awStand(null));
     d.lernstand.aufgabenwoerter = awNachRunde(awStand(null), 2, [{ wort: "nenne", ok: true }]);
@@ -230,7 +266,7 @@ describe("Aufgabenwörter: Einbindung", () => {
   });
 
   it("eigene Gruppe in Deutsch, nur Klasse 3 und 4, mit Sinn-Satz", () => {
-    expect(gruppeVonFeld("aufgabenwoerter")).toMatchObject({ name: "Aufgaben verstehen", felder: ["aufgabenwoerter"] });
+    expect(gruppeVonFeld("aufgabenwoerter")).toMatchObject({ name: "Code-Knacker: Aufgaben verstehen", felder: ["aufgabenwoerter"] });
     for (const k of [1, 2, 3, 4]) expect(bereicheFuerKlasse(k).some((b) => b.key === "aufgabenwoerter"), `Klasse ${k}`).toBe(k >= 3);
     expect(WOZU.aufgabenwoerter).toBeTruthy();
     expect(aufgabenwort("erklaere").wort).toBe("Erkläre");

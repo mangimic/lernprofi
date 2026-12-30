@@ -36,6 +36,16 @@ function versionMindestens(v) {
 }
 const releaseNoteVorhanden = (id) => JSON.parse(quelle("src/releaseNotes.json")).some((r) => r.id === id);
 
+// ---------- v0.97.0: Code-Knacker ----------
+console.log("== v0.97.0: Code-Knacker ==");
+test("v0.97: Ein Startknopf führt, Pizza-Trick, fünf Schlösser, Sterne im Tresor, Vorlesen, Smoke", (() => {
+  const f = quelle("src/features/Aufgabenwoerter.jsx"), c = quelle("src/calc/aufgabenwoerter.js");
+  return versionMindestens("0.97.0") && releaseNoteVorhanden("rn-126")
+    && f.includes('data-test="aw-start"') && f.includes("awNaechster(stand)") && f.includes('data-test="aw-schloss"') && f.includes("VorleseKnopf")
+    && c.includes("AW_RUNDE = 5") && c.includes("awTrickGesehen") && c.includes("sterne")
+    && quelle("e2e/smoke.spec.js").includes("EIN Startknopf führt");
+})());
+
 // ---------- v0.96.1: Tempo ----------
 console.log("== v0.96.1: Tempo ==");
 test("v0.96.1: Lernzeit wird gesammelt, Scrollen zeichnet nicht neu, Plan-Bausteine sperren das Scrollen nicht", (() => {

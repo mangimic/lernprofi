@@ -26,7 +26,7 @@ import Datenschutz from "./features/Datenschutz.jsx";
 import VaultGate from "./features/VaultGate.jsx";
 
 /* App-Shell: Navigation, Routen, Version – KEINE Fachlogik. */
-export const APP_VERSION = "0.96.1";
+export const APP_VERSION = "0.97.0";
 
 const RN_TYP = {
   neu: "✨ Neu",
@@ -212,11 +212,11 @@ export default function App() {
         maxWidth: route === "plan" ? "min(1360px, 100%)" : "var(--breite-max)",
         margin: "0 auto",
         padding: seitlich ? "16px 20px 40px" : isMobile ? "10px 12px 80px" : "16px 20px 90px",
-        paddingLeft: seitlich ? 124 : undefined,
+        paddingLeft: seitlich ? 124 : isMobile ? 12 : 20,
       }}
     >
-      <header style={{ textAlign: "center", marginBottom: T.abstand, position: "relative" }}>
-        <h1 style={{ fontSize: "var(--schrift-gross)", margin: "6px 0 0", display: "flex", alignItems: "center", justifyContent: "center", gap: 10 }}>
+      <header style={{ textAlign: isMobile ? "left" : "center", marginBottom: T.abstand, position: "relative" }}>
+        <h1 style={{ fontSize: "var(--schrift-gross)", margin: "6px 0 0", display: "flex", alignItems: "center", justifyContent: isMobile ? "flex-start" : "center", gap: 10 }}>
           <LeoMark size={34} /> Leos Welten
         </h1>
         <div data-test="version" style={{ color: T.textLeise, fontSize: "var(--schrift-klein)" }}>
