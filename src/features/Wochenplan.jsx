@@ -1,5 +1,5 @@
 import { Fragment, useState } from "react";
-import { DndContext, useDraggable, useDroppable, PointerSensor, TouchSensor, useSensor, useSensors } from "@dnd-kit/core";
+import { DndContext, useDraggable, useDroppable, MouseSensor, TouchSensor, useSensor, useSensors } from "@dnd-kit/core";
 import { useApp } from "../appContext.jsx";
 import {
   WOCHENTAGE, TERMIN_ARTEN, LERN_MINUTEN, tagesStunden, uhr, bausteinInfo,
@@ -29,7 +29,7 @@ function PaletteBaustein({ b, gewaehlt, aufTipp }) {
     <button ref={setNodeRef} {...listeners} {...attributes}
       data-test={`baustein-${b.typ}`} onClick={() => aufTipp(b.typ)}
       style={{
-        touchAction: "none", height: "auto", minHeight: "var(--touch)", padding: "6px 10px",
+        touchAction: "manipulation", userSelect: "none", WebkitUserSelect: "none", WebkitTouchCallout: "none", height: "auto", minHeight: "var(--touch)", padding: "6px 10px",
         background: gewaehlt ? T.primaer : T.weich, color: gewaehlt ? T.primaerText : T.text,
         fontWeight: 700, opacity: isDragging ? 0.4 : 1,
         transform: transform ? `translate(${transform.x}px, ${transform.y}px)` : undefined,
@@ -97,7 +97,7 @@ function StundenSlot({ tagIdx, slot, block, blockStart, fest, wahlAktiv, aufTipp
             style={{
               flex: 1, fontWeight: 700, fontSize: "var(--schrift-klein)",
               textDecoration: block.fertig ? "line-through" : "none",
-              touchAction: "none", position: "relative",
+              touchAction: "manipulation", userSelect: "none", WebkitUserSelect: "none", WebkitTouchCallout: "none", position: "relative",
               opacity: zieh.isDragging ? 0.4 : 1, zIndex: zieh.isDragging ? 50 : undefined,
               transform: zieh.transform ? `translate(${zieh.transform.x}px, ${zieh.transform.y}px)` : undefined,
             }}>
@@ -267,8 +267,9 @@ export default function Wochenplan() {
   const { data, logChange, T, heute, navTo } = useApp();
   const [wahl, setWahl] = useState(null); // angetippter Baustein (Tap-to-Place)
   const sensoren = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
-    useSensor(TouchSensor, { activationConstraint: { delay: 150, tolerance: 8 } }),
+    // Finger: kurz halten zieht, sofort wischen scrollt die Seite
+    useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
+    useSensor(TouchSensor, { activationConstraint: { delay: 220, tolerance: 8 } }),
   );
 
   // 🗓️ Frei durchs Schuljahr blättern: jede Woche hat ihren eigenen Plan.

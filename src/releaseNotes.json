@@ -1,5 +1,25 @@
 [
   {
+    "id": "rn-125",
+    "version": "0.96.1",
+    "datum": "2026-12-30",
+    "titel": "Flüssiger auf dem iPad",
+    "entries": [
+      {
+        "type": "fix",
+        "text": "⚡ Die Lernzeit-Uhr hat bisher alle 5 Sekunden alles gespeichert, auf den Server geladen und die App neu gezeichnet. Jetzt sammelt sie und speichert höchstens einmal je Minute, beim Verlassen der App und zusammen mit jeder Übung."
+      },
+      {
+        "type": "fix",
+        "text": "📱 iPad: Die Menü-Spalte links bleibt beim Scrollen ruhig stehen. Auf dem Handy blendet sich die Leiste weiter aus, ohne dass die Seite dabei neu berechnet wird."
+      },
+      {
+        "type": "fix",
+        "text": "🗓️ Wochenplan: Die Seite lässt sich jetzt auch scrollen, wenn der Finger auf einem Baustein liegt. Zum Verschieben den Baustein kurz gedrückt halten."
+      }
+    ]
+  },
+  {
     "id": "rn-124",
     "version": "0.96.0",
     "datum": "2026-12-26",

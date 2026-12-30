@@ -987,6 +987,38 @@ test("v0.94: Probetest Deutschland – ohne Rückmeldung bis zum Abgeben, Auswer
   await expect(page.getByTestId("wochendiktat")).toContainText("Hauptstädte schreiben");
 });
 
+// ---------- v0.96.1: Tempo ----------
+test("v0.96.1: Tempo – Nichtstun speichert nicht ständig, die Lernzeit geht trotzdem nicht verloren", async ({ page }) => {
+  let puts = 0;
+  await page.route("**/api/meta", (r) => r.fulfill({ json: { rev: puts, aktualisiert: "2026-12-30T10:00:00Z" } }));
+  await page.route("**/api/vault", (r) => { if (r.request().method() === "PUT") puts += 1; return r.fulfill({ json: { rev: puts } }); });
+  await tresorAnlegen(page);
+  await expect.poll(() => puts, { timeout: 8000 }).toBeGreaterThan(0); // Erstsicherung ist durch
+  await page.waitForTimeout(500);
+  const vorher = puts;
+  await page.waitForTimeout(11000); // zwei Takte der Lernzeit-Uhr
+  expect(puts).toBe(vorher);
+  // Beim Verlassen der App wird die gesammelte Zeit gesichert
+  await page.evaluate(() => {
+    Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "hidden" });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await expect.poll(() => puts, { timeout: 8000 }).toBeGreaterThan(vorher);
+});
+
+test("v0.96.1: Tempo – im Wochenplan lässt sich die Seite auch auf einem Baustein scrollen", async ({ page }) => {
+  await tresorAnlegen(page);
+  await page.getByTestId("nav-plan").click();
+  await page.getByTestId("kind-termin").click();
+  await page.getByTestId("baustein-hausaufgaben").click();
+  await page.locator('[data-test^="slot-5-"]').first().click();
+  const block = page.getByTestId("plan-block").first();
+  await expect(block).toBeVisible();
+  for (const l of [block, page.locator('[data-test^="baustein-"]').first()]) {
+    if (await l.count()) expect(await l.evaluate((n) => getComputedStyle(n).touchAction)).not.toBe("none");
+  }
+});
+
 // ---------- v0.96: Aufgabenwörter ----------
 async function aufgabenwoerterOeffnen(page) {
   await tresorAnlegen(page);
@@ -2138,6 +2170,15 @@ test("Untere Leiste macht beim Scrollen Platz und kommt nach dem Stopp zurück",
   await page.getByTestId("nav-neu").click(); // lange Seite (Release-Notes)
   await expect(page.getByTestId("nav-leiste")).toBeInViewport();
   await page.mouse.wheel(0, 1500);
+  if (page.viewportSize().width >= 641) {
+    // seit v0.96.1: Die Spalte auf dem iPad bleibt stehen – Ausblenden brachte dort
+    // keinen Platz, kostete aber bei jedem Scrollen eine Bewegung und Rechenzeit
+    for (let i = 0; i < 5; i++) {
+      await page.waitForTimeout(60);
+      expect((await page.getByTestId("nav-leiste").boundingBox()).x).toBe(0);
+    }
+    return;
+  }
   await expect(page.getByTestId("nav-leiste")).not.toBeInViewport(); // beim Scrollen weg …
   await expect(page.getByTestId("nav-leiste")).toBeInViewport({ timeout: 3000 }); // … nach dem Stopp zurück
   await page.mouse.wheel(0, -300);
